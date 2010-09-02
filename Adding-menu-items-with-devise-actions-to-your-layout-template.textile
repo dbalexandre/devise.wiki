@@ -27,13 +27,13 @@ I thought it would be nice with a generator for the following, but for now you c
 </pre>
 
 Then use these templates in your `layouts/application.html.erb`,  like this
-<pre> 
-ul class="hmenu"
+<pre><code> 
+<ul class="hmenu">
   <%= render 'devise/menu/registration_items' %>
   <%= render 'devise/menu/login_items' %>
-
+</ul>
 <%= yield %>
-</pre>
+</code></pre>
 
 Add some menu styling to the css (here for a horizontal menu)
 <pre>
@@ -41,7 +41,6 @@ ul.hmenu {
   list-style: none;	
   margin: 0 0 2em;
   padding: 0;
-
 }
 
 ul.hmenu li {
