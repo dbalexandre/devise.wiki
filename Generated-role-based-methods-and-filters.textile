@@ -1,7 +1,7 @@
 `rails generate devise User`
 * authenticate_user!  - Signs user in or redirect
 * user_signed_in?  - Checks whether there is an user signed in or not
-* current_user - Current signed in user
+* current_user - Current signed in user (e.g. current_user.email would give you the e-mail of the current signed in user)
 * user_session - Session data available only to the user scope
 * before_filter :authenticate_user!  # Tell devise to use :user map
 
