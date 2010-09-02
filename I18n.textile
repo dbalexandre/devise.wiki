@@ -26,3 +26,6 @@ Spanish (devise.es.yml)
 
 Polish (devise.pl.yml)
 "http://gist.github.com/455635":http://gist.github.com/455635 by "@sickill":http://github.com/sickill
+
+Chinese Traditional (devise.zh-TW.yml)
+"http://gist.github.com/477126":http://gist.github.com/477126 by "@gugod":http://github.com/gugod
