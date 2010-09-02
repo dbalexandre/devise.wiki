@@ -15,11 +15,27 @@ By default, it first tries to find a resource_root_path, otherwise it uses the r
 If the resource root path is not defined, root_path is used. However, if this default is not enough, you can customize it in ApplicationController. For example:
 
 <pre><code>
-  def after_sign_in_path_for(resource)
+  def after_sign_in_path_for(resource_or_scope)
     if resource.is_a?(User) && resource.can_publish?
       publisher_url
     else
       super
     end
   end
+</code></pre>
+
+
+h3. Note sign_in reloaded
+
+Upon re-login for whatever reason. after_sign_in_path_for actually receives a resource or scope param, so you have to handle it.
+
+<pre><code>
+def after_sign_in_path_for(resource_or_scope)
+  case resource_or_scope
+  when :user, User 
+     account_url
+  else
+     super
+  end
+end
 </code></pre>
