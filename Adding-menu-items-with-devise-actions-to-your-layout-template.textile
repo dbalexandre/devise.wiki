@@ -28,11 +28,11 @@ I thought it would be nice with a generator for the following, but for now you c
 
 Then use these templates in your `layouts/application.html.erb`,  like this
 <pre><code> 
-<ul class="hmenu">
-  <%= render 'devise/menu/registration_items' %>
-  <%= render 'devise/menu/login_items' %>
-</ul>
-<%= yield %>
+&lt;ul class="hmenu"&gt;
+  &lt;%= render 'devise/menu/registration_items' %&gt;
+  &lt;%= render 'devise/menu/login_items' %&gt;
+&lt;/ul&gt;
+&lt;%= yield %&gt;
 </code></pre>
 
 Add some menu styling to the css (here for a horizontal menu)
