@@ -1,1 +1,7 @@
-Welcome to the devise wiki!
+Welcome to the Devise!
+
+You can use the README as a main guide for using Devise. Here we are just going to add a list of workarounds that needs to be done under special conditions for Rails 2.3. They will hopefully be properly addressed by Rails 3.
+
+[[Devise and integration tests]]
+
+[[Devise and HTTP Authentication]]
