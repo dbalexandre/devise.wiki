@@ -7,3 +7,6 @@ Lithuanian (devise.lt.yml):
 
 French (devise.fr.yml):
 "http://gist.github.com/379988":http://gist.github.com/379988 by "@tadatoshi":http://github.com/tadatoshi
+
+Catalan (devise.ca.yml):
+"http://gist.github.com/438989":http://gist.github.com/438989 by "@codegram":http://github.com/codegram
