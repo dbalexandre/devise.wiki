@@ -2,15 +2,13 @@ Devise has built in HTTP Basic Authentication since version 1.0. However, the st
 
 Devise relies on Warden, which is a rack framework for authentication. On its own, Warden tries to provide a custom response to all unauthenticated requests, by something called failure_app, which is a valid rack app. In Devise, this app can be found at lib/devise/failure and it simply redirects you to the login page.
 
-That said, when using a Basic HTTP Authentication in Rails, the first request to a protected page returns a 401 status with a realm (which tells the user that basic http authentication needs to be performed). Since it has status 401, Warden will try to handle it, it will redirect you to the login page, and your user will never see the basic authentication request. How to fix that?
+That said, when using a Digest HTTP Authentication in Rails, the first request to a protected page returns a 401 status with a realm (which tells the user that basic http authentication needs to be performed). Since it has status 401, Warden will try to handle it, it will redirect you to the login page, and your user will never see the basic authentication request. How to fix that?
 
 You just need to tell Warden that you are providing a custom failure, so it won't do anything at all. A simple code that performs http authentication is below:
 
 <pre><code>    def http_authenticate
-      authenticate_or_request_with_http_basic do |user_name, password|
+      authenticate_or_request_with_http_digest do |user_name, password|
         user_name == "foo" && password == "bar"
       end
       warden.custom_failure! if performed?
     end</code></pre>
-
-In Rails 3, HTTP Authentication will just be a rack middleware, and such issues could be easily avoided if it's called first than the Warden middleware. :)
