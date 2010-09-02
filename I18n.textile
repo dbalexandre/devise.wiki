@@ -1,3 +1,6 @@
+Hebrew (devise.he.yml)
+"http://gist.github.com/503804":http://gist.github.com/503804, by "@shmichael":http://github.com/shmichael (devise 1.0.8)
+
 Russian (devise.ru.yml):
 "http://gist.github.com/428830":http://gist.github.com/428830, by "@korobkov":http://github.com/korobkov
 "http://gist.github.com/428668":http://gist.github.com/428668, by "@sergio-fry":http://github.com/sergio-fry
