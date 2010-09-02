@@ -1,4 +1,6 @@
-Custom Layouts in Devise can be defined in ApplicationController:
+How to specify Custom Layouts for pages rendered by Devise:
+
+Option #1 is to define different layouts for devise controller actions in ApplicationController:
 
 <pre>
 <code>
@@ -13,3 +15,15 @@ Custom Layouts in Devise can be defined in ApplicationController:
   end
 </code>
 </pre>
+
+Option #2 is to set the layout for a specific controller using a callback in config/environment.rb:
+
+<pre>
+<code>
+config.to_prepare { 
+  SessionsController.layout "layout_for_sessions_controller" 
+} 
+</code>
+</pre>
+
+This needs to be done in a to_prepare callback because it's executed once in production and before each request in development.
