@@ -19,3 +19,6 @@ Italian (devise.it.yml)
 
 Dutch (devise.nl.yml)
 "http://gist.github.com/448125":http://gist.github.com/448125 by "@wilco":http://github.com/wilco
+
+Spanish (devise.es.yml)
+"http://gist.github.com/448139":http://gist.github.com/448139 by "@pacoguzman":http://github.com/pacoguzman
