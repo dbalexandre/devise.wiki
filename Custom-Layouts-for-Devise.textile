@@ -1,0 +1,15 @@
+Custom Layouts in Devise can be defined in ApplicationController:
+
+<pre>
+<code>
+  layout :layout_by_resource
+
+  def layout_by_resource
+    if devise_controller?
+      "layout_name_for_devise"
+    else
+      "application"
+    end
+  end
+</code>
+</pre>
