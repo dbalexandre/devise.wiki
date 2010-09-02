@@ -7,7 +7,7 @@ If you don't want to use email as a default field for sign in, you can specify a
 Other way is to change your model
 
 <pre><code>
-devise :authenticatable, :authentication_keys => [:login] 
+devise :database_authenticatable, :authentication_keys => [:login] 
 </code></pre>
 
 After this you can generate devise views using command
