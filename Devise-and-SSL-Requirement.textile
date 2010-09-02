@@ -1,0 +1,3 @@
+For Devise 1.0, one way to do sign-ins over SSL is illustrated here: http://gist.github.com/393520
+
+You need to install the ssl_requirement plugin, obviously.
