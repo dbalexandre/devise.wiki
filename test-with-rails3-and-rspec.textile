@@ -1,16 +1,11 @@
-There is an issue if you want to test your controllers with the latest version of rails/rspec (at least rail 3.0.0.rc and rspec 2.0.0.beta.19).
+h2. Controller specs
 
-@devise.mapping@ is not set in the request. The simple workaround for now is to set it in a @before@ block.
+Controller specs won't work out of the box if you're using any of devise's utility methods.
 
-If you have mappings like this:
+As of rspec-rails-2.0.0.beta.12 and devise-1.1.rc2, the best way to put devise in your specs is simply to add the following into each of your controller specs.
 
-bc. devise_for :users
+bc.  include Devise::TestHelpers
 
-Just add in your spec 
-
-bc. before(:each) do
-  request.env["devise.mapping"] = Devise.mappings[:user]
-end 
 
 h2. RSpec2 view tests wtih Rails3
 
