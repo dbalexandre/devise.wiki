@@ -8,6 +8,6 @@
 `$ rails generate devise Admin`
 * authenticate_admin! - Signs admin in or redirect
 * admin_signed_in?  - Checks whether there is an admin signed in or not
-* current_admin - Currend signed in admin
+* current_admin - Current signed in admin
 * admin_session - Session data available only to the admin scope
 * before_filter :authenticate_admin! # Tell devise to use :admin map
