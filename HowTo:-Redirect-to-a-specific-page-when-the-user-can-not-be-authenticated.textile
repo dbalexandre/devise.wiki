@@ -5,7 +5,7 @@ The workaround is to use a custom failure app inherited from Devise failure app.
 
 h2. Rails 3
 
-<pre><code>
+```ruby
   class CustomFailure < Devise::FailureApp
     def redirect
       store_location!
@@ -13,19 +13,19 @@ h2. Rails 3
       redirect_to new_user_session_url(:subdomain => 'secure')
     end
   end
-</code></pre>
+```
 
 And add the following in config/initializers/devise.rb:
 
-<pre><code>
+```ruby
   config.warden do |manager|
     manager.failure_app = CustomFailure
   end
-</code></pre>
+```
 
 h2. Rails 2.3.x
 
-<pre><code>
+```ruby
   class CustomFailure < Devise::FailureApp
     include ActionController::UrlWriter
     def respond!
@@ -48,12 +48,12 @@ h2. Rails 2.3.x
       [302, headers, ["You are being redirected to #{redirect_path}"]]
     end
   end
-</code></pre>
+```
 
 And add the following in config/initializers/devise.rb:
 
-<pre><code>
+```ruby
   config.warden do |manager|
     manager.failure_app = CustomFailure
   end
-</code></pre>
+```
