@@ -1,6 +1,6 @@
 I thought it would be nice with a generator for the following, but for now you can do this manually.
 
-<pre>
+```erb
 # views/devise/menu/_login_items.html.erb
 <% if user_signed_in? %>
   <li>
@@ -11,9 +11,9 @@ I thought it would be nice with a generator for the following, but for now you c
   <%= link_to('Login', new_user_session_path)  %>  
   </li>
 <% end %>
-</pre>
+```
 
-<pre>
+```erb
 # views/devise/menu/_registration_items.html.erb
 <% if user_signed_in? %>
   <li>
@@ -24,22 +24,22 @@ I thought it would be nice with a generator for the following, but for now you c
   <%= link_to('Register', new_user_registration_path)  %>
   </li>
 <% end %>
-</pre>
+```
 
 Then use these templates in your `layouts/application.html.erb`,  like this
 
-<pre> 
+```erb
 # layouts/application.html.erb
 <ul class="hmenu">
   <%= render 'devise/menu/registration_items' %>
   <%= render 'devise/menu/login_items' %>
 </ul>
 <%= yield %>
-</pre>
+```
 
 Add some menu styling to the css (here for a horizontal menu)
 
-<pre>
+```css
 ul.hmenu {
   list-style: none;	
   margin: 0 0 2em;
@@ -49,6 +49,6 @@ ul.hmenu {
 ul.hmenu li {
   display: inline;  
 }
-</pre>
+```
 
 Enjoy!
