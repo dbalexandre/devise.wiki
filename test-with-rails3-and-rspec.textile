@@ -7,7 +7,7 @@ As of rspec-rails-2.0.0.beta.12 and devise-1.1.rc2, the best way to put devise i
 bc.  include Devise::TestHelpers
 
 
-h2. RSpec2 view tests wtih Rails3
+h2. RSpec2 view tests with Rails3
 
 For RSpec2 view tests with Rails3 you may need to stub out the "resource" and "resource_name" methods in @view to return the information for the model you're using, and also stub out the "devise_mapping" method to return Devise.mappings.  Here's an example view test for devise/sessions/new.html.erb where Devise is configured to use the "User" model:
 
