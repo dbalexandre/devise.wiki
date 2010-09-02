@@ -1,0 +1,20 @@
++Administer Your Users+
+Devise is great because of it's flexibility so performing basic CRUD actions on the User model is actually no different than creating CRUD actions for anything else in Rails. 
+
+There are a couple things to remember though:
+
+# Remember to remove the :registerable module from the Devise model (in my case it was the User model)
+# Make sure to put your map.resources :users below the map.devise_for :users route 
+
++Only update password if there is something in the Password and/or Password Confirmation Field+
+By default, Devise will validate a :password or a :password_confirmation field if those fields are passed in as part of the params hash. The way to prevent it from returning a "password cannot be blank" error to to remove those fields from the hash if there is nothing in them. Something like this would do the trick:
+
+<pre>
+<code>
+  params.delete(:password) if params[:password].blank?
+  params.delete(:password_confirmation) if params[:password_confirmation].blank?
+  @user.update_attributes(params) 
+</code>
+</pre>
+
+You can also use the update_with_password Devise method to accomplish the same thing.
