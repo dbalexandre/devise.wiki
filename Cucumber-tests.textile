@@ -2,20 +2,20 @@ Some snippets how to test Devise with Cucumber:
 
 h3. Authenticating using capybara steps
 
-Cucumber ships with the "capybara":http://github.com/jnicklas/capybara DSL for triggering usual actions a real user would perform. It's a good idea to just sign in as you would do in your browser, for it makes Cucumber steps both solid and straightforward. Examples of such steps, using standard Devise routes and Authenticable, are:
+Cucumber ships with the "capybara":http://github.com/jnicklas/capybara DSL for triggering usual actions a real user would perform. It's a good idea to just sign in as you would do in your browser, for it makes Cucumber steps both solid and straightforward. Examples of such steps, using standard Devise routes and Authenticable, given a route @devise_for :users@, are:
 
 <pre><code>Given /^I am not authenticated$/ do
   visit('/users/sign_out') # ensure that at least
-end</code></pre>
+end
 
-<pre><code>Given /^I have one\s+user "([^\"]*)" with password "([^\"]*)" and login "([^\"]*)"$/ do |email, password, login|
+Given /^I have one\s+user "([^\"]*)" with password "([^\"]*)" and login "([^\"]*)"$/ do |email, password, login|
   User.new(:email => email,
            :login => login,
            :password => password,
            :password_confirmation => password).save!
-end</code></pre>
+end
 
-<pre><code>Given /^I am a new, authenticated user$/ do
+Given /^I am a new, authenticated user$/ do
   email = 'testing@man.net'
   login = 'Testing man'
   password = 'secretpass'
@@ -28,6 +28,24 @@ end</code></pre>
 end</code></pre>
 
 Be sure to handle Confirmable if you had this module enabled (that is, specify confirmation attributes when creating a user).
+
+Now you can do things like:
+
+<pre><code>
+Scenario Outline: Creating a new account
+    Given I am not authenticated
+    When I go to register # define this path mapping in features/support/paths.rb, usually as '/users/sign_up'
+    And I fill in "user_email" with "<email>"
+    And I fill in "user_password" with "<password>"
+    And I fill in "user_password_confirmation" with "<password>"
+    And I press "Sign up"
+    Then I should see "logged in as <email>" # your work!
+
+    Examples:
+      | email           | password   |
+      | testing@man.net | secretpass |
+      | foo@bar.com     | fr33z3     |
+</code></pre>
 
 h3. Authenticating using warden
 
