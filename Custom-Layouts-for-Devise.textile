@@ -41,3 +41,24 @@ config.to_prepare {
 </pre>
 
 This needs to be done in a to_prepare callback because it's executed once in production and before each request in development.
+
+Option #3 is to set the layout for a specific action of a specific controller using application_controller.rb
+
+<pre>
+<code>
+class ApplicationController < ActionController::Base
+  ......
+
+  layout :specify_layout
+
+  protected 
+
+    def specify_layout
+      controller_name == 'registrations' && action_name == 'edit' ? 'application' : 'devise'
+    end
+end
+</code>
+</pre>
+
+In this case, when 'editing' using the devise registration, the application layout will be used.
+However, when going to any other action, such as the 'new' action, the devise layout will be used.
