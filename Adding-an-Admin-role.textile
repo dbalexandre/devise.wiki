@@ -4,16 +4,14 @@ First generate the model and migration for the Admin role:
 
 Configure your Admin model
 
-<pre><code>
-class Admin < ActiveRecord::Base
+<pre><code>class Admin < ActiveRecord::Base
   devise :database_authenticatable, :trackable, :timeoutable, :lockable  
   attr_accessible :email, :password, :password_confirmation
 end
 </code></pre>
 
 Adjust the generated migration:
-<pre><code>
-class DeviseCreateAdmins < ActiveRecord::Migration
+<pre><code>class DeviseCreateAdmins < ActiveRecord::Migration
   def self.up
     create_table(:admins) do |t|
       t.database_authenticatable :null => false
