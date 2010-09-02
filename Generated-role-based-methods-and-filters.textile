@@ -11,3 +11,6 @@
 * current_admin - Current signed in admin
 * admin_session - Session data available only to the admin scope
 * before_filter :authenticate_admin! # Tell devise to use :admin map
+
+Also, you may want to use:
+* anybody_signed_in? - Check if the any scope is signed in session.
