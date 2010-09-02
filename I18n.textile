@@ -4,3 +4,6 @@ Russian (devise.ru.yml):
 
 Lithuanian (devise.lt.yml):
 "http://gist.github.com/432788":http://gist.github.com/432788 by "@pacifists":http://github.com/pacifists
+
+French (devise.fr.yml):
+"http://gist.github.com/379988":http://gist.github.com/379988 by "@tadatoshi":http://github.com/tadatoshi
