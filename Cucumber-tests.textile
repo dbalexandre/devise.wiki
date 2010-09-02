@@ -6,7 +6,7 @@ h3. Given the user is authenticated
 Given /^I am an authenticated user$/ do 
   @user = Factory(:user) 
   @user.confirm! 
-  session["warden.user.user.key"] = [@user.class, @user.id]
+  @session["warden.user.user.key"] = [@user.class, @user.id]
 end
 </code>
 </pre>
