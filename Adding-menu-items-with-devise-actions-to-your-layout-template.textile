@@ -28,7 +28,7 @@ I thought it would be nice with a generator for the following, but for now you c
 
 Then use these templates in your application layout. Fx like this
 <pre>
-# /layouts/application.html.erb
+# layouts/application.html.erb
 ul class="hmenu"
   <%= render 'devise/menu/registration_items' %>
   <%= render 'devise/menu/login_items' %>
