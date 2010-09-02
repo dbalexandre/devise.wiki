@@ -1,7 +1,8 @@
 Welcome to the Devise wiki!
 
-Navigate on the links on the right for more information in each topic.
-Don't forget to read the README as well!
+Click on the "Pages" link in the submenu above to see each topic available!
+
+Don't forget to read the README and the initializer copied to your application on installation as well!
 
 h2. Quick Tips
 
