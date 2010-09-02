@@ -46,7 +46,7 @@ Scenario Outline: Creating a new account
       | testing@man.net | secretpass |
       | foo@bar.com     | fr33z3     |
 
-  Scenario: Willing to edit my account
+Scenario: Willing to edit my account
     Given I am a new, authenticated user # beyond this step, your work!
     When I want to edit my account
     Then I should see the account initialization form
