@@ -1,0 +1,11 @@
+If you want to log in using email or login you should overwrite *self.find_for_authentication* method inside *User model*:
+
+<pre>
+<code>
+  def self.find_for_authentication(conditions = {})
+    conditions = ["login LIKE ? or email LIKE ?", conditions[:login], conditions[:login]]
+    #raise StandardError, conditions.inspect
+    super
+  end
+</code>
+</pre>
