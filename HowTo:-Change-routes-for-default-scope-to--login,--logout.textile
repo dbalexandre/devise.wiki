@@ -7,47 +7,51 @@ h2. Steps for Devise 1.1.0 with Rails 3.0.0
 
 All you need to do is to specify in your routes the devise_scope being accessed in that URL:
 
-<pre><code>devise_scope :user do
+```ruby
+devise_scope :user do
   get "/login" => "devise/sessions#new"
 end
-</code></pre>
+```
 
 Since devise_scope is aliased to as, this is equivalent:
 
-<pre><code>as :user do
+```ruby
+as :user do
   get "/login" => "devise/sessions#new"
 end
-</code></pre>
+```
 
 Finally, you can also pass a block to devise_for:
 
-<pre><code>devise_for :users do
+```ruby
+devise_for :users do
   get "/login" => "devise/sessions#new"
 end
-</code></pre>
+```
 
 Similarly for sign_out:
 
-<pre><code>devise_scope :user do
+```ruby
+devise_scope :user do
   get "/logout" => "devise/sessions#destroy"
 end
-</code></pre>
+```
 
 h2. Steps for Devise 1.0.6 with Rails 2.3.5
 
 # in <em>config/initializers/devise.rb</em> change use_default_scope and default_scope (lines 81 and 85)
-<pre><code>
+```ruby
 config.use_default_scope = true
 config.default_scope = :user
-</code></pre>
+```
 
 #2 in <em>config/routes.rb</em> change devise_for route and add custom routes
-<pre><code>
+```ruby
 map.devise_for :users, :path_names => { :sign_in => 'login', :sign_out => 'logout' }
 map.new_user_session 'login', :controller => 'sessions', :action => 'new', :conditions => { :method => :get }
 map.user_session 'login', :controller => 'sessions', :action => 'create', :conditions => { :method => :post }
 map.destroy_user_session 'logout', :controller => 'sessions', :action => 'destroy', :conditions => { :method => :get }
-</code></pre>
+```
 
 Now this gives you already the ability to sign in and sign out through /login and /logout.
 If you use <b>before_filter :authenticate_user!</b> somewhere in your controllers you will see that devise still redirects to <em>/users/login</em>. That is because the path to redirect to is hardcoded in Devise 1.0 due to limitations of Rails 2.3.
