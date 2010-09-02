@@ -4,7 +4,7 @@ I thought it would be nice with a generator for the following, but for now you c
 # views/devise/menu/_login_items.html.erb
 <% if user_signed_in? %>
   <li>
-  <%= link_to('Logout', destroy_user_session_path) if user_signed_in? %>        
+  <%= link_to('Logout', destroy_user_session_path) %>        
   </li>
 <% else %>
   <li>
@@ -17,7 +17,7 @@ I thought it would be nice with a generator for the following, but for now you c
 # views/devise/menu/_registration_items.html.erb
 <% if user_signed_in? %>
   <li>
-  <%= link_to('Edit registration', edit_user_registration_path) if user_signed_in? %>
+  <%= link_to('Edit registration', edit_user_registration_path) %>
   </li>
 <% else %>
   <li>
@@ -27,15 +27,18 @@ I thought it would be nice with a generator for the following, but for now you c
 </pre>
 
 Then use these templates in your `layouts/application.html.erb`,  like this
-<pre><code> 
-&lt;ul class="hmenu"&gt;
-  &lt;%= render 'devise/menu/registration_items' %&gt;
-  &lt;%= render 'devise/menu/login_items' %&gt;
-&lt;/ul&gt;
-&lt;%= yield %&gt;
-</code></pre>
+
+<pre> 
+# layouts/application.html.erb
+<ul class="hmenu">
+  <%= render 'devise/menu/registration_items' %>
+  <%= render 'devise/menu/login_items' %>
+</ul>
+<%= yield %>
+</pre>
 
 Add some menu styling to the css (here for a horizontal menu)
+
 <pre>
 ul.hmenu {
   list-style: none;	
