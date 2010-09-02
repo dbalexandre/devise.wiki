@@ -10,3 +10,5 @@ You just need to tell Warden that you are providing a custom failure, so it won'
       end
       warden.custom_failure! if performed?
     end</code></pre>
+
+In Rails 3, HTTP Authentication will just be a rack middleware, and such issues could be easily avoided if it's called first than the Warden middleware. :)
