@@ -21,7 +21,7 @@ before_create :create_login
 require 'strscan'              
     email = StringScanner.new(self.email)
     email.scan_until(/@/)
-    login_taken = ::User.find(:first => { :login => email.pre_match })
+    login_taken = ::User.where( :login => email.pre_match).first
     unless login_taken
       self.login = email.pre_match
     else	
@@ -30,7 +30,7 @@ require 'strscan'
   end
 
   def self.find_for_database_authentication(conditions)
-    self.find(:first => { :login => conditions[:email] }) || self.find(:first => { :email => conditions[:email] })
+    self.where(:login => conditions[:email]).first || self.where(:email => conditions[:email]).first
   end
 </code>
 </pre>
