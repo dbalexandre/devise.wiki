@@ -2,13 +2,27 @@ How to specify Custom Layouts for pages rendered by Devise:
 
 Option #1 is to define different layouts for devise controller actions in ApplicationController:
 
-<pre>
-<code>
+<pre><code>
   layout :layout_by_resource
 
   def layout_by_resource
     if devise_controller?
       "layout_name_for_devise"
+    else
+      "application"
+    end
+  end
+</code>
+</pre>
+
+This option also allows you to set a layout per role:
+
+<pre><code>
+  layout :layout_by_resource
+
+  def layout_by_resource
+    if devise_controller? && resource_name == :admin
+      "layout_name_for_devise_admin"
     else
       "application"
     end
