@@ -4,7 +4,9 @@ Controller specs won't work out of the box if you're using any of devise's utili
 
 As of rspec-rails-2.0.0.beta.12 and devise-1.1.rc2, the best way to put devise in your specs is simply to add the following into each of your controller specs.
 
-bc.  include Devise::TestHelpers
+```ruby
+include Devise::TestHelpers
+```
 
 h2. RSpec2 view tests with Rails3
 
@@ -12,7 +14,8 @@ For RSpec2 view tests with Rails3 you may need to stub out the "resource" and "r
 
 spec/views/devise/sessions/new.html.erb_spec.rb:
 
-bc.. require 'spec_helper'
+```ruby
+require 'spec_helper'
 require 'devise/test_helpers'
 
 describe "devise/sessions/new.html.erb" do
@@ -39,3 +42,4 @@ describe "devise/sessions/new.html.erb" do
     end
   end
 end
+```
