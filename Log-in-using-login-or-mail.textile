@@ -20,13 +20,13 @@ before_create :create_login
   def create_login
 require 'strscan'              
     email = StringScanner.new(self.email)
-   	email.scan_until(/@/)
-		login_taken = ::User.first(:conditions => { :login => email.pre_match })
-		unless login_taken
-			self.login = email.pre_match
-		else	
-			self.login = self.email
-		end	       
+    email.scan_until(/@/)
+    login_taken = ::User.first(:conditions => { :login => email.pre_match })
+    unless login_taken
+      self.login = email.pre_match
+    else	
+      self.login = self.email
+    end	       
   end
 
   def self.find_for_database_authentication(conditions)
