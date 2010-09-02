@@ -20,3 +20,6 @@ List of 3rd party Devise extensions.
 
 *openid_authenticatable* - Adds support for "OpenID":http://openid.net authentication.
 "http://github.com/nbudin/devise_openid_authenticatable":http://github.com/nbudin/devise_openid_authenticatable
+
+*auth_assistant* - Assists in configuring full a13n/a14n solution with devise and cancan, including role permissions.
+"http://github.com/kristianmandrup/auth-assistant":http://github.com/kristianmandrup/auth-assistant
