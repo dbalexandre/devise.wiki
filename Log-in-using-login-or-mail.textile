@@ -3,7 +3,7 @@ If you want to log in using email or login you should overwrite *self.find_for_a
 <pre>
 <code>
   def self.find_for_authentication(conditions = {})
-    conditions = ["login LIKE ? or email LIKE ?", conditions[:login], conditions[:login]]
+    conditions = ["login LIKE ? or email LIKE ?", conditions[:login], conditions[:email]]
     #raise StandardError, conditions.inspect
     super
   end
