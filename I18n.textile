@@ -16,3 +16,6 @@ Swedish (devise.sv.yml)
 
 Italian (devise.it.yml)
 "http://gist.github.com/443837":http://gist.github.com/443837 by "@dn2k":http://github.com/dn2k
+
+Dutch (devise.nl.yml)
+"http://gist.github.com/448125":http://gist.github.com/448125 by "@wilco":http://github.com/wilco
