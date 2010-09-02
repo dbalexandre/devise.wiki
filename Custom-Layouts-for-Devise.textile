@@ -42,7 +42,7 @@ config.to_prepare {
 
 This needs to be done in a to_prepare callback because it's executed once in production and before each request in development.
 
-Option #3 is to set the layout for a specific action of a specific controller using application_controller.rb
+Option #3 is to set the layout for a specific action of a specific Devise controller using application_controller.rb
 
 <pre>
 <code>
