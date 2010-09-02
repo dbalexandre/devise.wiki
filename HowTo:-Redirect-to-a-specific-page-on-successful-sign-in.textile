@@ -12,7 +12,7 @@ By default, it first tries to find a resource_root_path, otherwise it uses the r
   end
 </code></pre>
 
-If none of these are defined, root_path is used. However, if this default is not enough, you can customize it, for example:
+If none of these are defined, root_path is used. However, if this default is not enough, you can customize it in ApplicationController. For example:
 
 <pre><code>
   def after_sign_in_path_for(resource)
