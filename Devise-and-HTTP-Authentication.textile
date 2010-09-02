@@ -22,3 +22,7 @@ Note that the strategy @:database_authenticatable@ automatically responds to HTT
 To prevent this collision, you will either need to deactivate the HTTP Authentication on the webserver, or prevent it from being passed on to the application (Nginx for example "cannot do this by default":http://wiki.nginx.org/NginxHttpAuthBasicModule), or protect your application in some other way (e.g. with a global session-based before_filter and a simple login form).
 
 Here's a simple "rack middleware":http://gist.github.com/519273 to prevent the HTTP Authentication header from being passed on to your application.
+
+h3. Problems after removing HTTP authentication
+
+If you have removed HTTP authentication from your application, the browser may continue to send its saved user name and password prior to each page request even though it is no longer needed.  When this happens on a login page, Devise will use the browser's saved credentials instead of the user supplied information likely causing login to fail.  Accessing the application from a URL without saved HTTP information or simply closing and restarting the browser should alleviate the problem.
