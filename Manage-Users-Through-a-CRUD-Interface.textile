@@ -1,5 +1,5 @@
 +Administer Your Users+
-Devise is great because of it's flexibility so performing basic CRUD actions on the User model is actually no different than creating CRUD actions for anything else in Rails. 
+Devise is great because of its flexibility so performing basic CRUD actions on the User model is actually no different than creating CRUD actions for anything else in Rails. 
 
 There are a couple things to remember though:
 
