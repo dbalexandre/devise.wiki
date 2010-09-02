@@ -4,6 +4,7 @@ The default url to be used after signing in. This is used by all Devise controll
 
 By default, it first tries to find a resource_root_path, otherwise it uses the root path. For a user scope, you can define the default url in the following way:
 
+h4. Rails 2
 <pre><code>
   map.user_root '/users', :controller => 'users' # creates user_root_path
 
@@ -11,6 +12,14 @@ By default, it first tries to find a resource_root_path, otherwise it uses the r
     user.root :controller => 'users' # creates user_root_path
   end
 </code></pre>
+
+h4. Rails 3
+<pre><code>
+  namespace :user do
+    root :to => "users#index"
+  end
+</code></pre>
+
 
 If the resource root path is not defined, root_path is used. However, if this default is not enough, you can customize it in ApplicationController. For example:
 
