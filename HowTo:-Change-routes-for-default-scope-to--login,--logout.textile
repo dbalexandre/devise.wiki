@@ -7,24 +7,21 @@ h2. Steps for Devise 1.1.0 with Rails 3.0.0.RC
 
 All you need to do is to specify in your routes the devise_scope being accessed in that URL:
 
-<pre><code>
-devise_scope :user do
+<pre><code>devise_scope :user do
   get "/sign_in" => "devise/sessions#new"
 end
 </code></pre>
 
 Since devise_scope is aliased to as, this is equivalent:
 
-<pre><code>
-as :user do
+<pre><code>as :user do
   get "/sign_in" => "devise/sessions#new"
 end
 </code></pre>
 
 Finally, you can also pass a block to devise_for:
 
-<pre><code>
-devise_for :users do
+<pre><code>devise_for :users do
   get "/sign_in" => "devise/sessions#new"
 end
 </code></pre>
