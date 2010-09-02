@@ -42,3 +42,5 @@ before_create :create_login
   end
 </code>
 </pre>
+
+*For the Rails 2 version* (1.0 tree): Use @self.find_for_authentication@ as the finding method.
