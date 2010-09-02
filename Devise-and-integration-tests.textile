@@ -9,4 +9,4 @@ Here is an example on how to properly check the redirect using Devise with Cucum
       visit location
     end</code></pre>
 
-Summarizing, you just have to use the values in @integration_session and not @response, because just the first contains rack app information. Since we will be using rack_test in Rails 3, that should be fixed. :)
+Summarizing, you just have to use the values in @integration_session and not @response, because just the first contains rack app information.
