@@ -17,7 +17,7 @@ ruby script/generate devise_views
 </code></pre>
 Or following for Rails3
 <pre><code>
-ruby generate devise_views
+rails generate devise_views
 </code></pre>
 
 After this you should change view in app/views/devise/sessions/new.html.erb. First field in form is the one that should be used for sign in.
