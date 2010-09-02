@@ -3,7 +3,7 @@ When you are using only one role with Devise you may want to change the sign in 
 
 This does not work by default because Devise inspects the URL to find which scope you are accessing. So when it sees "/users/login", it knows the scope is "user", however, when you access "/login", Devise cannot know which scope it should use. Luckily, Devise provides a mechanism to specify a default scope, allowing us to have short URLs.
 
-h2. Steps for Devise 1.1.0 with Rails 3.0.0.RC
+h2. Steps for Devise 1.1.0 (prerelease) with Rails 3.0.0.RC
 
 All you need to do is to specify in your routes the devise_scope being accessed in that URL:
 
@@ -24,6 +24,42 @@ Finally, you can also pass a block to devise_for:
 <pre><code>devise_for :users do
   get "/sign_in" => "devise/sessions#new"
 end
+</code></pre>
+
+h3. Complete solution
+
+Another complete solution that creates the shortcut urls /signin, /signup and /signout but leaves all others alone. This only works with the latest Rails 3 and Devise from github!
+<pre><code>devise_for :user, :path => 'account', :skip => [:sessions, :registration] do
+  scope :controller => 'devise/sessions', :as => :user_session do
+    get  :new,     :path => 'signin'
+    post :create,  :path => 'signin', :as => ""
+    get  :destroy, :path => 'signout'
+  end
+  resource :registration, :only => [:edit, :update, :destroy], :as => :user_registration,
+           :path => 'account', :controller => 'devise/registrations'
+  scope :controller => 'devise/registrations', :as => :user_registration do
+    get  :new,     :path => 'signup', :as => "new"
+    post :create,  :path => 'signup', :as => ""
+  end
+end
+</code></pre>
+
+generates these URLs
+<pre><code>      new_user_session GET    /signin(.:format)                   {:action=>"new", :controller=>"devise/sessions"}
+          user_session POST   /signin(.:format)                   {:action=>"create", :controller=>"devise/sessions"}
+  destroy_user_session GET    /signout(.:format)                  {:action=>"destroy", :controller=>"devise/sessions"}
+                       PUT    /account(.:format)                  {:action=>"update", :controller=>"devise/registrations"}
+                       DELETE /account(.:format)                  {:action=>"destroy", :controller=>"devise/registrations"}
+edit_user_registration GET    /account/edit(.:format)             {:action=>"edit", :controller=>"devise/registrations"}
+ new_user_registration GET    /signup(.:format)                   {:action=>"new", :controller=>"devise/registrations"}
+     user_registration POST   /signup(.:format)                   {:action=>"create", :controller=>"devise/registrations"}
+                       POST   /account/password(.:format)         {:action=>"create", :controller=>"devise/passwords"}
+     new_user_password GET    /account/password/new(.:format)     {:action=>"new", :controller=>"devise/passwords"}
+         user_password PUT    /account/password(.:format)         {:action=>"update", :controller=>"devise/passwords"}
+    edit_user_password GET    /account/password/edit(.:format)    {:action=>"edit", :controller=>"devise/passwords"}
+                       POST   /account/confirmation(.:format)     {:action=>"create", :controller=>"devise/confirmations"}
+ new_user_confirmation GET    /account/confirmation/new(.:format) {:action=>"new", :controller=>"devise/confirmations"}
+     user_confirmation GET    /account/confirmation(.:format)     {:action=>"show", :controller=>"devise/confirmations"}
 </code></pre>
 
 h2. Steps for Devise 1.1.RC0 with Rails 3.0.0Beta3
