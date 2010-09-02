@@ -12,7 +12,8 @@ bc. before(:each) do
   request.env["devise.mapping"] = Devise.mappings[:user]
 end 
 
-------------------------------------------------------------------------------------
+h2. RSpec2 view tests wtih Rails3
+
 For RSpec2 view tests with Rails3 you may need to stub out the "resource" and "resource_name" methods in @view to return the information for the model you're using, and also stub out the "devise_mapping" method to return Devise.mappings.  Here's an example view test for devise/sessions/new.html.erb where Devise is configured to use the "User" model:
 
 spec/views/devise/sessions/new.html.erb_spec.rb:
