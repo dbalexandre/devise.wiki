@@ -13,3 +13,6 @@ Catalan (devise.ca.yml):
 
 Swedish (devise.sv.yml)
 "http://gist.github.com/440569":http://gist.github.com/440569 by "@flojon":http://github.com/flojon
+
+Italian (devise.it.yml)
+"http://gist.github.com/443837":http://gist.github.com/443837 by "@dn2k":http://github.com/dn2k
