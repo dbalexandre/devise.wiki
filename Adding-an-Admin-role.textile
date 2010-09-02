@@ -4,15 +4,15 @@ First generate the model and migration for the Admin role:
 
 Configure your Admin model
 
-<pre>
+<pre><code>
 class Admin < ActiveRecord::Base
   devise :database_authenticatable, :trackable, :timeoutable, :lockable  
   attr_accessible :email, :password, :password_confirmation
 end
-</pre>
+</code></pre>
 
-Adjust the generated migration (fx no need for indexes here!)
-<pre>
+Adjust the generated migration:
+<pre><code>
 class DeviseCreateAdmins < ActiveRecord::Migration
   def self.up
     create_table(:admins) do |t|
@@ -27,12 +27,12 @@ class DeviseCreateAdmins < ActiveRecord::Migration
     drop_table :admins
   end
 end
-</pre>
+</code></pre>
 
 Routes should be automatically updated to contain the following
-<pre>
+<pre><code>
   devise_for :admins
   devise_for :users
-</pre>
+</code></pre>
 
 Enjoy!
