@@ -2,7 +2,7 @@ First generate the model and migration for the Admin role:
 
 `$ rails generate devise Admin`
 
-Configure you Admin model
+Configure your Admin model
 
 <pre>
 class Admin < ActiveRecord::Base
