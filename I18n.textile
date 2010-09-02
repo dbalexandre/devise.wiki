@@ -22,6 +22,7 @@ Dutch (devise.nl.yml)
 
 Spanish (devise.es.yml)
 "http://gist.github.com/448139":http://gist.github.com/448139 by "@pacoguzman":http://github.com/pacoguzman
+"http://gist.github.com/463944":http://gist.github.com/463944 by "@eduludi":http://github.com/eduludi
 
 Polish (devise.pl.yml)
 "http://gist.github.com/455635":http://gist.github.com/455635 by "@sickill":http://github.com/sickill
