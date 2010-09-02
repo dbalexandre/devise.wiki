@@ -1,0 +1,7 @@
+If you want to return a custom 401 response from your controller you can let Warden know that by calling:
+
+    warden.custom_failure!
+
+This lets Warden provide a way to return a 401 without Warden defering to the failure app. You can then simply return your response with the 401 status code:
+
+    format.json { render :json => { :error => 'Could not authenticate you.' }, :status => 401 }
