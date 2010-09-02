@@ -1,3 +1,6 @@
 Russian (devise.ru.yml):
 "http://gist.github.com/428830":http://gist.github.com/428830, by "@korobkov":http://github.com/korobkov
 "http://gist.github.com/428668":http://gist.github.com/428668, by "@sergio-fry":http://github.com/sergio-fry
+
+Lithuanian (devise.lt.yml):
+"http://gist.github.com/432788":http://gist.github.com/432788 by "@pacifists":http://github.com/pacifists
