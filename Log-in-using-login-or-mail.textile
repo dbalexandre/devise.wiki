@@ -4,8 +4,7 @@ If you want to log in using email or login you should overwrite *self.find_for_d
 <code>
   def self.find_for_database_authentication(conditions)
     value = conditions[authentication_keys.first]
-    conditions = ["username = ? or email = ?", value, value]
-    find(:first, conditions)
+    where(["username = :value OR email = :value", { :value => value }]).first
   end
 </code>
 </pre>
