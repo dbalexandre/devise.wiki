@@ -26,6 +26,14 @@ Finally, you can also pass a block to devise_for:
 end
 </code></pre>
 
+h3. Similarly for sign_out
+
+<pre><code>devise_scope :user do
+  get "/sign_out" => "devise/sessions#destroy"
+end
+</code></pre>
+
+
 h3. Complete solution
 
 Another complete solution that creates the shortcut urls /signin, /signup and /signout but leaves all others alone. This only works with the latest Rails 3 and Devise from github!
