@@ -1,0 +1,38 @@
+When you are using only one role with Devise you may want to change the sign in and sign out routes to
+<b>/login</b> and <b>/logout</b> (instead of /users/login and /users/logout).
+
+h2. Steps for Devise 1.0.6 with Rails 2.3.5
+
+# in <em>config/initializers/devise.rb</em> change use_default_scope and default_scope (lines 81 and 85)
+<pre><code>
+config.use_default_scope = true
+config.default_scope = :user
+</code></pre>
+
+#2 in <em>config/routes.rb</em> change devise_for route and add custom routes
+<pre><code>
+map.devise_for :users, :path_names => { :sign_in => 'login', :sign_out => 'logout' }
+map.new_user_session 'login', :controller => 'sessions', :action => 'new', :conditions => { :method => :get }
+map.user_session 'login', :controller => 'sessions', :action => 'create', :conditions => { :method => :post }
+map.destroy_user_session 'logout', :controller => 'sessions', :action => 'destroy', :conditions => { :method => :get }
+</code></pre>
+
+Now this gives you already the ability to sign in and sign out through /login and /logout.
+If you use <b>before_filter :authenticate_user!</b> somewhere in your controllers you will see that devise still redirects to <em>/users/login</em>. That is because the path to redirect to is hardcoded in Devise 1.0 due to limitations of Rails 2.3.
+
+To get around this we have to change the hardcoded line in devise.
+
+#3 unpack Devise to your project
+<code>
+rake gems:unpack
+</code>
+
+#4 change the hardcoded <em>line 26</em> in <em>vendor/gems/devise-1.0.6/lib/devise/failure_app.rb</em>
+from
+<code>
+"#{mapping.parsed_path}/#{mapping.path_names[:sign_in]}"
+</code>
+to
+<code>
+"/#{mapping.path_names[:sign_in]}"
+</code>
