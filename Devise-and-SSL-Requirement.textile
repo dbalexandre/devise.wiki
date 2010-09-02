@@ -1,4 +1,4 @@
-For Devise 1.0, one way to do sign-ins over SSL is illustrated here: "http://gist.github.com/393520":http://gist.github.com/393520
+For Devise 1.0, one way to do sign-ins over SSL is:
 
 <pre><code># in app/controllers/application_controller.rb
 
@@ -12,7 +12,14 @@ end
 Devise.setup do |config|
   ... stuff ...
 end
-Devise::SessionsController.ssl_required :new, :create
+
+SessionsController.ssl_required :new, :create
 </code></pre>
 
-You need to install the ssl_requirement plugin, obviously.
+For Devise 1.1, you need to do at the bottom:
+
+<pre><code>Devise::SessionsController.ssl_required :new, :create</code></pre>
+
+You need to install the ssl_requirement plugin, obviously. If the code above just require ssl on the first request in development, you may need to move the last line to a config.to_prepare block inside config/application.rb or config/environment.rb:
+
+<pre><code>config.to_prepare { SessionsController.ssl_required :new, :create }</code></pre>
