@@ -1,0 +1,7 @@
+List of 3rd party Devise extensions.
+
+*facebook_connectable* - Adds support for Facebook Connect authentication, and optionally fetching user info from Facebook in the same step.
+"http://github.com/grimen/devise_facebook_connectable":http://github.com/grimen/devise_facebook_connectable
+
+*invitable* - Adds support for send account invitations by email.
+"http://github.com/scambra/devise_invitable":http://github.com/scambra/devise_invitable
