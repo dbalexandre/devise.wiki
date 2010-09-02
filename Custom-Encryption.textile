@@ -1,0 +1,16 @@
+When working with a legacy database where a non-supported password encryption method is used, you can implement a custom encryptor by loading the following in an initializer:
+
+<pre><code>module Devise
+  module Encryptors
+    class Md5 < Base
+      def self.digest(password, stretches, salt, pepper)
+        str = [password, salt].flatten.compact.join
+        Digest::MD5.hexdigest(str)
+      end
+    end
+  end
+end</code></pre>
+
+The above will authenticate using non-salted MD5-hashed passwords (a terrible idea, but such are legacy apps). You can then set this as your encryptor in @config/devise.rb@:
+
+<pre><code>config.encryptor = :md5</code></pre>
