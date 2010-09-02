@@ -27,7 +27,7 @@ end</code></pre>
   And %{I press "Sign in"}
 end</code></pre>
 
-Be sure to handle Confirmable if you had this module enabled (that is, specify confirmation attribute when creating a user).
+Be sure to handle Confirmable if you had this module enabled (that is, specify confirmation attributes when creating a user).
 
 h3. Authenticating using warden
 
