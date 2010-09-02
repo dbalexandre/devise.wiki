@@ -17,6 +17,23 @@ map.user_session 'login', :controller => 'sessions', :action => 'create', :condi
 map.destroy_user_session 'logout', :controller => 'sessions', :action => 'destroy', :conditions => { :method => :get }
 </code></pre>
 
+h2. Steps for Devise 1.1.RC0 with Rails 3.0.0Beta3
+
+# in <em>config/initializers/devise.rb</em> change use_default_scope and default_scope (lines 98 and 102)
+<pre><code>
+config.use_default_scope = true
+config.default_scope = :user
+</code></pre>
+
+#2 in <em>config/routes.rb</em> change devise_for route and add custom routes
+<pre><code>
+devise_for :users, :path_names => { :sign_in => 'login', :sign_out => 'logout' }
+ match 'login', :to => 'devise/sessions#new', :as => "new_user_session"
+ match 'login', :to => 'devise/sessions#create', :as => "user_session"
+ match 'logout', :to  => 'devise/sessions#destroy', :as => "destroy_user_session"
+ match 'signup', :to => 'devise/registrations#new', :as => "new_user_registration"
+</code></pre>
+
 Now this gives you already the ability to sign in and sign out through /login and /logout.
 If you use <b>before_filter :authenticate_user!</b> somewhere in your controllers you will see that devise still redirects to <em>/users/login</em>. That is because the path to redirect to is hardcoded in Devise 1.0 due to limitations of Rails 2.3.
 
