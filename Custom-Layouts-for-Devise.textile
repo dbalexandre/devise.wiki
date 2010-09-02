@@ -32,6 +32,8 @@ This option also allows you to set a layout per role:
 
 Option #2 is to set the layout for a specific controller using a callback in config/environment.rb:
 
+**Question: is this only of Devise 1.1? Doesn't seem to work on Devise 1.0. Is there an alternative way for Devise 1.0?** 
+
 <pre>
 <code>
 config.to_prepare { 
