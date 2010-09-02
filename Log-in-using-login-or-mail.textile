@@ -17,13 +17,11 @@ Another way to do this is me.com and gmail style. You allow an email or the user
 <code>
 before_create :create_login
 
-  def create_login
-require 'strscan'              
-    email = StringScanner.new(self.email)
-    email.scan_until(/@/)
-    login_taken = ::User.where( :login => email.pre_match).first
+  def create_login             
+    email = self.email.split(/@/)
+    login_taken = User.where( :login => email[0]).first
     unless login_taken
-      self.login = email.pre_match
+      self.login = email[0]
     else	
       self.login = self.email
     end	       
