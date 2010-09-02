@@ -1,0 +1,12 @@
+Some snippets how to test Devise with Cucumber:
+
+h3. Given the user is authenticated
+<pre>
+<code>
+Given /^I am an authenticated user$/ do 
+  @user = Factory(:user) 
+  @user.confirm! 
+  session["warden.user.user.key"] = [@user.class, @user.id]
+end
+</code>
+</pre>
