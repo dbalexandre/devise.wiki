@@ -1,0 +1,25 @@
+From the source (devise / lib / devise / controllers / helpers.rb):
+
+The default url to be used after signing in. This is used by all Devise controllers and you can overwrite it in your ApplicationController to provide a custom hook for a custom resource.
+
+By default, it first tries to find a resource_root_path, otherwise it uses the root path. For a user scope, you can define the default url in the following way:
+
+<pre><code>
+  map.user_root '/users', :controller => 'users' # creates user_root_path
+
+  map.resources :users do |users|
+    users.root # creates user_root_path
+  end
+</code></pre>
+
+If none of these are defined, root_path is used. However, if this default is not enough, you can customize it, for example:
+
+<pre><code>
+  def after_sign_in_path_for(resource)
+    if resource.is_a?(User) && resource.can_publish?
+      publisher_url
+    else
+      super
+    end
+  end
+</code></pre>
