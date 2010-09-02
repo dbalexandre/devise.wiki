@@ -35,3 +35,6 @@ Chinese Traditional (devise.zh-TW.yml)
 "http://gist.github.com/477126":http://gist.github.com/477126 by "@gugod":http://github.com/gugod
 Chinese Traditional (devise.zh-cn.yml)
 "http://gist.github.com/482530":http://gist.github.com/482530 by "@doabit":http://github.com/doabit
+
+German (devise.de.yml)
+"http://gist.github.com/520859":http://gist.github.com/520859 by "@chrugail":http://github.com/chrugail
