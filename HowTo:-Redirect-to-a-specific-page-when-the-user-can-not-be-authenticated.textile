@@ -1,7 +1,7 @@
 If a user is not authenticatable you can redirect to a specific page. 
 
 For this example we want to use the entire URL with a particular sub-domain. Devise use the path not the entire url by default.
-The workaround is to use a custom failure app inherit from Devise failure app.
+The workaround is to use a custom failure app inherited from Devise failure app.
 
 <pre><code>
   class CustomFailure < Devise::FailureApp
