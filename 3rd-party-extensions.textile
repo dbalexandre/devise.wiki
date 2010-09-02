@@ -23,3 +23,6 @@ List of 3rd party Devise extensions.
 
 *auth_assistant* - Assists in configuring full a13n/a14n solution with devise and cancan, including role permissions.
 "http://github.com/kristianmandrup/auth-assistant":http://github.com/kristianmandrup/auth-assistant
+
+*devise-ripple* - Strategy for using Riak as a backend
+"http://github.com/frank06/devise-ripple":http://github.com/frank06/devise-ripple
