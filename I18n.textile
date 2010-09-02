@@ -10,3 +10,6 @@ French (devise.fr.yml):
 
 Catalan (devise.ca.yml):
 "http://gist.github.com/438989":http://gist.github.com/438989 by "@codegram":http://github.com/codegram
+
+Swedish (devise.sv.yml)
+"http://gist.github.com/440569":http://gist.github.com/440569 by "@flojon":http://github.com/flojon
