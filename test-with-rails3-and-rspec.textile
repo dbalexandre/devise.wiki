@@ -1,0 +1,13 @@
+There is an issue if you want to test your controllers with the latest version of rails/rspec (at least rail 3.0.0.rc and rspec 2.0.0.beta.19).
+
+@devise.mapping@ are not set in the request. The simple workaround for now is to set it in a @before@ block.
+
+If you have mappings like this:
+
+bc. devise_for :users
+
+Just add in your spec 
+
+bc. before(:each) do
+  request.env["devise.mapping"] = Devise.mappings[:user]
+end 
