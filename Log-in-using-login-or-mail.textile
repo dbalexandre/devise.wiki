@@ -1,0 +1,11 @@
+If you want to log in using email or login you should overwrite *self.find_for_database_authentication* method inside *User model*:
+
+<pre>
+<code>
+  def self.find_for_database_authentication(conditions)
+    conditions = ["username = ? or email = ?", conditions[authentication_keys.first], conditions[authentication_keys.first]]
+    # raise StandardError, conditions.inspect
+    super
+  end
+</code>
+</pre>
