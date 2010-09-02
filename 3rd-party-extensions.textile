@@ -14,3 +14,6 @@ List of 3rd party Devise extensions.
 
 *rpx_connectable* - Adds support for "RPX":http://www.rpxnow.com authentication. "RPX":http://www.rpxnow.com provides free and paid services to handle many authentication providers (facebook, twitter, OpenID...) using a single API.
 "http://github.com/slainer68/devise_rpx_connectable":http://github.com/slainer68/devise_rpx_connectable
+
+*cas_authenticatable* - Adds support for single sign-on via "CAS":http://www.jasig.org/cas and CAS-implementing servers.
+"http://github.com/nbudin/devise_cas_authenticatable":http://github.com/nbudin/devise_cas_authenticatable
