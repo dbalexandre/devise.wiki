@@ -5,3 +5,5 @@ You can use the README as a main guide for using Devise. Here we are just going 
 [[Devise and integration tests]]
 
 [[Devise and HTTP Authentication]]
+
+[[HowTo: Change routes for default scope to /login, /logout]]
