@@ -10,6 +10,16 @@ If you want to log in using email or login you should overwrite *self.find_for_d
 </code>
 </pre>
 
+With Mongoid:
+<pre>
+<code>
+  def self.find_for_database_authentication(conditions)
+    value = conditions[authentication_keys.first]
+    self.first(:conditions => {:username => value}) || self.first(:conditions => {:email => value})
+  end
+</code>
+</pre>
+
 
 Another way to do this is me.com and gmail style. You allow an email or the username of the email. For public facing accounts, this has more security. Rather than allow some hacker to enter a username and then just guess the password, they would have no clue what the user's email is. Just to make it easier on the user for logging in, allow a short form of their email to be used e.g "someone@domain.com" or just "someone" for short.
 
