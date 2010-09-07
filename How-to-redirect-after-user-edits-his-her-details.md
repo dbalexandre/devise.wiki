@@ -9,9 +9,9 @@ To disable current password:
 5. Scroll to the **def_update** method and replace **if resource.update_with_password(params[resource_name])** with **if resource.update_attributes(params[resource_name])**
 6. In /models/user.rb, add the following method:
 
-**  def password_required?
+  def password_required?
     new_record?
-  end **
+  end
 
 Thats it! 
 
