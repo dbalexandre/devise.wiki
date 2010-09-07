@@ -5,7 +5,7 @@ Normally, after one edits the user form and submits. The page is redirected to t
 
 ```ruby
 def after_update_path_for(resource)
-  edit_user_registration_path 
+  edit_user_registration_path # You can put whatever path you want here
 end
 ```
 
