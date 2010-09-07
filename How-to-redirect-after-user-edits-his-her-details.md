@@ -9,4 +9,10 @@ Normally, after one edits the user form and submits. The page is redirected to t
 ..end
 ``` 
 
+```ruby¬
+  ··def foo¬
+  ····puts 'bar'¬
+  ··end¬
+  ```
+
 The above code, will redirect the user back to the edit page, after the form submits
