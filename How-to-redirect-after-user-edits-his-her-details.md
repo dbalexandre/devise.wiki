@@ -4,7 +4,7 @@ Normally, after one edits the user form and submits. The page is redirected to t
 2. Anywhere on the file. Include this method
 
 `def after_update_path_for(resource)
-    edit_user_registration_path
-  end` 
+edit_user_registration_path 
+end` 
 
 The above code, will redirect the user back to the edit page, after the form submits
