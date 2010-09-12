@@ -1,13 +1,37 @@
-List of 3rd party Devise extensions.
+h2. List of 3rd party Devise extensions.
+
+h3. ORM support
+
+*mm-devise* - Mongo Mapper support
+"http://github.com/kristianmandrup/auth-assistant":http://github.com/kristianmandrup/mm-devise
+
+*dm-devise* - Data Mapper support
+http://github.com/jm81/dm-devise
+
+*devise-couch - Couch DB support
+http://github.com/shenoudab/devise_couch
+
+*devise-ripple* - Riak support
+"http://github.com/frank06/devise-ripple":http://github.com/frank06/devise-ripple
+
+h3. Miscellaneous
+
+*auth_assistant* - Assists in configuring a full Session solution with *devise* and *cancan* and *roles*, including convenient view and controller helpers,  a Permission system, Role strategies integration, all with support for multiple ORMs. (Rails 3 only)
+"http://github.com/kristianmandrup/auth-assistant":http://github.com/kristianmandrup/auth-assistant
+
+*invitable* - Adds support for send account invitations by email.
+"http://github.com/scambra/devise_invitable":http://github.com/scambra/devise_invitable
+
+*devise_traceable* - Tracing Devise Model (Model Stamp login and logout)
+"http://github.com/shenoudab/devise_traceable":http://github.com/shenoudab/devise_traceable
+
+h3. External authentication integration
 
 *facebook_connectable* - Adds support for Facebook Connect authentication, and optionally fetching user info from Facebook in the same step.
 "http://github.com/grimen/devise_facebook_connectable":http://github.com/grimen/devise_facebook_connectable
 
 *oauth2_authenticatable* - Adds support for OAuth2 (Facebook Graph) authentication.
 "http://github.com/bhbryant/devise_oauth2_authenticatable":http://github.com/bhbryant/devise_oauth2_authenticatable
-
-*invitable* - Adds support for send account invitations by email.
-"http://github.com/scambra/devise_invitable":http://github.com/scambra/devise_invitable
 
 *imapable* - Adds support for authentication via imap, a great solution for internal application where no LDAP server exists.
 "http://github.com/joshk/devise_imapable":http://github.com/joshk/devise_imapable
@@ -24,14 +48,6 @@ List of 3rd party Devise extensions.
 *openid_authenticatable* - Adds support for "OpenID":http://openid.net authentication.
 "http://github.com/nbudin/devise_openid_authenticatable":http://github.com/nbudin/devise_openid_authenticatable
 
-*auth_assistant* - Assists in configuring full a13n/a14n solution with devise and cancan, including role permissions.
-"http://github.com/kristianmandrup/auth-assistant":http://github.com/kristianmandrup/auth-assistant
-
-*devise-ripple* - Strategy for using Riak as a backend
-"http://github.com/frank06/devise-ripple":http://github.com/frank06/devise-ripple
-
-*devise_traceable* - Tracing Devise Model (Model Stamp login and logout)
-"http://github.com/shenoudab/devise_traceable":http://github.com/shenoudab/devise_traceable
-
 *devise_webmoney* - Adds support for "Webmoney":http://www.webmoney.ru authentication
 "http://github.com/SkyEagle/devise_webmoney.git":http://github.com/SkyEagle/devise_webmoney.git
+
