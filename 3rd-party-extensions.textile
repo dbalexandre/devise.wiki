@@ -6,10 +6,10 @@ h3. ORM support
 "http://github.com/kristianmandrup/auth-assistant":http://github.com/kristianmandrup/mm-devise
 
 *dm-devise* - Data Mapper support
-http://github.com/jm81/dm-devise
+"http://github.com/jm81/dm-devise":http://github.com/jm81/dm-devise
 
-*devise-couch - Couch DB support
-http://github.com/shenoudab/devise_couch
+*devise-couch* - Couch DB support
+"http://github.com/shenoudab/devise_couch":http://github.com/shenoudab/devise_couch
 
 *devise-ripple* - Riak support
 "http://github.com/frank06/devise-ripple":http://github.com/frank06/devise-ripple
