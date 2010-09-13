@@ -33,6 +33,9 @@ h3. External authentication integration
 *oauth2_authenticatable* - Adds support for OAuth2 (Facebook Graph) authentication.
 "http://github.com/bhbryant/devise_oauth2_authenticatable":http://github.com/bhbryant/devise_oauth2_authenticatable
 
+*devise-twitter* - Adds Sign in via Twitter and Connect your account to Twitter functionality 
+"http://github.com/MSch/devise-twitter":http://github.com/MSch/devise-twitter
+
 *imapable* - Adds support for authentication via imap, a great solution for internal application where no LDAP server exists.
 "http://github.com/joshk/devise_imapable":http://github.com/joshk/devise_imapable
 
