@@ -36,7 +36,7 @@ before_create :create_login
   end
 ```
 
-*For the Rails 2 version* (1.0 tree): There is no find_for_database_authentication method, so use @self.find_for_authentication@ as the finding method.
+*For the Rails 2 version* (1.0 tree): There is no @find_for_database_authentication@ method, so use @self.find_for_authentication@ as the finding method.
 
 ```ruby
   def self.find_for_authentication(conditions)
