@@ -15,6 +15,15 @@ h2. Rails 3
   end
 ```
 
+If you are simply want to change the redirect url, you can just do this:
+
+```ruby
+  class CustomFailure < Devise::FailureApp
+    def redirect_url
+      new_user_session_url(:subdomain => 'secure')
+    end
+  end
+```
 And add the following in config/initializers/devise.rb:
 
 ```ruby
