@@ -49,7 +49,7 @@ The easiest way of supporting an admin role is to simply add an attribute that c
 $ rails generate migration add_admin_role
 ```
 
-Add this to "":
+Add this to the migration:
 
 ```ruby
 class AddAdminRole < ActiveRecord::Migration
