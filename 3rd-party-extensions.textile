@@ -4,8 +4,7 @@ h3. ORM support
 
 *mm-devise* - "Devise - MongoMapper":http://github.com/kristianmandrup/mm-devise
 
-*dm-devise* - 
-"Devise - DataMapper":http://github.com/jm81/dm-devise
+*dm-devise* - "Devise - DataMapper":http://github.com/jm81/dm-devise
 
 *devise-couch* -  "Devise - Couch DB":http://github.com/shenoudab/devise_couch
 
