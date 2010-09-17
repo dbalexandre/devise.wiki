@@ -2,22 +2,19 @@ h2. List of 3rd party Devise extensions.
 
 h3. ORM support
 
-*mm-devise* - Mongo Mapper support
-"http://github.com/kristianmandrup/auth-assistant":http://github.com/kristianmandrup/mm-devise
+*mm-devise* - "Devise - MongoMapper":http://github.com/kristianmandrup/mm-devise
 
-*dm-devise* - Data Mapper support
-"http://github.com/jm81/dm-devise":http://github.com/jm81/dm-devise
+*dm-devise* - 
+"Devise - DataMapper":http://github.com/jm81/dm-devise
 
-*devise-couch* - Couch DB support
-"http://github.com/shenoudab/devise_couch":http://github.com/shenoudab/devise_couch
+*devise-couch* -  "Devise - Couch DB":http://github.com/shenoudab/devise_couch
 
-*devise-ripple* - Riak support
-"http://github.com/frank06/devise-ripple":http://github.com/frank06/devise-ripple
+*devise-ripple* - "Devise - Riak":http://github.com/frank06/devise-ripple
 
 h3. Miscellaneous
 
-*auth_assistant* - Assists in configuring a full Session solution with *devise* and *cancan* and *roles*, including convenient view and controller helpers,  a Permission system, Role strategies integration, all with support for multiple ORMs. (Rails 3 only)
-"http://github.com/kristianmandrup/auth-assistant":http://github.com/kristianmandrup/auth-assistant
+*cream* - Integrates Devise, Roles and CanCan with Permits for a Rails 3 app
+"http://github.com/kristianmandrup/cream":http://github.com/kristianmandrup/cream
 
 *invitable* - Adds support for send account invitations by email.
 "http://github.com/scambra/devise_invitable":http://github.com/scambra/devise_invitable
