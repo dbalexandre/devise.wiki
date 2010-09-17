@@ -1,0 +1,13 @@
+Devise sends registration confirmations, forgotten password messages, and other email messages. These will originate from the main domain. You can modify the application so these emails originate from subdomains.
+
+Add the following code to the file *app/helpers/url_helper.rb*:
+```ruby
+def set_mailer_url_options
+  ActionMailer::Base.default_url_options[:host] = with_subdomain(request.subdomain)
+end
+```
+and modify the file *app/controllers/application_controller.rb* to add:
+```ruby
+before_filter :set_mailer_url_options
+```
+This information is provided from [[http://github.com/fortuity/rails3-subdomain-devise/blob/master/TUTORIAL.textile]] and Thanks to "Tom Howlett":http://http://solittlecode.com/ for this contribution.
