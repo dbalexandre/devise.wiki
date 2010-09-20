@@ -11,7 +11,7 @@ By default, Devise will validate a :password or a :password_confirmation field i
 
 ```ruby
   params[:user].delete(:password) if params[:user][:password].blank?
-  params[:user].delete(:password_confirmation) if params[:user][:password_confirmation].blank?
+  params[:user].delete(:password_confirmation) if params[:user][:password].blank? and params[:user][:password_confirmation].blank?
   @user.update_attributes(params) 
 ```
 
