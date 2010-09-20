@@ -1,0 +1,12 @@
+It's easy to create a custom login form that can be used anywhere in your application.
+
+Here's an example in HAML:
+
+```haml
+= form_tag new_user_session_path do
+  = text_field_tag 'user[email]'
+  = password_field_tag 'user[password]'
+  %button Login
+```
+
+Note: "user" in this context is the resource you specified when setting up Devise.
