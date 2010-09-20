@@ -1,4 +1,4 @@
-From the source (devise / lib / devise / controllers / helpers.rb):
+From the source: lib/devise/controllers/helpers.rb:
 
 The default url to be used after signing in. This is used by all Devise controllers and you can override it in your ApplicationController to provide a custom hook for a custom resource.
 
@@ -31,7 +31,6 @@ If the resource root path is not defined, root_path is used. However, if this de
     super
   end
 end</code></pre>
-
 
 h3. Note sign_in reloaded
 
