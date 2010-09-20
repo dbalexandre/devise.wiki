@@ -49,4 +49,3 @@ h3. External authentication integration
 
 *devise_webmoney* - Adds support for "Webmoney":http://www.webmoney.ru authentication
 "http://github.com/SkyEagle/devise_webmoney.git":http://github.com/SkyEagle/devise_webmoney.git
-
