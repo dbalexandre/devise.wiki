@@ -1,6 +1,7 @@
 This is a useful administration feature I've seen on a few apps where you can quickly "become" one of the users to see what their profile and screens look like.
 
 The implementation is simple but it took me a while to find out how to do it, so I'm recording it here:
+
 ```ruby
 class AdminController < ApplicationController
   before_filter authenticate_user!
