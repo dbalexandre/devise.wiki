@@ -38,3 +38,15 @@ def password_required?
   new_record?
  end
 ```
+
+Here is another strategy: 
+
+By default, Devise will validate a :password or a :password_confirmation field if those fields are passed in as part of the params hash. The way to prevent it from returning a "password cannot be blank" error is to remove those fields from the hash if there is nothing in them. Something like this would do the trick:
+
+```ruby
+  params[:user].delete(:password) if params[:user][:password].blank?
+  params[:user].delete(:password_confirmation) if params[:user][:password].blank? and params[:user][:password_confirmation].blank?
+  @user.update_attributes(params) 
+```
+
+You can also use the update_with_password Devise method to accomplish the same thing.
