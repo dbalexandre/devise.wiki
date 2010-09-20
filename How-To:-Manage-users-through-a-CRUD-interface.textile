@@ -1,0 +1,7 @@
+Devise is great because of its flexibility. Performing basic CRUD actions on the User model is actually no different than creating CRUD actions for anything else in Rails. 
+
+There are a couple things to remember though:
+
+Remember to remove the :registerable module from the Devise model (in my case it was the User model)
+
+Make sure to put your map.resources :users below the map.devise_for :users route 
