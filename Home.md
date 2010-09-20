@@ -2,5 +2,4 @@
 
 View the available wiki pages: 
 
-  http://github.com/plataformatec/devise/wiki/_pages
-
+http://github.com/plataformatec/devise/wiki/_pages
