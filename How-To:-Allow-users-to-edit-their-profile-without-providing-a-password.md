@@ -15,5 +15,3 @@ To disable current password:
  end`
 
 Thats it! 
-
-
