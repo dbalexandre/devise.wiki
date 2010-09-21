@@ -108,3 +108,7 @@ Finally, notice in cases a resource is returned by +find_for_github_oauth+ but i
   end
 
 This method is called automatically by Devise::RegistrationsController before building/creating a new resource. All oauth tokens in sessions are removed after the user signs in/up.
+
+See this page for information about testing with OAuth2:
+
+http://github.com/plataformatec/devise/wiki/OAuth2:-Testing
