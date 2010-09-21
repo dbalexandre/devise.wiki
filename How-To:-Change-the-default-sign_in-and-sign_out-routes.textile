@@ -55,4 +55,4 @@ map.destroy_user_session 'logout', :controller => 'sessions', :action => 'destro
 Now this gives you already the ability to sign in and sign out through /login and /logout.
 If you use <b>before_filter :authenticate_user!</b> somewhere in your controllers you will see that devise still redirects to <em>/users/login</em>. That is because the path to redirect to is hardcoded in Devise 1.0 due to limitations of Rails 2.3.
 
-To get around this we can take a look at the solution here: [[HowTo: Redirect to a specific page when the user can not be authenticated]]
+To get around this we can take a look at the solution here: [[How To: Redirect to a specific page when the user can not be authenticated]]
