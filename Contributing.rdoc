@@ -4,6 +4,7 @@ We hope that you will consider contributing to Devise. You can contribute in man
 * help people with the questions they ask on the Google Group.
 * create an extension that provides additional functionality above and beyond Devise itself.
 * improve the existing example applications to demonstrate features in Devise.
+* improve and/or add new I18n translations
 * hack on Devise itself by fixing bugs you've found in the GitHub Issue tracker or adding new features to Devise.
 
 When contributing to Devise, we ask that you:
