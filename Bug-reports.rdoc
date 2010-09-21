@@ -1,8 +1,8 @@
 Before submitting a bug report, please:
 
 * search the existing GitHub Issues to make sure your issue hasn't already been reported.
-* if you found a security bug, do *NOT* use the GitHub Issue tracker. Send private GitHub message or email to the maintainers, who are listed in the bottom of the README. 
 * if you have a question about using Devise, search the Wiki and Google Group to see if your question has already been answered. If not, please post your question to the Google Group instead of using the GitHub Issue tracker. 
+* if you found a security bug, do *NOT* use the GitHub Issue tracker. Send private GitHub message or email to the maintainers listed in the bottom of the README. 
 
 When submitting a bug report:
 
