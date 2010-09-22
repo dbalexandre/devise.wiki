@@ -8,6 +8,7 @@ When submitting a bug report:
 
 * include as much relevant information as possible. In particular, we need to know the Devise and Rails versions you are using.
 * look at the Devise source code a bit to find out if you are making any incorrect assumptions about the way that Devise works. We try to keep the source code as clean and documented as possible, and we appreciate you taking the time to look into your issue a bit before reporting a bug.
+* review the Devise example applications to make sure you're using Devise in the way that's expected. 
 * provide a simple way for us to reproduce the bug. For example, a small failing test case for the Devise test suite helps a great deal. Also, publishing a simple example application for us to clone on GitHub can help immensely.
 * remember that this is an open-source project, and the contributions of volunteers have made it possible. Please be polite and provide as much information as possible so that we can help you!
 
