@@ -4,13 +4,15 @@ Before submitting a bug report, please:
 * if you have a question about using Devise, search the Wiki and Google Group to see if your question has already been answered. If not, please post your question to the Google Group instead of using the GitHub Issue tracker. 
 * if you found a security bug, do *NOT* use the GitHub Issue tracker. Send private GitHub message or email to the maintainers listed in the bottom of the README. 
 
-When submitting a bug report:
+When submitting a bug report, include:
 
-* include as much relevant information as possible. In particular, we need to know the Devise and Rails versions you are using.
-* look at the Devise source code a bit to find out if you are making any incorrect assumptions about the way that Devise works. We try to keep the source code as clean and documented as possible, and we appreciate you taking the time to look into your issue a bit before reporting a bug.
-* review the Devise example applications to make sure you're using Devise in the way that's expected. 
-* provide a simple way for us to reproduce the bug. For example, a small failing test case for the Devise test suite helps a great deal. Also, publishing a simple example application for us to clone on GitHub can help immensely.
-* remember that this is an open-source project, and the contributions of volunteers have made it possible. Please be polite and provide as much information as possible so that we can help you!
+* Devise and Rails gem versions;
+* oauth2 and faraday gem versions if using OAuth;
+* Error class, message and backtrace if you are getting an error;
+
+The information above can help us spot an obvious bug, however a few bugs may require you to investigate more. In this case, please try to provide a way for us to reproduce the bug, that can be achieved by isolating the bug in a smaller application or adding a test case to devise suite.
+
+Remember that this is an open-source project, and the contributions of volunteers have made it possible. Please be polite and provide as much information as possible so that we can help you!
 
 Our Issues Tracker is available here: 
 
