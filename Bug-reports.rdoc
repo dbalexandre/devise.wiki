@@ -4,11 +4,12 @@ Before submitting a bug report, please:
 * if you have a question about using Devise, search the Wiki and Google Group to see if your question has already been answered. If not, please post your question to the Google Group instead of using the GitHub Issue tracker. 
 * if you found a security bug, do *NOT* use the GitHub Issue tracker. Send private GitHub message or email to the maintainers listed in the bottom of the README. 
 
-When submitting a bug report, include:
+When submitting a bug report:
 
-* Warden, Devise and Rails gem versions;
-* oauth2 and faraday gem versions if using OAuth;
-* Error class, message and backtrace if you are getting an error;
+* Ensure you are using latest devise version;
+* Include Warden, Devise and Rails gem versions in the report;
+* Include oauth2 and faraday gem versions if using OAuth;
+* Include error class, message and backtrace if you are getting an error;
 
 The information above can help us spot an obvious bug, however a few bugs may require you to investigate deeper. In such cases:
 
