@@ -9,7 +9,7 @@ If you were linked to this page from Github Issues Tracker, don't worry! We stil
 2) When submitting a bug report:
 
 * Ensure you are using latest devise version;
-* Include Warden, Devise and Rails gem versions in the report;
+* Include Ruby, Warden, Devise and Rails versions in the report;
 * Include oauth2 and faraday gem versions if using OAuth;
 * Include error class, message and backtrace if you are getting an error;
 
