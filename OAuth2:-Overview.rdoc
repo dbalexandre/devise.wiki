@@ -86,8 +86,8 @@ If you need to interact with Github after sign up, the first step is to create a
       user.update_attribute(:github_token, access_token.token)
       user
     else
-      User.create!(:name => user["name"], :email => user["email"],
-        :password => Devise.friendly_token){ |u| u.github_token = access_token.token }
+      User.create!(:name => data["name"], :email => data["email"],
+        :password => Devise.friendly_token) { |u| u.github_token = access_token.token }
     end
   end
 
