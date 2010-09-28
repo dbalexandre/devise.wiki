@@ -1,4 +1,6 @@
-1) Before submitting a bug report, please:
+If you were linked to this page from Github Issues Tracker, don't worry! We still love you and want your feedback, but you may have left some important information out of your report. Please read below.
+
+1) Before submitting a bug report:
 
 * search the existing GitHub Issues to make sure your issue hasn't already been reported.
 * if you have a question about using Devise, search the Wiki and Google Group to see if your question has already been answered. If not, please post your question to the Google Group instead of using the GitHub Issue tracker. 
