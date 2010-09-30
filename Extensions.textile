@@ -48,4 +48,4 @@ h3. External authentication integration
 "http://github.com/nbudin/devise_openid_authenticatable":http://github.com/nbudin/devise_openid_authenticatable
 
 *devise_webmoney* - Adds support for "Webmoney":http://www.webmoney.ru authentication
-"http://github.com/SkyEagle/devise_webmoney.git":http://github.com/SkyEagle/devise_webmoney.git
+"http://github.com/SkyEagle/devise_webmoney":http://github.com/SkyEagle/devise_webmoney
