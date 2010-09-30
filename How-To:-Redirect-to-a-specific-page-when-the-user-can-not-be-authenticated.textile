@@ -6,18 +6,6 @@ h2. Rails 3
 
 ```ruby
   class CustomFailure < Devise::FailureApp
-    def redirect
-      store_location!
-      flash[:alert] = i18n_message unless flash[:notice]
-      redirect_to new_user_session_url(:subdomain => 'secure')
-    end
-  end
-```
-
-If you are simply want to change the redirect url, you can just do this:
-
-```ruby
-  class CustomFailure < Devise::FailureApp
     def redirect_url
       new_user_session_url(:subdomain => 'secure')
     end
