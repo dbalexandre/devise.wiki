@@ -1,50 +1,51 @@
-English
-"http://github.com/plataformatec/devise/blob/master/config/locales/en.yml":http://github.com/plataformatec/devise/blob/master/config/locales/en.yml
-
-Hebrew (devise.he.yml)
-"http://gist.github.com/503804":http://gist.github.com/503804, by "@shmichael":http://github.com/shmichael (devise 1.0.8)
-
-Russian (devise.ru.yml):
-"http://gist.github.com/428830":http://gist.github.com/428830, by "@korobkov":http://github.com/korobkov
-"http://gist.github.com/428668":http://gist.github.com/428668, by "@sergio-fry":http://github.com/sergio-fry
-
-Lithuanian (devise.lt.yml):
-"http://gist.github.com/432788":http://gist.github.com/432788 by "@pacifists":http://github.com/pacifists
-
-French (devise.fr.yml):
-"http://gist.github.com/379988":http://gist.github.com/379988 by "@tadatoshi":http://github.com/tadatoshi
+Brazilian Portuguese (devise.pt-BR.yml)
+"http://gist.github.com/579087":http://gist.github.com/579087 by "@alexreisner":http://github.com/alexreisner
 
 Catalan (devise.ca.yml):
 "http://gist.github.com/438989":http://gist.github.com/438989 by "@codegram":http://github.com/codegram
-
-Swedish (devise.sv.yml)
-"http://gist.github.com/440569":http://gist.github.com/440569 by "@flojon":http://github.com/flojon
-
-Italian (devise.it.yml)
-"http://gist.github.com/443837":http://gist.github.com/443837 by "@dn2k":http://github.com/dn2k
-
-Dutch (devise.nl.yml)
-"http://gist.github.com/448125":http://gist.github.com/448125 by "@wilco":http://github.com/wilco
-
-Spanish (devise.es.yml)
-"http://gist.github.com/448139":http://gist.github.com/448139 by "@pacoguzman":http://github.com/pacoguzman
-"http://gist.github.com/463944":http://gist.github.com/463944 by "@eduludi":http://github.com/eduludi
-
-Polish (devise.pl.yml)
-"http://gist.github.com/455635":http://gist.github.com/455635 by "@sickill":http://github.com/sickill
-"http://gist.github.com/487808":http://gist.github.com/487808 by "@grzesiub":http://github.com/grzesiub
 
 Chinese Traditional (devise.zh-TW.yml)
 "http://gist.github.com/477126":http://gist.github.com/477126 by "@gugod":http://github.com/gugod
 Chinese Traditional (devise.zh-cn.yml)
 "http://gist.github.com/482530":http://gist.github.com/482530 by "@doabit":http://github.com/doabit
 
+Dutch (devise.nl.yml)
+"http://gist.github.com/448125":http://gist.github.com/448125 by "@wilco":http://github.com/wilco
+
+English (default)
+"http://github.com/plataformatec/devise/blob/master/config/locales/en.yml":http://github.com/plataformatec/devise/blob/master/config/locales/en.yml
+
+French (devise.fr.yml):
+"http://gist.github.com/379988":http://gist.github.com/379988 by "@tadatoshi":http://github.com/tadatoshi
+
 German (devise.de.yml)
 "http://gist.github.com/520859":http://gist.github.com/520859 by "@chrugail":http://github.com/chrugail
 "http://gist.github.com/579079":http://gist.github.com/579079 by "@alexreisner":http://github.com/alexreisner
 
-Brazilian Portuguese (devise.pt-BR.yml)
-"http://gist.github.com/579087":http://gist.github.com/579087 by "@alexreisner":http://github.com/alexreisner
+Hebrew (devise.he.yml)
+"http://gist.github.com/503804":http://gist.github.com/503804, by "@shmichael":http://github.com/shmichael (devise 1.0.8)
+
+Italian (devise.it.yml)
+"http://gist.github.com/443837":http://gist.github.com/443837 by "@dn2k":http://github.com/dn2k
 
 Japanese (devise.ja.yml)
 "http://gist.github.com/606476":http://gist.github.com/606476 by "@yhara_en":http://github.com/yhara_en
+
+Lithuanian (devise.lt.yml):
+"http://gist.github.com/432788":http://gist.github.com/432788 by "@pacifists":http://github.com/pacifists
+
+Polish (devise.pl.yml)
+"http://gist.github.com/455635":http://gist.github.com/455635 by "@sickill":http://github.com/sickill
+"http://gist.github.com/487808":http://gist.github.com/487808 by "@grzesiub":http://github.com/grzesiub
+
+Russian (devise.ru.yml):
+"http://gist.github.com/428830":http://gist.github.com/428830, by "@korobkov":http://github.com/korobkov
+"http://gist.github.com/428668":http://gist.github.com/428668, by "@sergio-fry":http://github.com/sergio-fry
+
+Spanish (devise.es.yml)
+"http://gist.github.com/448139":http://gist.github.com/448139 by "@pacoguzman":http://github.com/pacoguzman
+"http://gist.github.com/463944":http://gist.github.com/463944 by "@eduludi":http://github.com/eduludi
+
+Swedish (devise.sv.yml)
+"http://gist.github.com/440569":http://gist.github.com/440569 by "@flojon":http://github.com/flojon
+
