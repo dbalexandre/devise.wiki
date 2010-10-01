@@ -45,3 +45,6 @@ German (devise.de.yml)
 
 Brazilian Portuguese (devise.pt-BR.yml)
 "http://gist.github.com/579087":http://gist.github.com/579087 by "@alexreisner":http://github.com/alexreisner
+
+Japanese (devise.ja.yml)
+"http://gist.github.com/606476":http://gist.github.com/606476 by "@yhara_en":http://github.com/yhara_en
