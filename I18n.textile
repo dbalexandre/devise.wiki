@@ -1,4 +1,4 @@
-English (devise.en.yml)
+English
 "http://github.com/plataformatec/devise/blob/master/config/locales/en.yml":http://github.com/plataformatec/devise/blob/master/config/locales/en.yml
 
 Hebrew (devise.he.yml)
