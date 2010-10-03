@@ -4,3 +4,4 @@ There are a few example applications out there:
 * Rails 2.3 app using Devise with subdomains at http://github.com/fortuity/subdomain-authentication
 * Rails 3.0 app with Mongoid at http://github.com/fortuity/rails3-mongoid-devise
 * Rails 3.0 app using Devise with subdomains at http://github.com/fortuity/rails3-subdomain-devise
+* Rails 3.0 app using MongoID, and CanCan to manage Users with an Admin role at http://github.com/zmbmartin/devise-roles-user-management
