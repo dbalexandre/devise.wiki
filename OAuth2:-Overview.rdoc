@@ -97,17 +97,22 @@ Since the access token is stored as string in the database, you can create anoth
     @oauth_github_token ||= self.class.oauth_access_token(:github, github_token)
   end
 
-Or use a composition pattern through ActiveRecord's composed_of.
-
 For github, the access token never expires. For facebook, you need to ask for offline access to get a token that won't expire. However, some providers like 37 Signals may expire the token and you need to store both access_token and refresh token in your database. This mechanism is not yet supported by Devise by default and you should check OAuth2 documentation for more information.
 
-Finally, notice in cases a resource is returned by +find_for_github_oauth+ but is not persisted, we store the access token in the session before rendering the registrations form. This allows you to recover your token later by overwriting +new_with_session+ class method in your model:
+Finally, notice in cases the resource returned by +find_for_github_oauth+ is not persisted, we store the access token in the session before rendering the registrations form. This allows you to recover your token later by overwriting +new_with_session+ class method in your model:
 
   def self.new_with_session(params, session)
     super.tap { |u| u.github_token = session[:user_github_oauth_token] }
   end
 
-This method is called automatically by Devise::RegistrationsController before building/creating a new resource. All oauth tokens in sessions are removed after the user signs in/up.
+This method is called automatically by Devise::RegistrationsController before building/creating a new resource. Notice that the access token stored in session is a string, if you need the access token object to make requests to Github, you need to call the oauth_access_token method as seen previously.
+
+All oauth tokens store in session are removed after the user signs in/up. You can force these tokens to be removed from session by accessing the cancel_user_registration_path. This is useful if you want to provide an option for the user to cancel github sign in.
+
+  <%= f.submit "Sign up" %>
+  <% if session[:user_github_oauth_token] %>
+    or <%= link_to "cancel sign up with Github", cancel_user_registration_path %>
+  <% end %>
 
 See this page for information about testing with OAuth2:
 
