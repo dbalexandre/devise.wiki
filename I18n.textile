@@ -2,7 +2,7 @@ Brazilian Portuguese (devise.pt-BR.yml)
 "http://gist.github.com/579087":http://gist.github.com/579087 by "@alexreisner":http://github.com/alexreisner
 
 Catalan (devise.ca.yml):
-"http://gist.github.com/438989":http://gist.github.com/438989 by "@codegram":http://github.com/codegram
+"http://gist.github.com/610417":http://gist.github.com/610417 by "@codegram":http://github.com/codegram and "@jrom":http://github.com/jrom
 
 Chinese Traditional (devise.zh-TW.yml)
 "http://gist.github.com/477126":http://gist.github.com/477126 by "@gugod":http://github.com/gugod
