@@ -15,7 +15,7 @@ All you need to do is to call the following helpers:
   setup { Devise::Oauth.short_circuit_authorizers! }
   teardown { Devise::Oauth.unshort_circuit_authorizers! }
 
-Since we are now passing a fake code to Devise OAuth callback, if we try to retrieve an access token from Github, it will obviously fail. That said, all following requests to the provider needs to be stubbed. Luckily, Devise provides a method called +Devise::Oauth.stub!+ that yields a block to help us build our stubs. All in all, our integration test would look like this:
+Since we are now passing a fake code to Devise OAuth callback, if we try to retrieve an access token from Github, it will obviously fail. That said, all following requests to the provider needs to be stubbed. Luckily, Devise provides a method called <code>Devise::Oauth.stub!</code> that yields a block to help us build our stubs. All in all, our integration test would look like this:
 
   # Inside our (test|spec)_helper.rb
   Devise::Oauth.test_mode!
