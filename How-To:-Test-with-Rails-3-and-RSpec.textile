@@ -46,7 +46,7 @@ end
 
 If you see the failure/error
 
-```
+```text
 Failure/Error: render
 undefined local variable or method `resource_class' for #<ActionView::Base:0x18bdb4c>
 ```
