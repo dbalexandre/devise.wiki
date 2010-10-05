@@ -4,7 +4,7 @@ See this page for an overview of OAuth2 support in Devise:
 
 http://github.com/plataformatec/devise/wiki/OAuth2:-Overview
 
-Devise provides a few helpers to aid testing. Since the +user_oauth_authorize_url(:github)+ link added to our views points to Github, we certainly don't want our integration tests to send users to Github. That said, Devise provides a way to short circuit these url helpers and make them point straight to the oauth callback url with a fake code bypassing Github.
+Devise provides a few helpers to aid testing. Since the <code>user_oauth_authorize_url(:github)</code> link added to our views points to Github, we certainly don't want our integration tests to send users to Github. That said, Devise provides a way to short circuit these url helpers and make them point straight to the oauth callback url with a fake code bypassing Github.
 
 All you need to do is to call the following helpers:
 
