@@ -43,16 +43,3 @@ describe "devise/sessions/new.html.erb" do
   end
 end
 ```
-
-If you see the failure/error
-
-```text
-Failure/Error: render
-undefined local variable or method `resource_class' for #<ActionView::Base:0x18bdb4c>
-```
-
-you may also need to use the following stub
-
-```ruby
-@view.stub(:resource_class).and_return(Devise.mappings[:user].to)
-```
