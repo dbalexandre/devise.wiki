@@ -18,7 +18,7 @@ And add a link to your views/sign up form:
 
   <%= link_to "Sign in as User with Github", user_oauth_authorize_url(:github) %>
 
-This link will send the user straight to Github. After the user authorizes your application, Github will redirect the user back to your application at "/users/oauth/github/callback". This URL will be handled *internally* and *automatically* by +Devise::OauthCallbacksController#github+ action, which looks like this:
+This link will send the user straight to Github. After the user authorizes your application, Github will redirect the user back to your application at "/users/oauth/github/callback". This URL will be handled *internally* and *automatically* by <code>Devise::OauthCallbacksController#github</code> action, which looks like this:
 
   def github
     access_token = github_config.access_token_by_code(params[:code])
