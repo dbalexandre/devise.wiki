@@ -29,7 +29,7 @@ Italian (devise.it.yml)
 "http://gist.github.com/443837":http://gist.github.com/443837 by "@dn2k":http://github.com/dn2k
 
 Japanese (devise.ja.yml)
-"http://gist.github.com/606476":http://gist.github.com/606476 by "@yhara_en":http://github.com/yhara_en
+"http://gist.github.com/606476":http://gist.github.com/606476 by "@yhara":http://github.com/yhara
 
 Lithuanian (devise.lt.yml):
 "http://gist.github.com/432788":http://gist.github.com/432788 by "@pacifists":http://github.com/pacifists
