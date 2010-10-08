@@ -1,4 +1,4 @@
-If you were linked to this page from Github Issues Tracker, don't worry! We still love you and want your feedback, but you may have left some important information out of your report. Please read below.
+If you were linked to this page from Github Issues Tracker or Mailing List, don't worry! We still love you and want your feedback, but you may have left some important information out of your report. Please read below.
 
 1) Before submitting a bug report:
 
