@@ -117,3 +117,6 @@ All oauth tokens store in session are removed after the user signs in/up. You ca
 See this page for information about testing with OAuth2:
 
 http://github.com/plataformatec/devise/wiki/OAuth2:-Testing
+
+*OAuth for facebook*
+See [[this excellent tutorial|http://www.stjhimy.com/posts/14-allowing-devise-login-with-facebook-account]] on configuring Devise for facebook login
