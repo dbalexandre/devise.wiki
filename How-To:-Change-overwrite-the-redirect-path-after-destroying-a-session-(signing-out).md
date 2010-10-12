@@ -11,4 +11,4 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-You want to **change** the **root_path** in the method after_sign_out_path_for to change where devise redirects the users after signing out. The method is overwriting the one contained in **'/devise/controllers/helpers.rb' **within the gem.
+You want to **change** the **root_path** in the method **after_sign_out_path_for** to change where devise redirects the users after signing out. The method is overwriting the one contained in **'/devise/controllers/helpers.rb' **within the gem.
