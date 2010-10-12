@@ -10,6 +10,7 @@ There are many "how-to" articles that have been contributed by the community. He
 
 * How To: Add an Admin role
 * How To: Add sign_in, sign_out, and sign_up links to your layout template
+* How To: Change overwrite the redirect path after destroying a session (signing out)
 * How To: Allow users to edit their account without providing a password
 * How To: Allow users to sign_in using their username or email address
 * How To: Change the default sign_in and sign_out routes
