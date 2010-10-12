@@ -1,0 +1,10 @@
+
+Set your locale & Make your default_url_options a class method in your ApplicationController
+
+  def set_locale
+    I18n.locale = params[:locale]
+  end
+
+  def self.default_url_options(options={})
+    {:locale => I18n.locale}
+  end
