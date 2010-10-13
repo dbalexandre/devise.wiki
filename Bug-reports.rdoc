@@ -4,12 +4,12 @@ If you were linked to this page from Github Issues Tracker or Mailing List, don'
 
 * search the existing GitHub Issues to make sure your issue hasn't already been reported.
 * if you have a question about using Devise, search the Wiki and Google Group to see if your question has already been answered. If not, please post your question to the Google Group instead of using the GitHub Issue tracker. 
-* if you found a security bug, do *NOT* use the GitHub Issue tracker. Send private GitHub message or email to the maintainers listed in the bottom of the README. 
+* if you found a security bug, do *NOT* use the GitHub Issue tracker. Send private GitHub message or email to the maintainers listed in the bottom of the README.
+* Ensure you are using latest devise version;
 
 2) When submitting a bug report:
 
-* Ensure you are using latest devise version;
-* Include Ruby, Warden, Devise and Rails versions in the report;
+* Include Ruby, Warden, Devise, OrmAdapter (if using Devise 1.2 forward) and Rails versions in the report;
 * Include oauth2 and faraday gem versions if using OAuth;
 * Include error class, message and backtrace if you are getting an error;
 
