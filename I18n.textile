@@ -19,8 +19,9 @@ French (devise.fr.yml):
 "http://gist.github.com/379988":http://gist.github.com/379988 by "@tadatoshi":http://github.com/tadatoshi
 
 German (devise.de.yml)
-"http://gist.github.com/520859":http://gist.github.com/520859 by "@chrugail":http://github.com/chrugail
-"http://gist.github.com/579079":http://gist.github.com/579079 by "@alexreisner":http://github.com/alexreisner
+"http://gist.github.com/520859":http://gist.github.com/520859 (Sie) by "@chrugail":http://github.com/chrugail
+"http://gist.github.com/579079":http://gist.github.com/579079 (Sie) by "@alexreisner":http://github.com/alexreisner
+"http://gist.github.com/624775":http://gist.github.com/624775 (Du) by "@mrjfk10":http://github.com/mrjfk10
 
 Hebrew (devise.he.yml)
 "http://gist.github.com/503804":http://gist.github.com/503804, by "@shmichael":http://github.com/shmichael (devise 1.0.8)
