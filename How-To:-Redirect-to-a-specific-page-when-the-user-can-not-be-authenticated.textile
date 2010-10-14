@@ -9,15 +9,15 @@ h2. Rails 3
     def redirect_url
       new_user_session_url(:subdomain => 'secure')
     end
-# you need to override respond to eliminate warden redirect
 
-   def respond
-    if http_auth?
-      http_auth
-    else
-      redirect
+    # You need to override respond to eliminate recall
+    def respond
+      if http_auth?
+        http_auth
+      else
+        redirect
+      end
     end
-  end
   end
 ```
 And add the following in config/initializers/devise.rb:
