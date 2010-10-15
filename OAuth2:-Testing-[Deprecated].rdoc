@@ -1,4 +1,4 @@
-WARNING: THIS REQUIRES DEVISE FROM GIT REPOSITORY.
+WARNING: THIS REQUIRES DEVISE FROM GIT REPOSITORY BRANCH v1.2.oauth.
 
 See this page for an overview of OAuth2 support in Devise:
 
