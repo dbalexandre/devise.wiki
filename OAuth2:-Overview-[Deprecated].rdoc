@@ -1,4 +1,4 @@
-WARNING: THIS REQUIRES DEVISE FROM GIT REPOSITORY.
+WARNING: THIS REQUIRES DEVISE FROM GIT REPOSITORY BRANCH v1.2.oauth.
 
 Devise comes with OAuth support out of the box. To create OAuth support from Github for example, first you need to register your app in Github and add it as provider in your devise initializer:
 
