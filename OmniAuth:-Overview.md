@@ -73,7 +73,7 @@ Finally, if you want to allow your users to cancel sign up with Facebook, you ca
 
 And that is all you need! After you get your integration working, is time to write some tests:
 
-http://github.com/plataformatec/devise/wiki/OmniAuth:-Testing
+[http://github.com/plataformatec/devise/wiki/OmniAuth:-Testing](http://github.com/plataformatec/devise/wiki/OmniAuth:-Testing)
 
 
 
