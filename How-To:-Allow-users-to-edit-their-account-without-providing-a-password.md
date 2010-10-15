@@ -25,7 +25,7 @@ end
 
 Here is an alternate strategy: 
 
-1. Copy the registrations_controller.rb file from Devise
+1. Copy the registrations_controller.rb file from Devise (remember to copy the controller from the same devise version as your devise gem)
 2. Place this into your /app/controllers directory.
 3. In config/routes.rb add **:controllers => { :registrations => "registrations" }** to your **devise_for** root.
 4. Make sure you name the file registrations_controller.rb
