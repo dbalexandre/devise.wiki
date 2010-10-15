@@ -50,3 +50,19 @@ By default, Devise will validate a :password or a :password_confirmation field i
 ```
 
 You can also use the update_with_password Devise method to accomplish the same thing.
+
+And one more strategy:
+
+You can override the update_with_password in your model.
+
+```ruby
+def update_with_password(params={}) 
+  if params[:password].blank? 
+    params.delete(:password) 
+    params.delete(:password_confirmation) if params[:password_confirmation].blank? 
+  end 
+  update_attributes(params) 
+end 
+```
+
+And be sure to **delete** from your edit view the **:current_password** field.
