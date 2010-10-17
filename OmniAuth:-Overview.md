@@ -29,12 +29,12 @@ By clicking on this link, the user will be redirected to facebook. After inserti
 
 Now we just add the file "app/controllers/users/omniauth_callbacks_controller.rb":
 
-    class Users::OmniauthCallbacksController < Devise::OmniathCallbacksController
+    class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     end
 
 The callback should be implemented as an action with the same name as the provider. Here is an example action for our facebook provider that we could add to our controller:
 
-    class Users::OmniauthCallbacksController < Devise::OmniathCallbacksController
+    class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
       def facebook
         # You need to implement the method below in your model
         @user = User.find_for_facebook_oauth(env["omniauth.auth"], current_user)
@@ -44,7 +44,7 @@ The callback should be implemented as an action with the same name as the provid
           sign_in_and_redirect @user, :event => :authentication
         else
           session["devise.facebook_data"] = env["omniauth.auth"]
-          render :template => "devise/registrations/new" # or "users/registrations/new"
+          redirect_to new_user_registration_url
         end
       end
     end
