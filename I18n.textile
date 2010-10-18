@@ -1,4 +1,7 @@
 Brazilian Portuguese (devise.pt-BR.yml)
+"http://gist.github.com/628507":http://gist.github.com/628507 by "@shadow11":http://github.com/shadow11
+
+Portugal Portuguese (devise.pt-PT.yml)
 "http://gist.github.com/579087":http://gist.github.com/579087 by "@alexreisner":http://github.com/alexreisner
 
 Catalan (devise.ca.yml):
