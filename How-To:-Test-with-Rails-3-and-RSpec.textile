@@ -6,7 +6,40 @@ As of rspec-rails-2.0.0 and devise-1.1, the best way to put devise in your specs
 
 ```ruby
 RSpec.configure do |config|
-  config.include Devise::TestHelpers, :type => :controller
+  config.extend ControllerMacros, :type => :controller
+end
+```
+
+I also like to write controller_macros.rb file which contains the following:
+
+```ruby
+module ControllerMacros
+  def login_admin
+    before do
+      build :admin # Using blueprints gem for fixtures data
+      sign_in @admin
+    end
+  end
+end
+```
+
+Then in spec_helper:
+
+```ruby
+RSpec.configure do |config|
+  config.extend ControllerMacros, :type => :controller
+end
+```
+
+So now in my controller specs I can now do:
+
+```ruby
+describe MyController do
+  login_admin
+
+  it "should get index" do
+    ...
+  end
 end
 ```
 
