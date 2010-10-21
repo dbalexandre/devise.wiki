@@ -12,6 +12,9 @@ Chinese Traditional (devise.zh-TW.yml)
 Chinese Traditional (devise.zh-cn.yml)
 "http://gist.github.com/482530":http://gist.github.com/482530 by "@doabit":http://github.com/doabit
 
+Danish (devise.da.yml)
+"http://gist.github.com/638785":http://gist.github.com/638785 by "@jgrau":http://github.com/jgrau
+
 Dutch (devise.nl.yml)
 "http://gist.github.com/448125":http://gist.github.com/448125 by "@wilco":http://github.com/wilco
 
