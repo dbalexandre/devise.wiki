@@ -6,7 +6,7 @@ As of rspec-rails-2.0.0 and devise-1.1, the best way to put devise in your specs
 
 ```ruby
 RSpec.configure do |config|
-  config.extend ControllerMacros, :type => :controller
+  config.include Devise::TestHelpers, :type => :controller
 end
 ```
 
