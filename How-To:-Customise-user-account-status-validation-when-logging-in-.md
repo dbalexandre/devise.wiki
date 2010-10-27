@@ -8,7 +8,6 @@ You want to return super && (true or flase)
       def active?
         # Comment out the below debug statement to view the properties of the returned self model values.
         # logger.debug self.to_yaml
-        account_active = self.account_active 
         	
         super && account_active?
       end
