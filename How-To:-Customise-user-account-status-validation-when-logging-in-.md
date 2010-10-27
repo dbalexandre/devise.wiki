@@ -1,6 +1,8 @@
 Sometimes you want to add custom validation to the user before logging them in. In this case I needed to implement a account_active boolean (true or false) check. So if it's true it will allow the user to login and create a session, if false it will display the "account not active" error.
 
-Over write the active? method in your model (User) and add your validation logic. You want to return super && (true or flase)
+**Overwrite the active? method in your model (User) and add your validation logic.
+**
+You want to return super && (true or flase)
 
 ```ruby
       def active?
