@@ -71,6 +71,27 @@ Notice that Devise RegistrationsController by default calls "User.new_with_sessi
 
 Finally, if you want to allow your users to cancel sign up with Facebook, you can redirect them to "cancel_user_registration_path". This will remove all session data starting with "devise." and the new_with_session hook above will no longer be called.
 
+**OpenID and Google Apps examples**
+
+In order to use following features, you have to require openid store in Devise initializer. For example:
+    require 'openid/store/filesystem'
+
+
+* OpenID
+
+Add following code to Devise initializer
+    config.omniauth :open_id, OpenID::Store::Filesystem.new('/tmp')
+
+and use this to your view
+    link_to "sign in with google", user_omniauth_authorize_path(:open_id, :openid_url => "https://www.google.com/accounts/o8/id")
+
+* Google Apps
+
+Devise initializer:
+    config.omniauth :google_apps, OpenID::Store::Filesystem.new('/tmp'), :domain => 'gmail.com'
+View:
+    link_to 'GMail', user_omniauth_authorize_path(:google_apps)
+
 And that is all you need! After you get your integration working, is time to write some tests:
 
 [http://github.com/plataformatec/devise/wiki/OmniAuth:-Testing](http://github.com/plataformatec/devise/wiki/OmniAuth:-Testing)
