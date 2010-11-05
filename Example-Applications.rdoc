@@ -1,5 +1,6 @@
 There are a few example applications out there:
 
+* Rails 3.0 app using Devise + Omniauth at http://github.com/holden/devise-omniauth-example
 * Rails 3.0 app using Devise at http://github.com/plataformatec/devise_example
 * Rails 2.3 app using Devise with subdomains at http://github.com/fortuity/subdomain-authentication
 * Rails 3.0 app with Mongoid at http://github.com/fortuity/rails3-mongoid-devise
