@@ -36,6 +36,18 @@ devise_scope :user do
 end
 ```
 
+Note that when you're overriding the Devise::SessionsController controller, in some cases it's necessary to skip the default session routes and to redefine all this routes manually as follows:
+
+```ruby
+  devise_for :users, :controllers => {:sessions => 'custom_devise/sessions'}, :skip => [:sessions] do
+    get 'signin' => 'custom_devise/sessions#new', :as => :new_user_session
+    post 'signin' => 'custom_devise/sessions#create', :as => :user_session
+    get 'signout' => 'custom_devise/sessions#destroy', :as => :destroy_user_session
+  end
+```
+
+This way :authenticate_user! and other helpers will be redirecting the user to the proper custom pages you defined.
+
 h2. Steps for Devise 1.0.6 with Rails 2.3.5
 
 # in <em>config/initializers/devise.rb</em> change use_default_scope and default_scope (lines 81 and 85)
