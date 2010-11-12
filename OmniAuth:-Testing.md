@@ -1,5 +1,3 @@
-WARNING: THIS REQUIRES DEVISE FROM GIT REPOSITORY BRANCH omniauth.
-
 If you are looking for an overview of omniauth support, please check this page:
 
 [http://github.com/plataformatec/devise/wiki/OmniAuth:-Overview](http://github.com/plataformatec/devise/wiki/OmniAuth:-Overview)
