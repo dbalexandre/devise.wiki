@@ -8,7 +8,7 @@ Other way is to change your model
 
 You'll probably want to make login accessible:
 
-<code><pre>attr_accessible :login</pre></code>
+<pre><code>attr_accessible :login</code></pre>
 
 After this you can generate devise views using command
 Rails2.*
