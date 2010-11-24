@@ -1,6 +1,16 @@
-If you want to sign in using email or login you should overwrite *self.find_for_database_authentication* method inside *User model*:
+If you want to sign in using email or a username, you can use a virtual login attribute and should overwrite Devise's *find_for_database_authentication* method inside your *User model*:
 
 ```ruby
+  # Virtual attribute for authenticating by either username or email
+  # This is in addition to a real persisted field like 'username'
+  attr_accessor :login
+  attr_accessible :login
+```
+
+For ActiveRecord:
+```ruby
+  protected
+
   def self.find_for_database_authentication(conditions)
     value = conditions[authentication_keys.first]
     where(["username = :value OR email = :value", { :value => value }]).first
@@ -9,12 +19,38 @@ If you want to sign in using email or login you should overwrite *self.find_for_
 
 With Mongoid:
 ```ruby
+  protected
+
   def self.find_for_database_authentication(conditions)
     value = conditions[authentication_keys.first]
     self.any_of({ :username => value }, { :email => value }).first
   end
 ```
 
+Then, tell Devise to use @login@ as the authentication key:
+```ruby
+  # in config/initializers/devise.rb
+  config.authentication_keys = [ :login ]
+```
+
+Finally, you'll probably want to update your views. You will need to have run @rails g devise:views@ (for Rails 3) or @script/generate devise_views@ (Rails 2) to edit, then:
+```diff
+  # app/views/devise/sessions/new.html.erb
+  -  <p><%= f.label :email %><br />
+  -  <%= f.text_field :email %></p>
+  +  <p><%= f.label :login %><br />
+  +  <%= f.text_field :login %></p>
+```
+
+You can manipulate what Rails' field label will display by adding something like this to @config/locales/en.yml@:
+```yaml
+  activemodel:
+    attributes:
+      user:
+        login: "Username or email"
+```
+
+h3. Gmail or me.com Style
 
 Another way to do this is me.com and gmail style. You allow an email or the username of the email. For public facing accounts, this has more security. Rather than allow some hacker to enter a username and then just guess the password, they would have no clue what the user's email is. Just to make it easier on the user for logging in, allow a short form of their email to be used e.g "someone@domain.com" or just "someone" for short.
 
