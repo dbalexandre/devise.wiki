@@ -29,6 +29,9 @@ German (devise.de.yml)
 "http://gist.github.com/579079":http://gist.github.com/579079 (Sie) by "@alexreisner":http://github.com/alexreisner
 "http://gist.github.com/624775":http://gist.github.com/624775 (Du) by "@mrjfk10":http://github.com/mrjfk10
 
+Hungarian (devise.hu.yml)
+"http://gist.github.com/716483":http://gist.github.com/716483 by "@czettnersandor":http://github.com/czettnersandor
+
 Hebrew (devise.he.yml)
 "http://gist.github.com/503804":http://gist.github.com/503804, by "@shmichael":http://github.com/shmichael (devise 1.0.8)
 
