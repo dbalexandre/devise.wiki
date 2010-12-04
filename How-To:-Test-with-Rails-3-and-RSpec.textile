@@ -22,6 +22,17 @@ module ControllerMacros
   end
 end
 ```
+or if you're using factory_girl:
+```ruby
+module ControllerMacros
+  def login_admin
+    before(:each) do
+      sign_out :user
+      sign_in Factory(:admin_user)
+    end
+  end
+end
+```
 
 Then in spec_helper:
 
@@ -38,7 +49,8 @@ describe MyController do
   login_admin
 
   it "should get index" do
-    ...
+    get 'index'
+    response.should be_success
   end
 end
 ```
