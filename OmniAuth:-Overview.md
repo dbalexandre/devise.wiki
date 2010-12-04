@@ -16,14 +16,14 @@ And make your model omniauthable:
 
 Add next method to model:
 
-  def self.find_for_facebook_oauth(access_token, signed_in_resource=nil)
-    data = access_token['extra']['user_hash']
-    if user = User.find_by_email(data["email"])
-      user
-    else # Create an user with a stub password. 
-      User.create!(:email => data["email"], :password => Devise.friendly_token[0,20]) 
-    end
-  end 
+     def self.find_for_facebook_oauth(access_token, signed_in_resource=nil)
+      data = access_token['extra']['user_hash']
+      if user = User.find_by_email(data["email"])
+        user
+      else # Create an user with a stub password. 
+        User.create!(:email => data["email"], :password => Devise.friendly_token[0,20]) 
+      end
+    end 
 
 Notice that Devise 1.2 only allows you to make one model omniauthable. If we have chosen a model named User and "devise_for :users" is already added to your config/routes.rb, Devise will create the following url methods:
 
