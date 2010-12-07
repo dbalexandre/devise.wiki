@@ -1,21 +1,25 @@
-If you don't want to use email as a default field for sign in, you can specify any. To implement this you have to uncomment the following text in config/initializers/devise.rb file and specify the field you want to use during sign in
+If you don't want to use email as a default field for sign in, you can specify another. To implement this you have to uncomment the following text in config/initializers/devise.rb file and specify the field you want to use during sign in:-
 
-<pre><code>config.authentication_keys = [:<field>] </code></pre>
+<pre><code>config.authentication_keys = [:<field>]</code></pre>
 
-Other way is to change your model
+You'll also need to make the field accessible in your model:-
+
+<pre><code>attr_accessible :<field></code></pre>
+
+Another way is to change your model:-
 
 <pre><code>devise :database_authenticatable, :authentication_keys => [:login] </code></pre>
 
-You'll probably want to make login accessible:
+And then make login accessible:-
 
 <pre><code>attr_accessible :login</code></pre>
 
-After this you can generate devise views using command
-Rails2.*
+After this you can generate Devise views using the following command for Rails 2.*:-
 
 <pre><code>ruby script/generate devise_views</code></pre>
 
-Or following for Rails3
+Or the following for Rails 3:-
+
 <pre><code>rails generate devise:views</code></pre>
 
-After this you should change view in app/views/devise/sessions/new.html.erb. First field in form is the one that should be used for sign in.
+After this you'll need to modify the views in app/views/devise/sessions/new.html.erb and app/views/devise/registrations/new.html.erb to use the new form field.
