@@ -9,7 +9,7 @@ Catalan (devise.ca.yml):
 
 Chinese Traditional (devise.zh-TW.yml)
 "http://gist.github.com/477126":http://gist.github.com/477126 by "@gugod":http://github.com/gugod
-Chinese Traditional (devise.zh-cn.yml)
+Chinese Simplified (devise.zh-cn.yml)
 "http://gist.github.com/482530":http://gist.github.com/482530 by "@doabit":http://github.com/doabit
 
 Danish (devise.da.yml)
