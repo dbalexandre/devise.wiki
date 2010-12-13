@@ -13,3 +13,5 @@ class AdminController < ApplicationController
   end
 end
 ```
+
+For a slightly more advanced & customizable implementation of this concept, packaged as a gem, check out flyerhzm's [[switch_user|https://github.com/flyerhzm/switch_user]] project. 
