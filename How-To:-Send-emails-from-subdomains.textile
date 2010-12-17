@@ -8,6 +8,7 @@ end
 ```
 and modify the file *app/controllers/application_controller.rb* to add:
 ```ruby
+include UrlHelper
 before_filter :set_mailer_url_options
 ```
 
