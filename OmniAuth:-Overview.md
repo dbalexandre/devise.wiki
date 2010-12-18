@@ -84,6 +84,9 @@ Finally, if you want to allow your users to cancel sign up with Facebook, you ca
 
 **OpenID and Google Apps examples**
 
+Add OmniAuth OpenID to your Gemfile:
+    gem 'oa-openid', :require => 'omniauth/openid'
+
 In order to use following features, you have to require openid store in Devise initializer. For example:
     require 'openid/store/filesystem'
 
