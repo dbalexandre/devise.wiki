@@ -1,0 +1,1 @@
+Here is a blog post with some quick code snippets and a link to a quick example app on github. [[http://zyphmartin.com/blog/simple-auth-token-example-with-devise]]
