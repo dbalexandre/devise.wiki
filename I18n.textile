@@ -33,7 +33,7 @@ Hungarian (devise.hu.yml)
 Hebrew (devise.he.yml)
 "http://gist.github.com/503804":http://gist.github.com/503804, by "@shmichael":http://github.com/shmichael (devise 1.0.8)
 
-Indonesia (devise.id.yml)
+Indonesian (devise.id.yml)
 "http://gist.github.com/754652":http://gist.github.com/754652, by "@ahmy":https://github.com/ahmy
 
 Italian (devise.it.yml)
