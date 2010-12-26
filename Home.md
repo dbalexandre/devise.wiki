@@ -8,21 +8,21 @@ You can view all of the available wiki pages here: [[http://github.com/plataform
 
 There are many "how-to" articles that have been contributed by the community. Here's a small sample:
 
-* How To: Add an Admin role
-* How To: Add sign_in, sign_out, and sign_up links to your layout template
-* How To: Change overwrite the redirect path after destroying a session (signing out)
-* How To: Allow users to edit their account without providing a password
-* How To: Allow users to sign_in using their username or email address
-* How To: Change the default sign_in and sign_out routes
-* How To: Create a custom encryptor
-* How To: Customize the redirect after a user edits their profile
-* How To: Display a custom sign_in form anywhere in your app
-* How To: Provide a custom failure response with Warden
-* How To: Redirect to a specific page on successful sign in
-* How To: Restrict access to specific actions
-* How To: Test with Cucumber
-* How To: Test with Rails 3 and RSpec
-* How To: Use HTTP Authentication
+* [How To: Add an Admin role](https://github.com/plataformatec/devise/wiki/How-To:-Add-an-Admin-role)
+* [How To: Add sign_in, sign_out, and sign_up links to your layout template](https://github.com/plataformatec/devise/wiki/How-To:-Add-sign_in,-sign_out,-and-sign_up-links-to-your-layout-template)
+* [How To: Change overwrite the redirect path after destroying a session (signing out)](https://github.com/plataformatec/devise/wiki/How-To:-Change-the-redirect-path-after-destroying-a-session-i.e.-signing-out)
+* [How To: Allow users to edit their account without providing a password](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-edit-their-account-without-providing-a-password)
+* [How To: Allow users to sign_in using their username or email address](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-sign_in-using-their-username-or-email-address)
+* [How To: Change the default sign_in and sign_out routes](https://github.com/plataformatec/devise/wiki/How-To:-Change-the-default-sign_in-and-sign_out-routes)
+* [How To: Create a custom encryptor](https://github.com/plataformatec/devise/wiki/How-To:-Create-a-custom-encryptor)
+* [How To: Customize the redirect after a user edits their profile](https://github.com/plataformatec/devise/wiki/How-To:-Customize-the-redirect-after-a-user-edits-their-profile)
+* [How To: Display a custom sign_in form anywhere in your app](https://github.com/plataformatec/devise/wiki/How-To:-Display-a-custom-sign_in-form-anywhere-in-your-app)
+* [How To: Provide a custom failure response with Warden](https://github.com/plataformatec/devise/wiki/How-To:-Provide-a-custom-failure-response-with-Warden)
+* [How To: Redirect to a specific page on successful sign in](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in)
+* [How To: Restrict access to specific actions](https://github.com/plataformatec/devise/wiki/How-To:-Restrict-access-to-specific-actions-)
+* [How To: Test with Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
+* [How To: Test with Rails 3 and RSpec](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Rails-3-and-RSpec)
+* [How To: Use HTTP Authentication](https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Authentication)
 * ...and LOTS more...!
 
 You can view all of the available "how-to" articles here: [[http://github.com/plataformatec/devise/wiki/_pages]]
