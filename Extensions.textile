@@ -10,6 +10,10 @@ h3. ORM support
 
 *devise-ripple* - "Devise - Riak":http://github.com/frank06/devise-ripple
 
+h3. Encryption
+
+*devise_aes_encryptable* - "AES256 Reversible Encryption":http://github.com/chicks/devise_aes_encryptable
+
 h3. Miscellaneous
 
 *cream* - Integrates Devise, Roles and CanCan with Permits for a Rails 3 app
