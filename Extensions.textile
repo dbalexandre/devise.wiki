@@ -12,7 +12,8 @@ h3. ORM Support
 
 h3. Encryption Support
 
-*devise_aes_encryptable* - "AES256 Reversible Encryption":http://github.com/chicks/devise_aes_encryptable
+*devise_aes_encryptable* - AES-256 Reversible Encryption
+"http://github.com/chicks/devise_aes_encryptable":http://github.com/chicks/devise_aes_encryptable
 
 h3. Miscellaneous
 
