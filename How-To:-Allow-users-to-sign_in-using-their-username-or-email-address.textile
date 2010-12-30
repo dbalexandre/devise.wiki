@@ -1,4 +1,4 @@
-h2. Allow users to Sign In using their username or password
+h2. Allow users to Sign In using their username or email address
 
 For this example, we will assume your model is called Users
 
@@ -103,7 +103,7 @@ h3. Manipulate the :login label that Rails will display
         login: "Username or email"
 ```
 
-h2.  Allow users to recover there password using either username or email address
+h2.  Allow users to recover their password using either username or email address
 
 This section assumes you have run through the steps in _*Allow users to Sign In using their username or password*_.
 
