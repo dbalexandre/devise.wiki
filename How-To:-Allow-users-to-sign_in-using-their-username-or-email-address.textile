@@ -71,21 +71,21 @@ h3. Update your views
    script/generate devise_views
 ```
 # Modify the views
-#* sessions/new.html.haml:
+#* sessions/new.html.erb:
 ```diff
   -  <p><%= f.label :email %><br />
   -  <%= f.email_field :email %></p>
   +  <p><%= f.label :login %><br />
   +  <%= f.text_field :login %></p>
 ```
-#* registrations/new.html.haml
+#* registrations/new.html.erb
 ```diff
   +  <p><%= f.label :username %><br />
   +  <%= f.text_field :username %></p>
      <p><%= f.label :email %><br />
      <%= f.email_field :email %></p>
 ```
-#* registrations/edit.html.haml
+#* registrations/edit.html.erb
 ```diff
   +  <p><%= f.label :username %><br />
   +  <%= f.text_field :username %></p>
@@ -101,6 +101,73 @@ h3. Manipulate the :login label that Rails will display
     attributes:
       user:
         login: "Username or email"
+```
+
+h2.  Allow users to recover there password using either username or email address
+
+This section assumes you have run through the steps in _*Allow users to Sign In using their username or password*_.
+
+h3. Tell Devise to use :login in the reset_password_keys
+
+# Modify config/initializers/devise.rb to have:
+```ruby
+   config.reset_password_keys = [ :login ]
+```
+
+h3. Overwrite Devise's find_for_database_authentication method in Users
+
+* *For ActiveRecord:*
+```ruby
+   protected
+
+   # Attempt to find a user by it's email. If a record is found, send new
+   # password instructions to it. If not user is found, returns a new user
+   # with an email not found error.
+   def self.send_reset_password_instructions(attributes={})
+     recoverable = find_recoverable_or_initialize_with_errors(reset_password_keys, attributes, :not_found)
+     recoverable.send_reset_password_instructions if recoverable.persisted?
+     recoverable
+   end 
+
+   def self.find_recoverable_or_initialize_with_errors(required_attributes, attributes, error=:invalid)
+     case_insensitive_keys.each { |k| attributes[k].try(:downcase!) }
+
+     attributes = attributes.slice(*required_attributes)
+     attributes.delete_if { |key, value| value.blank? }
+
+     if attributes.size == required_attributes.size
+       if attributes.has_key?(:login)
+          login = attributes.delete(:login)
+          record = where(attributes).where(["username = :value OR email = :value", { :value => login }]).first
+       else  
+         record = where(attributes).first
+       end  
+     end  
+
+     unless record
+       record = new
+
+       required_attributes.each do |key|
+         value = attributes[key]
+         record.send("#{key}=", value)
+         record.errors.add(key, value.present? ? error : :blank)
+       end  
+     end  
+     record
+   end
+```
+* *For Mongoid:*
+Note: The Active Record code has not yet been ported to Mongoid.  If you get around to doing it, please update the wiki.
+
+h3. Update your views
+
+# Modify the views
+#* passwords/new.html.erb:
+```diff
+  -  <p><%= f.label :email %><br />
+  -  <%= f.email_field :email %></p>
+  +  <p><%= f.label :login %><br />
+  +  <%= f.text_field :login %></p>
 ```
 
 h2. Gmail or me.com Style
