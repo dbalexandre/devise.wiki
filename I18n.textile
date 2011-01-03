@@ -1,7 +1,5 @@
 Setting default locale (config/application.rb)
-```
-config.i18n.default_locale = :sv
-```
+```config.i18n.default_locale = :sv```
 
 Brazilian Portuguese (devise.pt-BR.yml)
 "http://gist.github.com/628507":http://gist.github.com/628507 by "@shadow11":http://github.com/shadow11
