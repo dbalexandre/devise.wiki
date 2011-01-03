@@ -63,3 +63,7 @@ Spanish (devise.es.yml)
 Swedish (devise.sv.yml)
 "http://gist.github.com/440569":http://gist.github.com/440569 by "@flojon":http://github.com/flojon
 
+Norwegian Bokmål (devise.nb.yml)
+"https://gist.github.com/763275":https://gist.github.com/763275 by "@bonkowski":https://github.com/bonkowski
+
+
