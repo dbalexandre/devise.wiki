@@ -162,11 +162,22 @@ h3. Overwrite Devise's find_for_database_authentication method in Users
 ```
 * *For Mongoid:*
 
-   def self.find_record(login)
-     where(attributes).and(:username => login).or(:email => login).first
-   end
+```ruby
+  def self.find_record(login)
+    found = where(:username => login).to_a
+    found = where(:email => login).to_a if found.empty?
+    found
+  end
+```
+For Mongoid this can be optimized using a "custom javascript function":http://omarqureshi.net/posts/2010/06/17/mongoid-or-query/
 
-I think this should work?
+```ruby
+  def self.find_record(login)
+    where("function() {return this.username == '#{login}' || this.email == '#{login}'}")
+  end  
+```
+
+I'm sure this approach also works for Mongo Mapper or any other mapper for Mongo DB ;)
 
 h3. Update your views
 
