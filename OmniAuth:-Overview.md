@@ -32,7 +32,7 @@ Notice that Devise 1.2 only allows you to make one model omniauthable. If we hav
 * user_omniauth_authorize_path(provider)
 * user_omniauth_callback_path(provider)
 
-While you will never use the second one method directly, you only need to add the first one to your layouts in order to provide facebook authorization:
+While you will never use the second method directly, you only need to add the first one to your layouts in order to provide facebook authorization:
 
     <%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
 
