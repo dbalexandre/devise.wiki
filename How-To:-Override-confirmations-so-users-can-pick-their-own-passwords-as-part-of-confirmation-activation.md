@@ -1,0 +1,205 @@
+# Background
+
+Some websites have the business logic where administrators create accounts which sends an activation e-mail to the account holder.  Following the activation link in the e-mail takes you to a page where the new user also chooses a password for themselves, thus there is no need to set a "starting password" and then change it.  Here's how to add this functionality to your website by overriding Devise's confirmations controller.
+
+#For Rail 3 & Devise 1.2x**
+
+##1) Override the confirmations controller with:
+
+```ruby
+#app/controllers/confirmations_controller.rb
+class ConfirmationsController < Devise::PasswordsController
+  skip_before_filter(:authenticate_user!)
+  # PUT /resource/confirmation
+  def update
+    with_unconfirmed_confirmable do
+      if @confirmable.has_no_password?
+        @confirmable.attempt_set_password(params[:user])
+        if @confirmable.valid?
+          do_confirm
+        else
+          do_show
+          @confirmable.errors.clear #so that we wont render :new
+        end
+      else
+        self.class.add_error_on(self, :email, :password_allready_set)
+      end
+    end
+
+    if !@confirmable.errors.empty?
+      render_with_scope :new
+    end
+  end
+
+  # GET /resource/confirmation?confirmation_token=abcdef
+  def show
+    with_unconfirmed_confirmable do
+      if @confirmable.has_no_password?
+        do_show
+      else
+        do_confirm
+      end
+    end
+    if !@confirmable.errors.empty?
+      render_with_scope :new
+    end
+  end
+  
+  protected
+  def with_unconfirmed_confirmable
+    @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, params[:confirmation_token])
+    if !@confirmable.new_record?
+      @confirmable.only_if_unconfirmed {yield}
+    end
+  end
+
+  def do_show
+    @confirmation_token = params[:confirmation_token]
+    @requires_password = true
+    self.resource = @confirmable
+    render_with_scope :show
+  end
+
+  def do_confirm
+    @confirmable.confirm!
+    set_flash_message :notice, :confirmed
+    sign_in_and_redirect(resource_name, @confirmable)
+  end
+end
+```
+
+##2) Add a view something like this:
+
+```erb
+<h2>Account Activation</h2>
+
+<%= form_for resource, :as => resource_name, :url => update_user_confirmation_path, :html => {:method => 'put'}, :id => 'activation-form' do |f| %>
+  <%= devise_error_messages! %>
+  <fieldset>
+    <legend>Account Activation<% if resource.user_name %> for <%= resource.user_name %><% end %></legend>
+
+  <% if @requires_password %>
+      <p><%= f.label :password,'Choose a Password:' %> <%= f.password_field :password %></p>
+      <p><%= f.label :password_confirmation,'Password Confirmation:' %> <%= f.password_field :password_confirmation %></p>
+  <% end %>
+  <%= hidden_field_tag :confirmation_token,@confirmation_token %>
+  <p><%= f.submit "Activate" %></p>
+  </fieldset>
+<% end %>
+```
+## Update your routes.rb to include:
+
+```ruby
+  as :user do
+      match '/user/confirmation' => 'confirmations#update', :via => :put, :as=> :update_user_confirmation
+  end
+  devise_for :users, :controllers => { :confirmations => "confirmations" }
+```
+
+#For Rail 2.3 & Devise 1.0.9
+
+##1) Override the confirmations controller with:
+```ruby
+#app/controllers/confirmations_controller.rb
+class ConfirmationsController < ApplicationController
+  include Devise::Controllers::InternalHelpers
+
+  # GET /resource/confirmation/new
+  def new
+    build_resource
+    render_with_scope :new
+  end
+
+  # POST /resource/confirmation
+  def create
+    self.resource = resource_class.send_confirmation_instructions(params[resource_name])
+
+    if resource.errors.empty?
+      set_flash_message :notice, :send_instructions
+      redirect_to new_session_path(resource_name)
+    else
+      render_with_scope :new
+    end
+  end
+
+  # PUT /resource/confirmation
+  def update
+    with_unconfirmed_confirmable do
+      if @confirmable.has_no_password?
+        @confirmable.attempt_set_password(params[:user])
+        if @confirmable.valid?
+          do_confirm
+        else
+          do_show
+          @confirmable.errors.clear #so that we wont render :new
+        end
+      else
+        self.class.add_error_on(self, :email, :password_allready_set)
+      end
+    end
+
+    if !@confirmable.errors.empty?
+      render_with_scope :new
+    end
+  end
+
+  # GET /resource/confirmation?confirmation_token=abcdef
+  def show
+    with_unconfirmed_confirmable do
+      if @confirmable.has_no_password?
+        do_show
+      else
+        do_confirm
+      end
+    end
+    if !@confirmable.errors.empty?
+      render_with_scope :new
+    end
+  end
+  
+  protected
+  def with_unconfirmed_confirmable
+    @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, params[:confirmation_token])
+    if !@confirmable.new_record?
+      @confirmable.only_if_unconfirmed {yield}
+    end
+  end
+
+  def do_show
+    @confirmation_token = params[:confirmation_token]
+    @requires_password = true
+    self.resource = @confirmable
+    render_with_scope :show
+  end
+
+  def do_confirm
+    @confirmable.confirm!
+    set_flash_message :notice, :confirmed
+    sign_in_and_redirect(resource_name, @confirmable)
+  end
+end
+```
+## 2) Add a view something like this:
+
+```erb
+<h2>Account Activation</h2>
+<% form_for resource_name, resource, :url => update_user_confirmation_path, :html => {:method => 'put'}, :id => 'activation-form' do |f| %>
+  <%= f.error_messages %>
+  <fieldset>
+    <legend>Account Activation<% if resource.user_name %> for <%= resource.user_name %><% end %></legend>
+
+  <% if @requires_password %>
+      <p><%= f.label :password,'Choose a Password:' %> <%= f.password_field :password %></p>
+      <p><%= f.label :password_confirmation,'Password Confirmation:' %> <%= f.password_field :password_confirmation %></p>
+  <% end %>
+  <%= hidden_field_tag :confirmation_token,@confirmation_token %>
+  <p><%= f.submit "Activate" %></p>
+  </fieldset>
+<% end %>
+```
+
+## Update your routes.rb to include:
+
+```ruby
+map.update_user_confirmation '/user/confirmation', :controller => 'confirmations', :action => 'update', :conditions => { :method => :put }
+```
