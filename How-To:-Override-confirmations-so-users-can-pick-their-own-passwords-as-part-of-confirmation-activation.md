@@ -1,4 +1,4 @@
-# Background
+# How To: Override confirmations so users can pick their own passwords as part of confirmation activation
 
 Some websites have the business logic where administrators create accounts which sends an activation e-mail to the account holder.  Following the activation link in the e-mail takes you to a page where the new user also chooses a password for themselves, thus there is no need to set a "starting password" and then change it.  Here's how to add this functionality to your website by overriding Devise's confirmations controller.
 
