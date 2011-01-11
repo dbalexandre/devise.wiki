@@ -2,6 +2,8 @@ WARNING: THIS REQUIRES DEVISE FROM GIT REPOSITORY, MASTER BRANCH.
 
 Devise 1.2 supports integration with [OmniAuth](http://github.com/intridea/omniauth). This wiki page will cover the basics to have this integration working using an OAuth provider as example.
 
+**Facebook example**
+
 The first step then is to add OmniAuth OAuth to our application, this can be done in our Gemfile:
 
     gem "oa-oauth", :require => "omniauth/oauth"
