@@ -12,7 +12,7 @@ Next, you need to declare the provider in your config/initializers/devise.rb:
 
     config.omniauth :facebook, "APP_ID", "APP_SECRET"
 
-And make your model omniauthable:
+And make your model (e.g. app/models/User.rb) omniauthable:
 
     devise :omniauthable
 
