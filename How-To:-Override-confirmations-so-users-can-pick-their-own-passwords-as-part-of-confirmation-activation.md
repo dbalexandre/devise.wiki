@@ -87,13 +87,24 @@ end
   </fieldset>
 <% end %>
 ```
-## Update your routes.rb to include:
-
+##3) Update your routes.rb to include:
 ```ruby
   as :user do
       match '/user/confirmation' => 'confirmations#update', :via => :put, :as=> :update_user_confirmation
   end
   devise_for :users, :controllers => { :confirmations => "confirmations" }
+```
+##4) Add these methods to your user model:
+```ruby
+  # new function to return whether a password has been set
+  def has_no_password?
+    self.encrypted_password.blank?
+  end
+  
+  # new function to provide access to protected method unless_confirmed
+  def only_if_unconfirmed
+    unless_confirmed {yield}
+  end
 ```
 
 #For Rail 2.3 & Devise 1.0.9
@@ -198,8 +209,20 @@ end
 <% end %>
 ```
 
-## Update your routes.rb to include:
-
+##3) Update your routes.rb to include:
 ```ruby
 map.update_user_confirmation '/user/confirmation', :controller => 'confirmations', :action => 'update', :conditions => { :method => :put }
+```
+
+##4) Add these methods to your user model:
+```ruby
+  # new function to return whether a password has been set
+  def has_no_password?
+    self.encrypted_password.blank?
+  end
+  
+  # new function to provide access to protected method unless_confirmed
+  def only_if_unconfirmed
+    unless_confirmed {yield}
+  end
 ```
