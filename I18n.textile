@@ -23,6 +23,9 @@ Dutch (devise.nl.yml)
 English (default)
 "http://github.com/plataformatec/devise/blob/master/config/locales/en.yml":http://github.com/plataformatec/devise/blob/master/config/locales/en.yml
 
+Finnish (devise.fi.yml):
+"https://gist.github.com/786127":https://gist.github.com/786127 by "@akonan":https://github.com/akonan
+
 French (devise.fr.yml):
 "http://gist.github.com/379988":http://gist.github.com/379988 by "@tadatoshi":http://github.com/tadatoshi
 
