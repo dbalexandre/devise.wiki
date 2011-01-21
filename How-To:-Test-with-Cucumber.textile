@@ -1,4 +1,4 @@
-Some snippets how to test Devise with Cucumber:
+Some snippets how to test Devise with Cucumber (don't forget to "speed up your tests":https://github.com/plataformatec/devise/wiki/Speed-up-your-unit-tests!)
 
 h3. Authenticating using capybara steps
 
