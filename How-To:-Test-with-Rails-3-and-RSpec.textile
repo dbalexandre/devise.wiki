@@ -1,3 +1,5 @@
+First, be sure to "speed up your tests":https://github.com/plataformatec/devise/wiki/Speed-up-your-unit-tests!
+
 h2. Controller specs
 
 Controller specs won't work out of the box if you're using any of devise's utility methods.
