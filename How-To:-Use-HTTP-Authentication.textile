@@ -15,6 +15,8 @@ You just need to tell Warden that you are providing a custom failure, so it won'
       warden.custom_failure! if performed?
     end</code></pre>
 
+Notice that since Devise 1.2, it won't automatically intercept 401 by default, so you don't need to call warden.custom_failure! as above.
+
 h3. When using Devise + Rails together with HTTP Auth via Nginx or Apache
 
 Note that the strategy @:database_authenticatable@ automatically responds to HTTP Auth, whenever Auth-Headers are sent. Currently, this feature can be enabled (*it is disabled by default*) in devise by setting @config.http_authenticatable = true@ (follow "this discussion":http://github.com/plataformatec/devise/issues/issue/178). Failing that, when you protect your application via HTTP Auth directly from your webserver (e.g. Nginx, or Apache), whenever a user tries to login to his account, devise will interpret the current HTTP Auth (meant only for the webserver) as an attempt to login. This login will fail, since devise most likely expects something else than your webserver.
