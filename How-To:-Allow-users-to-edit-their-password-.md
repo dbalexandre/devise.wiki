@@ -33,10 +33,10 @@ locales/devise/devise.en.yml
         signed_out: 'You have been Signed out. Instructions about how to reset your password will be sent to you by email'
 
 customized passwords controller
-  class Users::PasswordsController < Devise::PasswordsController
-  end
+    class Users::PasswordsController < Devise::PasswordsController
+    end
 
 customized passwords views
-views/users/passwords/new.html.haml
-views/users/passwords/edit.html.haml
+    views/users/passwords/new.html.haml
+    views/users/passwords/edit.html.haml
 
