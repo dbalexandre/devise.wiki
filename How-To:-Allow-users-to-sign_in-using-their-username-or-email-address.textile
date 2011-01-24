@@ -55,7 +55,7 @@ Note: This code for Mongoid does some small things differently then the ActiveRe
 
   def self.find_for_database_authentication(conditions)
     login = conditions.delete(:login)
-    self.any_of({ :login => login }, { :email => login }).first
+    self.any_of({ :username => login }, { :email => login }).first
   end
 ```
 
