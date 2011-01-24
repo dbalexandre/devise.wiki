@@ -3,7 +3,10 @@ How to specify custom layouts for pages rendered by Devise:
 Option #1 is to define different layouts for devise controller actions in ApplicationController:
 
 <pre><code>
+class ApplicationController < ActionController::Base
   layout :layout_by_resource
+
+  protected
 
   def layout_by_resource
     if devise_controller?
@@ -15,7 +18,7 @@ Option #1 is to define different layouts for devise controller actions in Applic
 </code>
 </pre>
 
-This option also allows you to set a layout per role:
+This option also allows you to set a layout per role (or even per action):
 
 <pre><code>
   layout :layout_by_resource
@@ -30,11 +33,7 @@ This option also allows you to set a layout per role:
 </code>
 </pre>
 
-Option #2 is to set the layout for a specific controller using a callback in config/environment.rb:
-
-**Question: is this only of Devise 1.1? Doesn't seem to work on Devise 1.0. Is there an alternative way for Devise 1.0?**
-
-** in rails 3.0.x you can put the config.to_prepare block in application.rb ** 
+Option #2 is to set the layout for a specific controller using a callback in config/environment.rb (in rails 3, you need to do that in config/application.rb): 
 
 <pre>
 <code>
@@ -45,24 +44,3 @@ config.to_prepare {
 </pre>
 
 This needs to be done in a to_prepare callback because it's executed once in production and before each request in development.
-
-Option #3 is to set the layout for a specific action of a specific Devise controller using application_controller.rb
-
-<pre>
-<code>
-class ApplicationController < ActionController::Base
-  ......
-
-  layout :specify_layout
-
-  protected 
-
-    def specify_layout
-      controller_name == 'registrations' && action_name == 'edit' ? 'application' : 'devise'
-    end
-end
-</code>
-</pre>
-
-In this case, when 'editing' using the devise registration, the application layout will be used.
-However, when going to any other action, such as the 'new' action, the devise layout will be used.
