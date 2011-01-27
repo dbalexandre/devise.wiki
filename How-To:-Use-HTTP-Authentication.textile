@@ -1,3 +1,11 @@
+h3. Simple HTTP Basic Auth
+
+Devise does have built in HTTP Basic Authentication yet you do need to have two little things in your app to have it working :
+* @:database_authenticatable@ strategy in your user/account model
+* @config.http_authenticatable = true@ in the devise initializer
+
+After that it should work fine, this doesn't change the behavior of the "web" sign in process.
+
 h3. Custom HTTP Basic Authentication
 
 Devise has built in HTTP Basic Authentication since version 1.0. However, the steps below are still useful if you want to provide a custom failure response from your application.
