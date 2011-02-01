@@ -9,3 +9,14 @@ def after_update_path_for(resource)
 end
 ```
 The above code, will redirect the user back to the edit page, after the form submits with success.
+
+
+**Alternatively**, you can define user_root in your config/routes.rb:-
+
+```ruby
+devise_for :users do
+ get 'users', :to => 'users#show', :as => :user_root # Rails 3
+end
+```
+
+Where 'users#root' is the controller/action you want to redirect to.
