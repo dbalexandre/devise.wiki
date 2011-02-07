@@ -72,7 +72,7 @@ $ rake db:migrate
 Now you're able to do identify administrators:
 
 ```ruby
-current_user.admin?
+if current_user.admin?
   # do something
 end
 
