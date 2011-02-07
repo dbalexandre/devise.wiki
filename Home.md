@@ -56,4 +56,5 @@ Devise comes with OAuth support out of the box if you're using Devise from the g
 
 ### More!
 
-You can view all of the available wiki pages here: [[http://github.com/plataformatec/devise/wiki/_pages]]
+You can view all of the available wiki pages here: [[http://github.com/plataformatec/devise/wiki/_pages]]  
+[Start Devise for Korean](http://hiphapis.net/entry/railsdevise)
