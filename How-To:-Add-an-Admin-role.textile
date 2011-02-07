@@ -87,7 +87,7 @@ end
 
 With the above way if `current_user` were `nil`, then it would still work without raising an `undefined method 'admin' for nil:nilClass` exception.
 
-The code below can be used to rant admin status to the current user.
+The code below can be used to grant admin status to the current user.
 
 ```ruby
 current_user.update_attribute :admin, true
