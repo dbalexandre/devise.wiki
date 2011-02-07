@@ -1,3 +1,5 @@
+delegate "after_registration(or signup)" is nothing.
+so i had some tries.
 this way is simple. (more than other way.)
 
 ## 1. make a new controller "RegistrationsController.rb"
