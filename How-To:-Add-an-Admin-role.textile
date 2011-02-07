@@ -75,15 +75,15 @@ Now you're able to do identify administrators:
 if current_user.admin?
   # do something
 end
-
+```
 If the page could potentially not have a `current_user` set then:
 
 ```ruby
 if current_user.try(:admin?)
   # do something
 end
-
+```
 This way if `current_user` were `nil`, then it would still work without raising an `undefined method 'admin' for nil:nilClass` exception.
-
+```ruby
 current_user.update_attribute :admin, true
 ```
