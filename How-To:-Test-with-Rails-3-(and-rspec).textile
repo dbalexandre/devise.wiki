@@ -1,5 +1,7 @@
 First, be sure to "speed up your tests":https://github.com/plataformatec/devise/wiki/Speed-up-your-unit-tests!
 
+Also, the examples above are also valid for Test::Unit, just replace the before(:each) callbacks syntax from RSpec by the setup callbacks from Test::Unit.
+
 h2. Controller specs
 
 Controller specs won't work out of the box if you're using any of devise's utility methods.
@@ -17,7 +19,7 @@ I also like to write controller_macros.rb file which contains the following:
 ```ruby
 module ControllerMacros
   def login_admin
-    before do
+    before(:each) do
       build :admin # Using blueprints gem for fixtures data
       @request.env["devise.mapping"] = :admin
       sign_in @admin
