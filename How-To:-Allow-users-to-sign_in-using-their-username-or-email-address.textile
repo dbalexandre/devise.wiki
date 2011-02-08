@@ -96,8 +96,16 @@ h3. Update your views
 h3. Manipulate the :login label that Rails will display
 
 # Modify config/locales/en.yml to contain something like:
+*Rails 2:*
 ```yaml
   activemodel:
+    attributes:
+      user:
+        login: "Username or email"
+```
+*Rails 3:*
+```yaml
+  activerecord:
     attributes:
       user:
         login: "Username or email"
