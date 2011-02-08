@@ -105,10 +105,11 @@ h3. Manipulate the :login label that Rails will display
 ```
 *Rails 3:*
 ```yaml
-  activerecord:
-    attributes:
-      user:
-        login: "Username or email"
+  en:
+    activerecord:
+      attributes:
+        user:  
+          login: "Username or email"
 ```
 
 h2.  Allow users to recover their password using either username or email address
