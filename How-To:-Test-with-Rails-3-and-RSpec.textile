@@ -19,18 +19,21 @@ module ControllerMacros
   def login_admin
     before do
       build :admin # Using blueprints gem for fixtures data
+      @request.env["devise.mapping"] = :admin
       sign_in @admin
     end
   end
 end
 ```
+
 or if you're using factory_girl:
+
 ```ruby
 module ControllerMacros
   def login_admin
     before(:each) do
-      sign_out :user
-      sign_in Factory.create(:admin_user)
+      @request.env["devise.mapping"] = :admin
+      sign_in Factory.create(:admin)
     end
   end
 end
