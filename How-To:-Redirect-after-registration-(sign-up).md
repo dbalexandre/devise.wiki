@@ -23,8 +23,10 @@ end
 Routes.rb
 ```ruby
 devise_for :users
+devise_scope :user do
 get 'signup' => 'registrations#new', :as => :new_user_registration
 post 'signup' => 'registrations#create', :as => :user_registration
+end
 ```
 
 controller name is must ***registrations***
