@@ -45,3 +45,12 @@ config.to_prepare {
 </pre>
 
 This needs to be done in a to_prepare callback because it's executed once in production and before each request in development.
+
+To configure the email layout in Rails 3, in config/application.rb:
+<pre>
+<code>
+    config.to_prepare do
+      Devise::Mailer.layout "email" # email.haml or email.erb
+    end
+</code>
+</pre>
