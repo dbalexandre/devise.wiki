@@ -1,0 +1,1 @@
+looking for info on testing devise with rspec
