@@ -1,6 +1,3 @@
-How to change an already existing table to add devise required columns
-===
-
 The following migration can be used to add devise required columns to an existing users table.
 
 ```ruby
