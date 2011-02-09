@@ -11,7 +11,7 @@ Here's an example in HAML:
 
 Another example with form_for and posting to user_session_path:
 ```ruby
-<% form_for("user", :url => user_session_path) do |f| %>
+<%= form_for("user", :url => user_session_path) do |f| %>
   <%= f.text_field :email %>
   <%= f.password_field :password %>
   <%= f.submit 'Sign in' %>
