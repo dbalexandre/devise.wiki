@@ -23,6 +23,7 @@ There are many "how-to" articles that have been contributed by the community. He
 * [How To: Test with Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
 * [How To: Test with Rails 3 and RSpec](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Rails-3-(and-rspec))
 * [How To: Use HTTP Authentication](https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Authentication)
+* [How To: How to change an already existing table to add devise required columns](https://github.com/plataformatec/devise/wiki/How-To:-Existing-Users-Table)
 * ...and LOTS more...!
 
 You can view all of the available "how-to" articles here: [[http://github.com/plataformatec/devise/wiki/_pages]]
