@@ -27,7 +27,7 @@ h3. Miscellaneous
 "http://github.com/shenoudab/devise_traceable":http://github.com/shenoudab/devise_traceable
 
 *devise_security_extension* - Add enterprise functionality (strong passwords, password expire...)
-"https://github.com/traxanos/devise_security_extension":https://github.com/traxanos/devise_security_extension
+"http://github.com/traxanos/devise_security_extension":https://github.com/traxanos/devise_security_extension
 
 h3. External authentication integration
 
