@@ -1,4 +1,4 @@
-Using the SSL requirement plugin (http://github.com/rails/ssl_requirement)
+Using the [SSL requirement plugin](http://github.com/rails/ssl_requirement)
 
 For Devise 1.0, one way to do sign_in over SSL is:
 
