@@ -1,42 +1,23 @@
-delegate "after_registration(or signup)" is nothing.
-so i had some tries.
-this way is simple. (more than other way.)
+The proposed way is available since Devise 1.2.rc.
 
-## 1. make a new controller "RegistrationsController.rb"
+## 1. Make a new controller "RegistrationsController" and customize the appropriate method:
+
 ```ruby
 class RegistrationsController < Devise::RegistrationsController
-  def create
-    build_resource
+  protected
 
-    if resource.save
-      # set_flash_message :notice, :signed_up
-      render :text => "i just want landing page. :("
-      # sign_in_and_redirect(resource_name, resource)
-    else
-      clean_up_passwords(resource)
-      render_with_scope :new
-    end
+  def after_sign_up_path_for(resource)
+    redirect_to some_special_page
   end
 end
 ```
-## 2. Modify Routes
-Routes.rb
+
+You can see the whole lists of methods to customize on Devise source:
+
+https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
+
+## 2. Modify config/routes.rb to use the new controller
+
 ```ruby
-devise_for :users
-devise_scope :user do
-get 'signup' => 'registrations#new', :as => :new_user_registration
-post 'signup' => 'registrations#create', :as => :user_registration
-end
+devise_for :users, :controllers => { :registrations => "registrations" }
 ```
-
-controller name is must ***registrations***
-***
-
-Just create a session with name *resource_name*_return_to  and populate it with your desired complete page path
-
-Example:
-
-def create <br />
-  &nbsp;&nbsp;session["#{resource_name}_return_to"] = complete_path <br/>
-  &nbsp;&nbsp;super <br />
-end 
