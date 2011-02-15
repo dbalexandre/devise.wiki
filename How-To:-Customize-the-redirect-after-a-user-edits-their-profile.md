@@ -8,6 +8,7 @@ def after_update_path_for(resource)
   edit_user_registration_path # You can put whatever path you want here
 end
 ```
+
 The above code, will redirect the user back to the edit page, after the form submits with success.
 
 
