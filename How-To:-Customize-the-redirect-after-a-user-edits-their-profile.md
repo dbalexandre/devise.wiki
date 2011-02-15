@@ -20,4 +20,4 @@ devise_for :users do
 end
 ```
 
-Where 'users#root' is the controller/action you want to redirect to.
+Where 'users#show' is the controller/action you want to redirect to.
