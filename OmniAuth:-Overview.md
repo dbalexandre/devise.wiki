@@ -38,7 +38,15 @@ While you will never use the second method directly, you only need to add the fi
 
 By clicking on this link, the user will be redirected to facebook. After inserting his credentials, we will be redirected back to your application. However this will fail as we have not implemented the callback yet. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
 
-    devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
+    devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" } do
+      #If you would like to use ONLY omniauth authentication you also need your own sessions_controller(you can inherit it
+      #from devise's sessions_controller. Take a look at the devise documentation) and some routes like below to have url
+      #helpers like new_user_session_path and destroy_user_session_path
+      get 'sign_in', :to => 'users/sessions#new', :as => :new_user_session
+      get 'sign_out', :to => 'users/sessions#destroy', :as => :destroy_user_session
+    end
+
+
 
 Now we just add the file "app/controllers/users/omniauth_callbacks_controller.rb":
 
