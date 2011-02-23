@@ -1,0 +1,46 @@
+From the source: lib/devise/controllers/helpers.rb:
+
+The default url to be used after signing in. This is used by all Devise controllers and you can override it in your ApplicationController to provide a custom hook for a custom resource.
+
+By default, it first tries to find a resource_root_path, otherwise it uses the root path. For a user scope, you can define the default url in the following way:
+
+h4. Rails 2
+<pre><code>map.user_root '/users', :controller => 'users' # creates user_root_path
+map.namespace :user do |user|
+  user.root :controller => 'users' # creates user_root_path
+end</code></pre>
+
+h4. Rails 3
+
+Rails 3 router makes this simple for the simple case:
+
+<pre><code>namespace :user do
+  root :to => "users#index"
+end</code></pre>
+
+However if you are trying to redirect to another namespace that is outside of the user namespace, you can use this form:
+
+<pre><code>match 'my/dashboard' => 'my/dashboard#index', :as => 'user_root'</code></pre>
+
+If the resource root path is not defined, root_path is used. However, if this default is not enough, you can customize it in ApplicationController. For example:
+
+<pre><code>def after_sign_in_path_for(resource_or_scope)
+  if resource_or_scope.is_a?(User) && resource_or_scope.can_publish?
+    publisher_url
+  else
+    super
+  end
+end</code></pre>
+
+h3. Note sign_in reloaded
+
+Upon re-login for whatever reason. after_sign_in_path_for actually receives a resource or scope param, so you have to handle it.
+
+<pre><code>def after_sign_in_path_for(resource_or_scope)
+  case resource_or_scope
+  when :user, User 
+     account_url
+  else
+     super
+  end
+end</code></pre>
