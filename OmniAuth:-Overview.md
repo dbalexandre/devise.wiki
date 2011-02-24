@@ -32,21 +32,13 @@ Notice that Devise 1.2 only allows you to make one model omniauthable. If we hav
 * user_omniauth_authorize_path(provider)
 * user_omniauth_callback_path(provider)
 
-While you will never use the second method directly, you only need to add the first one to your layouts in order to provide facebook authorization:
+Note that devise does not create *_url method. While you will never use the second method directly, you only need to add the first one to your layouts in order to provide facebook authorization:
 
     <%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
 
 By clicking on this link, the user will be redirected to facebook. After inserting his credentials, we will be redirected back to your application. However this will fail as we have not implemented the callback yet. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
 
-    devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" } do
-      #If you would like to use ONLY omniauth authentication you also need your own sessions_controller(you can inherit it
-      #from devise's sessions_controller. Take a look at the devise documentation) and some routes like below to have url
-      #helpers like new_user_session_path and destroy_user_session_path
-      get 'sign_in', :to => 'users/sessions#new', :as => :new_user_session
-      get 'sign_out', :to => 'users/sessions#destroy', :as => :destroy_user_session
-    end
-
-
+    devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
 
 Now we just add the file "app/controllers/users/omniauth_callbacks_controller.rb":
 
@@ -92,6 +84,15 @@ Notice that Devise RegistrationsController by default calls "User.new_with_sessi
 
 Finally, if you want to allow your users to cancel sign up with Facebook, you can redirect them to "cancel_user_registration_path". This will remove all session data starting with "devise." and the new_with_session hook above will no longer be called.
 
+**Using OmniAuth without other authentications**
+
+If you are using ONLY omniauth authentication, you need your own sessions controller and define at least a named route called new_user_session. Below is an example of such routes (you don't need to include it if you are also using database or other authentication with omniauth):
+
+    devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" } do
+      get 'sign_in', :to => 'users/sessions#new', :as => :new_user_session
+      get 'sign_out', :to => 'users/sessions#destroy', :as => :destroy_user_session
+    end
+
 **OpenID and Google Apps examples**
 
 Add OmniAuth OpenID to your Gemfile:
@@ -119,8 +120,3 @@ View:
 And that is all you need! After you get your integration working, is time to write some tests:
 
 [http://github.com/plataformatec/devise/wiki/OmniAuth:-Testing](http://github.com/plataformatec/devise/wiki/OmniAuth:-Testing)
-
-
-
-
-
