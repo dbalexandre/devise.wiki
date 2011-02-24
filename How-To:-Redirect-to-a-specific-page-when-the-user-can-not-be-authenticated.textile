@@ -28,6 +28,13 @@ And add the following in config/initializers/devise.rb:
   end
 ```
 
+If you're getting an uninitialized constant CustomFailure error, and you've put the CustomFailure class under your /lib directory, make sure to autoload your lib files in your application.rb file, like below
+
+```
+config.autoload_paths += %W(#{config.root}/lib)
+```
+
+
 h2. Rails 2.3.x
 
 ```ruby
