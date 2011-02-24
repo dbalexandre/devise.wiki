@@ -7,7 +7,7 @@ class RegistrationsController < Devise::RegistrationsController
   protected
 
   def after_sign_up_path_for(resource)
-    redirect_to some_special_page
+    some_special_page
   end
 end
 ```
