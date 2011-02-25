@@ -48,14 +48,12 @@ Our community has created a number of extensions that add functionality above an
 
 You may be interested in one of the many translations that are available on our wiki: [[I18n]]
 
-### OAuth2
+### OmniAuth
 
-Devise comes with OAuth support out of the box if you're using Devise from the git repository (for now). You can read more about OAuth2 support here:
+Devise comes with OmniAuth support out of the box since version 1.2.rc. You can read more about it here:
 
-[[OAuth2: Overview]]
-[[OAuth2: Testing]]
+[[OmniAuth: Overview]]
 
 ### More!
 
 You can view all of the available wiki pages here: [[http://github.com/plataformatec/devise/wiki/_pages]]  
-[Start Devise for Korean](http://hiphapis.net/entry/railsdevise)
