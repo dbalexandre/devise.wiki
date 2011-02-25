@@ -119,4 +119,4 @@ View:
 
 And that is all you need! After you get your integration working, is time to write some tests:
 
-[http://github.com/plataformatec/devise/wiki/OmniAuth:-Testing](http://github.com/plataformatec/devise/wiki/OmniAuth:-Testing)
+[https://github.com/intridea/omniauth/wiki/Integration-Testing](https://github.com/intridea/omniauth/wiki/Integration-Testing)
