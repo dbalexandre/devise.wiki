@@ -21,7 +21,7 @@ There are many "how-to" articles that have been contributed by the community. He
 * [How To: Redirect to a specific page on successful sign in](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in)
 * [How To: Restrict access to specific actions](https://github.com/plataformatec/devise/wiki/How-To:-Restrict-access-to-specific-actions-)
 * [How To: Test with Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
-* [How To: Test with Rails 3 and RSpec](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Rails-3-(and-rspec\))
+* [How To: Controllers and Views tests with Rails 3 (and rspec)](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-and-Views-tests-with-Rails-3-(and-rspec\))
 * [How To: Use HTTP Authentication](https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Authentication)
 * [How To: How to add devise required columns to an existing users table](https://github.com/plataformatec/devise/wiki/How-To:-change-an-already-existing-table-to-add-devise-required-columns)
 * ...and LOTS more...!
