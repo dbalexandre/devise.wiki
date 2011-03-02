@@ -24,3 +24,19 @@ class UsersController < ApplicationController
   ...
 end
 ```
+
+or use router extension
+
+```ruby
+App::Application.routes.draw do
+  devise_for :users, :admins
+
+  authenticate do
+    resource :profile
+  end
+
+  authenticate :admin do
+    resources :users
+  end
+end
+```
