@@ -81,7 +81,7 @@ describe "devise/sessions/new.html.erb" do
     assign(:user, user)
     # Devise provides resource and resource_name helpers and
     # mappings so stub them here.
-    @view.stub(:resource).and_return(@user)
+    @view.stub(:resource).and_return(user)
     @view.stub(:resource_name).and_return('user')
     @view.stub(:devise_mapping).and_return(Devise.mappings[:user])
   end
