@@ -39,6 +39,9 @@ Hungarian (devise.hu.yml)
 Hebrew (devise.he.yml)
 "http://gist.github.com/503804":http://gist.github.com/503804, by "@shmichael":http://github.com/shmichael (devise 1.0.8)
 
+Iceland (devise.is.yml)
+"http://gist.github.com/856333":http://gist.github.com/856333, by "@sozialhelden":http://github.com/sozialhelden
+
 Indonesian (devise.id.yml)
 "http://gist.github.com/754652":http://gist.github.com/754652, by "@ahmy":https://github.com/ahmy
 
