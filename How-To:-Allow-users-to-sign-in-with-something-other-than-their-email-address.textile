@@ -8,11 +8,11 @@ You'll also need to make the field accessible in your model:-
 
 Another way is to change your model:-
 
-<pre><code>devise :database_authenticatable, :authentication_keys => [:login] </code></pre>
+<pre><code>devise :database_authenticatable, :authentication_keys => [:<field>] </code></pre>
 
-And then make login accessible:-
+And then make <field> accessible:-
 
-<pre><code>attr_accessible :login</code></pre>
+<pre><code>attr_accessible :<field></code></pre>
 
 After this you can generate Devise views using the following command for Rails 2.*:-
 
