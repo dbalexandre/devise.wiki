@@ -2,15 +2,15 @@ If you don't want to use email as a default field for sign in, you can specify a
 
 <pre><code>config.authentication_keys = [:<field>]</code></pre>
 
-You'll also need to make the field accessible in your model:-
+You'll also need to make the field accessible in your model:
 
 <pre><code>attr_accessible :<field></code></pre>
 
-Another way is to change your model:-
+Another way is to change your model:
 
 <pre><code>devise :database_authenticatable, :authentication_keys => [:<field>] </code></pre>
 
-And then make <field> accessible:-
+And then make the field accessible:
 
 <pre><code>attr_accessible :<field></code></pre>
 
@@ -18,7 +18,7 @@ After this you can generate Devise views using the following command for Rails 2
 
 <pre><code>ruby script/generate devise_views</code></pre>
 
-Or the following for Rails 3:-
+Or the following for Rails 3:
 
 <pre><code>rails generate devise:views</code></pre>
 
