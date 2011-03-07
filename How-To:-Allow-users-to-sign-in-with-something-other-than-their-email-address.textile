@@ -14,7 +14,7 @@ And then make the field accessible:
 
 <pre><code>attr_accessible :<field></code></pre>
 
-After this you can generate Devise views using the following command for Rails 2.*:-
+After this you can generate Devise views using the following command for Rails 2.*:
 
 <pre><code>ruby script/generate devise_views</code></pre>
 
