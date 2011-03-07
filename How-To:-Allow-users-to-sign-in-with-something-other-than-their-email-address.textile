@@ -1,4 +1,4 @@
-If you don't want to use email as a default field for sign in, you can specify another. To implement this you have to uncomment the following text in config/initializers/devise.rb file and specify the field you want to use during sign in:-
+If you don't want to use email as a default field for sign in, you can specify another. To implement this you have to uncomment the following text in config/initializers/devise.rb file and specify the field you want to use during sign in:
 
 <pre><code>config.authentication_keys = [:<field>]</code></pre>
 
