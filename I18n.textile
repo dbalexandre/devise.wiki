@@ -31,6 +31,7 @@ Finnish (devise.fi.yml):
 
 French (devise.fr.yml):
 "http://gist.github.com/379988":http://gist.github.com/379988 by "@tadatoshi":http://github.com/tadatoshi
+"https://gist.github.com/871074":https://gist.github.com/871074 by "@jujudellago":https://github.com/jujudellago (update for translated-views devise-1.1.2)
 
 German (devise.de.yml)
 "http://gist.github.com/520859":http://gist.github.com/520859 (Sie) by "@chrugail":http://github.com/chrugail
