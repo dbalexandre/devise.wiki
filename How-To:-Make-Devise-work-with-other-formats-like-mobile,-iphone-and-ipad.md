@@ -1,6 +1,7 @@
 1.Make your app rendering for iOS devices
 In the app/controllers/application_controller.rb add this code
-`before_filter :adjust_format_for_iphone
+`
+before_filter :adjust_format_for_iphone
   private
     def adjust_format_for_iphone    
           request.format = :ios if ios_user_agent?
