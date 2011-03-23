@@ -16,7 +16,6 @@ end
 
 I also like to write controller_macros.rb file which contains the following:
 
-_spec/support/macros/controller_macros.rb_
 ```ruby
 module ControllerMacros
   def login_admin
