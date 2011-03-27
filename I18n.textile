@@ -17,6 +17,9 @@ Chinese Simplified (devise.zh-cn.yml)
 Chinese Traditional (devise.zh-TW.yml)
 "http://gist.github.com/477126":http://gist.github.com/477126 by "@gugod":http://github.com/gugod
 
+Czech (devise.cs.yml)
+"https://gist.github.com/889553":https://gist.github.com/889553 by "@bver":https://github.com/bver
+
 Danish (devise.da.yml)
 "http://gist.github.com/638785":http://gist.github.com/638785 by "@jgrau":http://github.com/jgrau
 
