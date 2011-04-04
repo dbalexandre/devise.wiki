@@ -61,6 +61,9 @@ Japanese (devise.ja.yml)
 Lithuanian (devise.lt.yml):
 "http://gist.github.com/432788":http://gist.github.com/432788 by "@pacifists":http://github.com/pacifists
 
+Norwegian Bokmål (devise.nb.yml):
+"https://gist.github.com/902531":https://gist.github.com/902531 by "@bonkowski":https://github.com/bonkowski and "@kjbekkelund":https://github.com/kjbekkelund
+
 Polish (devise.pl.yml)
 "http://gist.github.com/455635":http://gist.github.com/455635 by "@sickill":http://github.com/sickill
 "http://gist.github.com/487808":http://gist.github.com/487808 by "@grzesiub":http://github.com/grzesiub
@@ -79,8 +82,5 @@ Spanish (devise.es.yml)
 
 Swedish (devise.sv.yml)
 "http://gist.github.com/440569":http://gist.github.com/440569 by "@flojon":http://github.com/flojon
-
-Norwegian Bokmål (devise.nb.yml)
-"https://gist.github.com/763275":https://gist.github.com/763275 by "@bonkowski":https://github.com/bonkowski
 
 
