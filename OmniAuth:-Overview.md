@@ -20,7 +20,7 @@ Add next method to model:
       data = access_token['extra']['user_hash']
       if user = User.find_by_email(data["email"])
         user
-      else # Create an user with a stub password. 
+      else # Create a user with a stub password. 
         User.create!(:email => data["email"], :password => Devise.friendly_token[0,20]) 
       end
     end 
@@ -66,7 +66,7 @@ This action has a few aspects worth describing:
 
 2. In case a valid user is given from our model, we should sign it in. Notice we set a flash message using one of Devise's default messages, but that is up to you. Next, we sign the user in and redirect it. We pass the :event => :authentication to the sign_in_and_redirect method to force all authentication callbacks to be called.
 
-3. In case the user is not persisted, we store the OmniAuth data in the session. Notice we store this data using "devise." as key namespace. This is useful because Devise removes all the data starting with "devise." from the session whenever an user signs in, so we get automatic session clean up. At the end, we redirect the user back to our registration form.
+3. In case the user is not persisted, we store the OmniAuth data in the session. Notice we store this data using "devise." as key namespace. This is useful because Devise removes all the data starting with "devise." from the session whenever a user signs in, so we get automatic session clean up. At the end, we redirect the user back to our registration form.
 
 Notice that Devise RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement new_with_session in our model. Here is an example that copies the facebook email if available:
 
