@@ -4,7 +4,7 @@ Devise does have built in HTTP Basic Authentication yet you do need to have two 
 * @:database_authenticatable@ strategy in your user/account model
 * @config.http_authenticatable = true@ in the devise initializer
 
-After that it should work fine, this doesn't change the behavior of the "web" sign in process.
+After that it should work fine, this doesn't change the behavior of the "web" sign in process. Do not forget to restart your application server for initializer to be reloaded.
 
 h3. Custom HTTP Basic Authentication
 
