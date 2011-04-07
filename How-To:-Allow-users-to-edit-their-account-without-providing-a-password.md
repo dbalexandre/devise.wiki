@@ -17,6 +17,8 @@ class RegistrationsController < Devise::RegistrationsController
       render_with_scope :edit
     end
   end
+end
+```
 
 3. In config/routes.rb add **:controllers => { :registrations => "registrations" }** to your **devise_for** root.
 
