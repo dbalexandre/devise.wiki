@@ -1,6 +1,6 @@
 ### How To: CanCan + Devise, The easy way.
 
-There are many ways to use CanCan with Devise, but most of them will require customizing Devise's registrations controller. Customizing that can bite you in the back sooner than later. 
+There are many ways to use CanCan with Devise, but most of them will require customizing Devise's registrations controller. Customizing that can bite you back sooner than later. 
 
 With Devise properly installed just:
 
