@@ -32,3 +32,5 @@ end
 ```
 
 Done.
+
+Consideration: If you are using a CRUD controller to manage your Users, there's no need to inherit AuthorizedController in UsersController. That will not work. You need to add the "before_filter :authenticate_user!" in UsersController and check permissions manually from within the actions.
