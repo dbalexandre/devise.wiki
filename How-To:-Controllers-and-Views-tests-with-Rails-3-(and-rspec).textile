@@ -1,6 +1,15 @@
 First, be sure to "speed up your tests":https://github.com/plataformatec/devise/wiki/Speed-up-your-unit-tests!
 
-Also, the examples above are also valid for Test::Unit, just replace the before(:each) callbacks syntax from RSpec by the setup callbacks from Test::Unit.
+h2. Controller tests (Test::Unit)
+
+To sign up as admin for a given test case, just do:
+
+```ruby
+    def setup
+      @request.env["devise.mapping"] = Devise.mappings[:admin]
+      sign_in Factory.create(:admin)
+    end
+```
 
 h2. Controller specs
 
@@ -14,7 +23,7 @@ RSpec.configure do |config|
 end
 ```
 
-I also like to write controller_macros.rb file which contains the following:
+I also like to write controller_macros.rb inside spec/support file which contains the following:
 
 ```ruby
 module ControllerMacros
