@@ -52,7 +52,7 @@ $ rails generate migration add_admin_to_user admin:boolean
 Add this to the migration:
 
 ```ruby
-class AddAdminRole < ActiveRecord::Migration
+class AddAdminToUser < ActiveRecord::Migration
   def self.up
     add_column :users, :admin, :boolean, :default => false
   end
