@@ -7,6 +7,7 @@ One easy way is to overwrite app/helpers/devise_helper.rb, which is mentioned as
 Brazilian Portuguese (devise.pt-BR.yml)
 "http://gist.github.com/766771":http://gist.github.com/766771 by "@phstc":http://github.com/phstc
 "http://gist.github.com/628507":http://gist.github.com/628507 by "@shadow11":http://github.com/shadow11
+"http://gist.github.com/924555":http://gist.github.com/924555 by "@mateusg":http://github.com/mateusg
 
 Catalan (devise.ca.yml):
 "http://gist.github.com/610417":http://gist.github.com/610417 by "@codegram":http://github.com/codegram and "@jrom":http://github.com/jrom
