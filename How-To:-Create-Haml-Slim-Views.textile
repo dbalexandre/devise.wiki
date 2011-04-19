@@ -1,0 +1,42 @@
+The Haml/Slim view generators were removed from Devise 1.2 . Here is a tutorial how to create Haml/Slim views with Devise 1.2 or later.
+
+h2. Create Haml views
+
+The Haml-gem obviously needs to be installed.
+
+```sh
+$ gem install haml
+```
+
+With Haml comes a command line tool called 'html2haml' which will be used. It has some dependencies which are not installed alongside Haml, so you need to install these next.
+
+```sh
+$ gem install hpricot
+$ gem install ruby_parser
+```
+
+Next you need run the generator to create the devise views.
+
+```sh
+$ rails generate devise:views
+```
+
+Now convert the erb-files to Haml with the following command (credit goes to "@apocalyptiq":https://github.com/apocalyptiq).
+```sh
+$ find app/views/devise -name '*erb' | xargs ruby -e 'ARGV.each { |i| puts "html2haml -r #{i} #{i.sub(/erb$/,"haml")};rm #{i}"}' | bash
+```
+
+h2. Create Slim views
+
+The Slim-gem obviously needs to be installed. We use a gem called 'haml2slim' to create the Slim-views.
+
+```sh
+$ gem install slim
+$ gem install haml2slim
+```
+
+As we need Haml-views to convert them to Slim-views, you need to follow the steps to create the Haml-views described above. Afterwards the views can be converted with the following command.
+
+```sh
+$ find app/views/devise -name '*haml' | xargs ruby -e 'ARGV.each { |i| puts "haml2slim #{i} #{i.sub(/haml$/,"slim")};rm #{i}"}' | bash
+```
