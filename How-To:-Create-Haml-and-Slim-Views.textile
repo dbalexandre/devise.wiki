@@ -21,9 +21,9 @@ Next you need run the generator to create the devise views.
 $ rails generate devise:views
 ```
 
-Now convert the erb-files to Haml with the following command (credit goes to "@apocalyptiq":https://github.com/apocalyptiq).
+Now convert the erb-files to Haml with the following command.
 ```sh
-$ find app/views/devise -name '*erb' | xargs ruby -e 'ARGV.each { |i| puts "html2haml -r #{i} #{i.sub(/erb$/,"haml")};rm #{i}"}' | bash
+$ for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; done
 ```
 
 h2. Create Slim views
