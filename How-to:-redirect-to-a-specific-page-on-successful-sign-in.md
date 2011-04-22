@@ -1,5 +1,7 @@
-# config/routes.rb
+# Route to specified controller on successful sign in
 
-namespace :user do
-    root :to => "welcome#index"
-end
+_config/routes.rb_
+
+`namespace :user do`
+`    root :to => "welcome#index"`
+`end`
