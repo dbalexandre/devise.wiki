@@ -1,5 +1,10 @@
 Some snippets how to test Devise with Cucumber (don't forget to "speed up your tests":https://github.com/plataformatec/devise/wiki/Speed-up-your-unit-tests!).
 
+h3. Examples and Tutorials
+
+* Rails 3 example app using Devise + RSpec + Cucumber. With a detailed tutorial. At https://github.com/fortuity/rails3-devise-rspec-cucumber
+* Rails 3 example app using Devise + Mongoid + RSpec + Cucumber. With a detailed tutorial. At https://github.com/fortuity/rails3-mongoid-devise
+
 h3. Authenticating using capybara steps
 
 Cucumber ships with the "capybara":http://github.com/jnicklas/capybara DSL for triggering usual actions a real user would perform. It's a good idea to just sign in as you would do in your browser, for it makes Cucumber steps both solid and straightforward. Examples of such steps, using standard Devise routes and Authenticable, given a route @devise_for :users@, are:
