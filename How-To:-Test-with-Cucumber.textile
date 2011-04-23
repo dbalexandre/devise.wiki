@@ -2,8 +2,8 @@ Some snippets how to test Devise with Cucumber (don't forget to "speed up your t
 
 h3. Examples and Tutorials
 
-* Rails 3 example app using Devise + RSpec + Cucumber. With a detailed tutorial. At https://github.com/fortuity/rails3-devise-rspec-cucumber
-* Rails 3 example app using Devise + Mongoid + RSpec + Cucumber. With a detailed tutorial. At https://github.com/fortuity/rails3-mongoid-devise
+* "Rails 3 example app using Devise + RSpec + Cucumber":https://github.com/fortuity/rails3-devise-rspec-cucumber. With a detailed "tutorial":https://github.com/fortuity/rails3-devise-rspec-cucumber/wiki/Tutorial.
+* "Rails 3 example app using Devise + Mongoid + RSpec + Cucumber":https://github.com/fortuity/rails3-mongoid-devise. With a detailed "tutorial":http://github.com/fortuity/rails3-mongoid-devise/wiki/Tutorial-%28Walkthrough%29.
 
 h3. Authenticating using capybara steps
 
