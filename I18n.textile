@@ -65,6 +65,9 @@ Lithuanian (devise.lt.yml):
 Norwegian Bokmål (devise.nb.yml):
 "https://gist.github.com/902531":https://gist.github.com/902531 by "@bonkowski":https://github.com/bonkowski and "@kjbekkelund":https://github.com/kjbekkelund
 
+Persian (devise.fa.yml)
+"https://gist.github.com/939048":https://gist.github.com/939048 by "@ryco":https://github.com/ryco
+
 Polish (devise.pl.yml)
 "http://gist.github.com/455635":http://gist.github.com/455635 by "@sickill":http://github.com/sickill
 "http://gist.github.com/487808":http://gist.github.com/487808 by "@grzesiub":http://github.com/grzesiub
