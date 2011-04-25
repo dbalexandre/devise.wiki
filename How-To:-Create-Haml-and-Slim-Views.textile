@@ -45,3 +45,4 @@ As we need Haml-views to convert them to Slim-views, you need to follow the step
 ```sh
 $ find app/views/devise -name '*haml' | xargs ruby -e 'ARGV.each { |i| puts "haml2slim #{i} #{i.sub(/haml$/,"slim")};rm #{i}"}' | bash
 ```
+Then, remove erb files from app/views/devise folder.
