@@ -21,6 +21,11 @@ Next you need run the generator to create the devise views.
 $ rails generate devise:views
 ```
 
+If you have HAML set as default, add the ERB option.
+```sh
+$ rails generate devise:views -e erb
+```
+
 Now convert the erb-files to Haml with the following command.
 ```sh
 $ for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; done
