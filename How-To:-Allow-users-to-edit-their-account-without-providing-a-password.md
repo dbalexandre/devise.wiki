@@ -30,5 +30,5 @@ OR
 
 ```ruby
   params[resource_name].delete(:password) if params[resource_name][:password].blank?
-  params[resource_name].delete(:password_confirmation) if params[resource_name][:password_confirmation)].blank?
+  params[resource_name].delete(:password_confirmation) if params[resource_name][:password_confirmation].blank?
 ```
