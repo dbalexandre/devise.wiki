@@ -22,12 +22,13 @@ end
 
 3. In config/routes.rb add **:controllers => { :registrations => "registrations" }** to your **devise_for** root.
 
-4. Remove :current_password from your form
+4a. Remove :current_password from your form. 
 
-5. In app/models/user.rb, add the following method:
+OR 
+
+4b. Put the following logic in the update method of the controller if you have non-password attributes that changed but NOT the password; since for password change its always good to ask for the previous one.
 
 ```ruby
-def password_required?
-  new_record?
- end
+  params[resource_name].delete(:password) if params[resource_name][:password].blank?
+  params[resource_name].delete(:password_confirmation) if params[resource_name][:password_confirmation)].blank?
 ```
