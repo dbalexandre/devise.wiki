@@ -3,11 +3,14 @@ Instead of using the confirmable module (to allow users to activate their own ac
 ## Model changes
 
 Create a migration as follows (in this case, I'm assuming the model is called User):
+```sh
+  $ rails g migration add_approved_to_user approved:boolean
+```
 
 ```ruby
 class AddAdminActivationToUsers < ActiveRecord::Migration
   def self.up
-    add_column :users, :approved, :boolean
+    add_column :users, :approved, :boolean, :default => false
   end
 
   def self.down
@@ -15,6 +18,9 @@ class AddAdminActivationToUsers < ActiveRecord::Migration
   end
 end
 ```
+
+Note: You may want to add approved to your 'attr_accessible' in your user model so that you can do bulk assignment when creating new users.
+
 
 Then, override the following methods in your model (User.rb):
 
@@ -44,8 +50,32 @@ You will need to create an entry for :not_approved in the i18n file, located at 
 
 You'll want to create a controller method that is admin-accessible only, that lists the unapproved users and provides a simple way to approve them.
 
-(NOTE: still to come)
+I added a simple link in my index.html.haml page to filter the results to show 'Users awaiting approval'
+```haml
+%h1 Users
 
+= link_to "All Users", :action => "index"
+|
+= link_to "Users awaiting approval", :action => "index", :approved => "false"
+
+%table
+	- @users.each do |user|
+		%tr
+			%td= user.email
+			%td= user.approved
+			%td= link_to "Edit", edit_user_path(user)
+```
+
+Then in my users controller I have this:
+```ruby
+  def index
+    if params[:approved] == "false"
+      @users = User.find_all_by_approved(false)
+    else
+      @users = User.all
+    end
+  end
+```
 ## Email Notifications
 
 (NOTE: still to come)
