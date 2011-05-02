@@ -26,6 +26,6 @@ Add this code into your initializer
 
 ```ruby
 ActionController::Responder.class_eval do
-  alias :to_ipad :to_html
+  alias :to_ios :to_html
 end
 ```
