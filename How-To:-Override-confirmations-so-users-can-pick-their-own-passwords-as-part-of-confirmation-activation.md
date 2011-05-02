@@ -112,6 +112,17 @@ end
     unless_confirmed {yield}
   end
 ```
+##5) If you are using `:validatable` you will also need to add the following to your using model:
+```ruby
+def password_required?
+    # Password is required if it is being set, but not for new records
+    if !persisted? 
+      false
+    else
+      !password.nil? || !password_confirmation.nil?
+    end
+  end
+```
 
 #For Rail 2.3 & Devise 1.0.9
 
