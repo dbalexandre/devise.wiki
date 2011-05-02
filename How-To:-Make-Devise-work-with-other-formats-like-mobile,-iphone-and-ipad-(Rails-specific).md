@@ -29,3 +29,4 @@ ActionController::Responder.class_eval do
   alias :to_ios :to_html
 end
 ```
+This code has to correspond to your format (ie: :to_ios, :to_ipad, :to_mobile)
