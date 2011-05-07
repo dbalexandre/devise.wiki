@@ -40,7 +40,7 @@ French (devise.fr.yml):
 German (devise.de.yml)
 "http://gist.github.com/520859":http://gist.github.com/520859 (Sie) by "@chrugail":http://github.com/chrugail
 "http://gist.github.com/624775":http://gist.github.com/624775 (Du) by "@mrjfk10":http://github.com/mrjfk10
-"http://gist.github.com/960718":http://gist.github.com/960718 by "@punkrats":http://github.com/punkrats
+"http://gist.github.com/960718":http://gist.github.com/960718 (Du auch) by "@punkrats":http://github.com/punkrats
 
 Hungarian (devise.hu.yml)
 "http://gist.github.com/716483":http://gist.github.com/716483 by "@czettnersandor":http://github.com/czettnersandor
