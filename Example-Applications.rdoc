@@ -8,3 +8,4 @@ There are a few example applications out there:
 * Rails 3.0 app using Mongoid, and CanCan to manage Users with an Admin role at http://github.com/zmbmartin/devise-roles-user-management
 * Rails 3.0 app using Token Authentication at http://github.com/zmbmartin/devise-roles-user-management
 * Rails 3.0 app using Devise + subdomains. With a detailed tutorial. At https://github.com/fortuity/rails3-subdomain-devise
+* Rails 3.0 app using Devise + CouchDB. At http://github.com/shenoudab/devise_couch_example
