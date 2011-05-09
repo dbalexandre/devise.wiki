@@ -1,4 +1,4 @@
-This is achieved by storing records of previous password hashes, then checking them as a validation. I am using bcrypt on version 1.1.7 here, and rails 3. If you are using a different encryptor or version, then you might have to adjust the methods to suit your needs, but the concept is the same.
+This is achieved by storing records of previous password hashes, then checking them as a validation. I am using bcrypt on version 1.3.4 here, and rails 3. If you are using a different encryptor or version, then you might have to adjust the methods to suit your needs, but the concept is the same.
 
 Create a new db model to hold the hashes
 ```rb
@@ -8,7 +8,6 @@ class CreatePasswordHistories < ActiveRecord::Migration
     create_table(:password_histories) do |t|
       t.integer :user_id
       t.string  :encrypted_password
-      t.string  :password_salt
       t.timestamps
     end
   end
@@ -19,7 +18,7 @@ class CreatePasswordHistories < ActiveRecord::Migration
 end
 ```
 
-
+Modify the User model to enable the validation, and to save each password in a PasswordHistory model:
 ```rb
 # models/user.rb
   include ActiveModel::Validations
@@ -32,19 +31,20 @@ end
   
   def store_digest
     if encrypted_password_changed?
-      PasswordHistory.create(:user => self, :encrypted_password => encrypted_password, :password_salt => password_salt)
+      PasswordHistory.create(:user => self, :encrypted_password => encrypted_password)
     end
   end
 ```
 
-
+Make a class that contains the validation code:
 ```rb
 # models/unique_password_validator.rb
 require 'bcrypt'
 class UniquePasswordValidator < ActiveModel::EachValidator
   def validate_each(record, attribute, value)
     record.password_histories.each do |ph|
-      hashed_value = BCrypt::Engine.hash_secret([value, Devise.pepper].join, ph.password_salt, Devise.stretches)
+      bcrypt = ::BCrypt::Password.new(ph.encrypted_password)
+      hashed_value = ::BCrypt::Engine.hash_secret([value, Devise.pepper].join, bcrypt.salt)
       record.errors[attribute] << "has been used previously." and return if hashed_value == ph.encrypted_password
     end
   end
