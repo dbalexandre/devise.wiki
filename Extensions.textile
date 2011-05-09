@@ -40,6 +40,9 @@ h3. External authentication integration
 *oauth2_authenticatable* - Adds support for OAuth2 (Facebook Graph) authentication.
 "http://github.com/bhbryant/devise_oauth2_authenticatable":http://github.com/bhbryant/devise_oauth2_authenticatable
 
+*oauth2_providable* - Adds an OAuth2 authentication layer to protect API resources. 
+"https://github.com/socialcast/devise_oauth2_providable":https://github.com/socialcast/devise_oauth2_providable
+
 *devise-twitter* - Adds Sign in via Twitter and Connect your account to Twitter functionality 
 "http://github.com/MSch/devise-twitter":http://github.com/MSch/devise-twitter
 
