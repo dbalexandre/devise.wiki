@@ -15,6 +15,7 @@ class PasswordsController < ApplicationController
     @user = current_user
 
     if @user.update_with_password(params[:user])
+      sign_in(@user, :bypass => true)
       redirect_to root_path, :notice => "Password updated!"
     else
       render :edit
