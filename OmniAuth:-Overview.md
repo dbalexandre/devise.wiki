@@ -14,6 +14,22 @@ Next, you need to declare the provider in your config/initializers/devise.rb:
 
     config.omniauth :facebook, "APP_ID", "APP_SECRET"
 
+If you run into an OpenSSL error like this: 
+
+    OpenSSL::SSL::SSLError (SSL_connect returned=1 errno=0 state=SSLv3 read server certificate B: certificate verify failed):
+
+Then you need to explicitly tell omniauth where to locate your ca_certificates file.  This can be done with the following (depending on the OS you are running on):
+
+    config.omniauth :facebook, "APP_ID", "APP_SECRET",
+          {:client_options => {:ssl => {:ca_path => '/etc/ssl/certs'}}} 
+
+If you're app is running on Heroku (and you have been pulling your hair out for hours), the config section needs to look like this:
+
+    config.omniauth :facebook, "APP_ID", "APP_SECRET",
+          {:scope => 'email, offline_access', :client_options => {:ssl => {:ca_file => '/usr/lib/ssl/certs/ca-certificates.crt'}}} 
+
+A deeper discussion of this error can be found here: https://github.com/intridea/omniauth/issues/260
+
 And make your model (e.g. app/models/User.rb) omniauthable:
 
     devise :omniauthable
