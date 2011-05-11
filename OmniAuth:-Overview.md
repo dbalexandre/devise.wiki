@@ -6,6 +6,10 @@ The first step then is to add OmniAuth OAuth to our application, this can be don
 
     gem "oa-oauth", :require => "omniauth/oauth"
 
+With Rails 3.0.3, use this in your Gemfile instead if rails is having trouble loading oauth core:
+    
+   gem "omniauth"
+
 Next, you need to declare the provider in your config/initializers/devise.rb:
 
     config.omniauth :facebook, "APP_ID", "APP_SECRET"
