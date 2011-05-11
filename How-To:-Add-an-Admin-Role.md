@@ -1,4 +1,4 @@
-h2. Option 1 - Creating an admin model
+## Option 1 - Creating an admin model
 
 First generate the model and migration for the Admin role:
 
@@ -41,7 +41,7 @@ Routes should be automatically updated to contain the following
 
 Enjoy!
 
-h2. Option 2 - Adding an admin attribute
+## Option 2 - Adding an admin attribute
 
 The easiest way of supporting an admin role is to simply add an attribute that can be used to identify administrators.
 
