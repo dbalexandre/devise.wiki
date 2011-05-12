@@ -67,7 +67,7 @@ h3. Update your views
 # Make sure you have the Devise views in your project so that you can customize them
 *Rails 3:*
 ```ruby
-   rails g devise_views
+   rails g devise:views
 ```
 *Rails 2:*
 ```ruby
