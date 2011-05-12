@@ -124,6 +124,23 @@ def password_required?
   end
 ```
 
+##6) If you are adding confirmation to an existing dataset, you can grandfather older accounts (no confirmation required) with the following migration:
+```ruby
+class AddUserConfirmable < ActiveRecord::Migration
+  def self.up
+    change_table :users do |u|
+      u.confirmable
+    end
+
+    User.update_all({:confirmed_at => DateTime.now, :confirmation_token => "Grandfathered Account", :confirmation_sent_at => DateTime.now})
+  end
+
+  def self.down
+    remove_column :users, [:confirmed_at, :confirmation_token, :confirmation_sent_at]
+  end
+end
+```
+
 #For Rail 2.3 & Devise 1.0.9
 
 ##1) Override the confirmations controller with:
