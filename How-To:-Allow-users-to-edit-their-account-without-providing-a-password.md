@@ -1,3 +1,10 @@
+**Solution 1:**
+
+Override update_with_password in your model
+http://groups.google.com/group/plataformatec-devise/browse_thread/thread/f4912157cdf107d9
+
+**Solution 2:**
+
 1. Create a app/controllers/registrations_controller.rb that inherits from Devise::RegistrationsController.
 
 2. Now let's write our own update action that does not ask for the current password:
