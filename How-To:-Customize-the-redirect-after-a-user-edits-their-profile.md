@@ -21,3 +21,9 @@ end
 ```
 
 Where 'users#show' is the controller/action you want to redirect to.
+
+**...or** (though not quite as elegant) you can just add a new match clause to your config/routes.rb:
+
+```ruby
+match 'user_root' => 'users#show'
+```
