@@ -94,9 +94,9 @@ As of March, Omniauth now calls through to the app for dynamic configuration set
 
 And then add this method inside of the previously created Omniauth Callbacks Controller:
 
-  def passthru
-    render :file => "#{Rails.root}/public/404.html", :status => 404, :layout => false
-  end
+    def passthru
+      render :file => "#{Rails.root}/public/404.html", :status => 404, :layout => false
+    end
 
 
 Notice that Devise RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement new_with_session in our model. Here is an example that copies the facebook email if available:
