@@ -64,6 +64,9 @@ Japanese (devise.ja.yml)
 Lithuanian (devise.lt.yml):
 "http://gist.github.com/432788":http://gist.github.com/432788 by "@pacifists":http://github.com/pacifists
 
+Malaysian (devise.my.yml):
+"https://gist.github.com/977606":https://gist.github.com/977606 by "@iqbalhasnan":https://github.com/iqbalhasnan
+
 Norwegian Bokmål (devise.nb.yml):
 "https://gist.github.com/902531":https://gist.github.com/902531 by "@bonkowski":https://github.com/bonkowski and "@kjbekkelund":https://github.com/kjbekkelund
 
