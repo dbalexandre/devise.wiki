@@ -4,7 +4,7 @@ In general, you want the drop-in functionality devise give us, sans "allowing th
 Depending on how you deploy out your application, you may wish to create the sole user before you make the needed changes. I'll leave that to the reader how they want to do it, but most likely it will be via `rails console` or via a migration file, if not done in development before you remove the functionality.
 ## Step 1
 Alter the `devise_for` line in routes.rb to skip the registration controller
- <pre><code>devise_for :users, :skip => :registrations`</code></pre>
+ <pre><code>devise_for :users, :skip => :registrations</code></pre>
 ## Step 2
 Since the base devise controllers (and views) assume you have registrations enabled, you'll have to override the default views to not show links to the :sign_up route (in particular). Otherwise, the log in page will throw errors about the routes we skipped in step 1 not existing.
 In a terminal:
