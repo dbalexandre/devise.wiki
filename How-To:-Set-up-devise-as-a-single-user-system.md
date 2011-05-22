@@ -13,17 +13,19 @@ In a terminal:
  <pre><code>touch app/views/devise/shared/_links.html.erb</pre></code>
 You may wish to keep the link to the forgot_password functionality (in case you do forget your password), in which case just add the following to _links.html.erb
 
-<pre><code>
+<code>
 <%- if devise_mapping.recoverable? && controller_name != 'passwords' %>
   <%= link_to "Forgot your password?", new_password_path(resource_name) %>
 <% end -%>
-</code></pre>
+</code>
 
 *Thats It.*
 The /users/sign_in path still gives you a login form, and /users/sign_out still logs you out.
 You can add this to you application.html.erb to make some quick and easy links.
-<pre><% if user_signed_in? %>
+<code>
+<% if user_signed_in? %>
 <%= link_to('logout', destroy_user_session_path) %>
 <% else %>
 <%= link_to('login', new_user_session_path)  %>
-<% end %></pre>
+<% end %>
+</code>
