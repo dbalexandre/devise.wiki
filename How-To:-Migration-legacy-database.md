@@ -1,4 +1,4 @@
-migrate a legacy user database to devise, which is using password MD5 hexdigest without salt:
+migrate a legacy user database to devise, which is using password MD5 hexdigest without salt, put this code in initializers:
 
 ```ruby
 module Devise
