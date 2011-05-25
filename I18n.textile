@@ -19,6 +19,9 @@ Chinese Traditional (devise.zh-TW.yml)
 "https://gist.github.com/964066":https://gist.github.com/964066 by "@l4u":http://github.com/l4u
 "http://gist.github.com/477126":http://gist.github.com/477126 by "@gugod":http://github.com/gugod
 
+Croatian (devise.hr.yml)
+"https://gist.github.com/991538":https://gist.github.com/991538 by "@babinho":https://github.com/babinho
+
 Czech (devise.cz.yml)
 "https://gist.github.com/889553":https://gist.github.com/889553 by "@bver":https://github.com/bver
 
