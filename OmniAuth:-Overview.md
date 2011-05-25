@@ -134,16 +134,23 @@ In order to use following features, you have to require openid store in Devise i
 * OpenID
 
 Add following code to Devise initializer
+
     config.omniauth :open_id, OpenID::Store::Filesystem.new('/tmp')
+    config.omniauth :open_id, OpenID::Store::Filesystem.new('/tmp'), :name => 'google', :identifier => 'https://www.google.com/accounts/o8/id'
+
 
 and use this to your view
-    link_to "sign in with google", user_omniauth_authorize_path(:open_id, :openid_url => "https://www.google.com/accounts/o8/id")
+
+    link_to "sign in with yahoo", user_omniauth_authorize_path(:open_id, :openid_url => "http://yahoo.com")
+    link_to "sign in with google", user_omniauth_authorize_path(:google)
 
 * Google Apps
 
 Devise initializer:
+
     config.omniauth :google_apps, OpenID::Store::Filesystem.new('/tmp'), :domain => 'gmail.com'
 View:
+
     link_to 'GMail', user_omniauth_authorize_path(:google_apps)
 
 And that is all you need! After you get your integration working, is time to write some tests:
