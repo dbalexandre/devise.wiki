@@ -24,6 +24,12 @@ Clean:
     .
   end
 ```
+5. In Rails 3.x you may need to add:
+```ruby
+# ./config/application.rb
+require 'net/http'
+```
+... to support the Recaptcha gem.
 With OmniAuth:
 ```ruby
   class RegistrationsController < Devise::RegistrationsController
