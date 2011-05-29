@@ -12,3 +12,5 @@ end
 ```
 
 The return value of this method is the redirect url after sign-out, so you should swap **root_path** to set where devise redirects the users after signing out. The method is overloading the one contained in **'lib/devise/controllers/helpers.rb' **within the gem.
+
+You should probably override method stored_location_for in module Devise::Controllers::Helpers to return nil
