@@ -10,7 +10,7 @@ Brazilian Portuguese (devise.pt-BR.yml)
 "http://gist.github.com/628507":http://gist.github.com/628507 by "@shadow11":http://github.com/shadow11
 
 Catalan (devise.ca.yml):
-"http://gist.github.com/610417":http://gist.github.com/610417 by "@codegram":http://github.com/codegram and "@jrom":http://github.com/jrom
+"https://gist.github.com/1002322":https://gist.github.com/1002322 by "@codegram":http://github.com/codegram and "@jrom":http://github.com/jrom
 
 Chinese Simplified (devise.zh-cn.yml)
 "http://gist.github.com/482530":http://gist.github.com/482530 by "@doabit":http://github.com/doabit
