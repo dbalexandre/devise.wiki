@@ -83,6 +83,7 @@ Polish (devise.pl.yml)
 
 Portugal Portuguese (devise.pt-PT.yml)
 "http://gist.github.com/579087":http://gist.github.com/579087 by "@alexreisner":http://github.com/alexreisner
+"http://gist.github.com/1002747":http://gist.github.com/1002747 by "@pama":http://github.com/pama
 
 Russian (devise.ru.yml):
 "http://gist.github.com/428830":http://gist.github.com/428830, by "@korobkov":http://github.com/korobkov
