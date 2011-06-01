@@ -12,7 +12,7 @@ So the solution can be achieved with this
 	_app/application_controller_
 
 	def after_sign_in_path_for(resource)
-  		stored_location_for(:user) || welcome_path
+  		stored_location_for(resource) || welcome_path
 	end
 
 the resulting uri wil be  '/welcome', which can be properly processed 
