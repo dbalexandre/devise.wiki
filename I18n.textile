@@ -22,7 +22,7 @@ Chinese Traditional (devise.zh-TW.yml)
 Croatian (devise.hr.yml)
 "https://gist.github.com/991538":https://gist.github.com/991538 by "@babinho":https://github.com/babinho
 
-Czech (devise.cz.yml)
+Czech (devise.cs.yml)
 "https://gist.github.com/889553":https://gist.github.com/889553 by "@bver":https://github.com/bver
 
 Danish (devise.da.yml)
