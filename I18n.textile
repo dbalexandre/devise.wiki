@@ -8,6 +8,7 @@ Brazilian Portuguese (devise.pt-BR.yml)
 "http://gist.github.com/924555":http://gist.github.com/924555 by "@mateusg":http://github.com/mateusg
 "http://gist.github.com/766771":http://gist.github.com/766771 by "@phstc":http://github.com/phstc
 "http://gist.github.com/628507":http://gist.github.com/628507 by "@shadow11":http://github.com/shadow11
+"http://gist.github.com/1007304":http://gist.github.com/1007304 by "@lucascaton":http://github.com/lucascaton
 
 Catalan (devise.ca.yml):
 "https://gist.github.com/1002322":https://gist.github.com/1002322 by "@codegram":http://github.com/codegram and "@jrom":http://github.com/jrom
