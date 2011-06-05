@@ -13,9 +13,10 @@ Brazilian Portuguese (devise.pt-BR.yml)
 Catalan (devise.ca.yml):
 "https://gist.github.com/1002322":https://gist.github.com/1002322 by "@codegram":http://github.com/codegram and "@jrom":http://github.com/jrom
 
-Chinese Simplified (devise.zh-cn.yml)
+Chinese Simplified 
+devise.zh-cn.yml
 "http://gist.github.com/482530":http://gist.github.com/482530 by "@doabit":http://github.com/doabit
-Chinese Simplified (devise.zh-CN.yml)
+devise.zh-CN.yml
 "https://gist.github.com/1008642":https://gist.github.com/1008642
 
 
