@@ -31,7 +31,9 @@ Now convert the erb-files to Haml with the following command.
 $ for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; done
 ```
 Then, remove erb files from app/views/devise folder.
-
+```sh
+$ for i in `find app/views/devise -name '*.erb'` ; do rm $i ; done
+```
 h2. Create Slim views
 
 The Slim-gem obviously needs to be installed. We use a gem called 'haml2slim' to create the Slim-views.
