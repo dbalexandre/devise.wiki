@@ -15,6 +15,9 @@ Catalan (devise.ca.yml):
 
 Chinese Simplified (devise.zh-cn.yml)
 "http://gist.github.com/482530":http://gist.github.com/482530 by "@doabit":http://github.com/doabit
+Chinese Simplified (devise.zh-CN.yml)
+"https://gist.github.com/1008642":https://gist.github.com/1008642
+
 
 Chinese Traditional (devise.zh-TW.yml)
 "https://gist.github.com/964066":https://gist.github.com/964066 by "@l4u":http://github.com/l4u
