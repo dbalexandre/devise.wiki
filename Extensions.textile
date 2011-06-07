@@ -29,7 +29,7 @@ h3. Miscellaneous
 *devise_lastseenable* - Just adds a last_seen datetime that's updated whenever authenticate! is called.
 "https://github.com/ctide/devise_lastseenable":https://github.com/ctide/devise_lastseenable
 
-*devise_security_extension* - Add enterprise functionality (strong passwords, password expire...)
+*devise_security_extension* - Add enterprise functionality (strong passwords, password expire..., new: captcha support)
 "http://github.com/phatworx/devise_security_extension":https://github.com/phatworx/devise_security_extension
 
 h3. External authentication integration
