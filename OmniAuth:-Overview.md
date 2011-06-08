@@ -23,7 +23,7 @@ Then you need to explicitly tell omniauth where to locate your ca_certificates f
     config.omniauth :facebook, "APP_ID", "APP_SECRET",
           {:client_options => {:ssl => {:ca_path => '/etc/ssl/certs'}}} 
 
-If you're app is running on Heroku (and you have been pulling your hair out for hours), the config section needs to look like this:
+If your app is running on Heroku (and you have been pulling your hair out for hours), the config section needs to look like this:
 
     config.omniauth :facebook, "APP_ID", "APP_SECRET",
           {:scope => 'email, offline_access', :client_options => {:ssl => {:ca_file => '/usr/lib/ssl/certs/ca-certificates.crt'}}} 
