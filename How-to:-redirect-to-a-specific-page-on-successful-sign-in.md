@@ -9,7 +9,7 @@ If you are using  a gem that reads to uri for certain processing (like simple-na
 
 So the solution can be achieved with this 
 
-	_app/application_controller_
+_app/application_controller_
 
 	def after_sign_in_path_for(resource)
   		stored_location_for(resource) || welcome_path
