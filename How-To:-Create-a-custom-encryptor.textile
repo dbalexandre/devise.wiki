@@ -17,6 +17,6 @@ The above will authenticate using non-salted MD5-hashed passwords (a terrible id
 ```ruby
 config.encryptor = :md5
 ```
-See also: 
+If you do not want this as an initializer, but in lib/md5.rb for instance, add this to your users' class. @require File.dirname(__FILE__) + '/../../lib/md5_encryptor'@
 
-If you do not want this as an initializer, but in lib/md5.rb for instance, add this to your users' class. @require File.dirname(__FILE__) + '/../../lib/md5'@
+See also: http://www.markrichman.com/2010/11/22/rails-devise-datamapper-authentication/
