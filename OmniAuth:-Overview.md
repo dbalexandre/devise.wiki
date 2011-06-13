@@ -153,6 +153,6 @@ View:
 
     link_to 'GMail', user_omniauth_authorize_path(:google_apps)
 
-And that is all you need! After you get your integration working, is time to write some tests:
+And that is all you need! After you get your integration working, it's time to write some tests:
 
 [https://github.com/intridea/omniauth/wiki/Integration-Testing](https://github.com/intridea/omniauth/wiki/Integration-Testing)
