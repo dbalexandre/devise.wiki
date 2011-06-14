@@ -4,7 +4,9 @@ Devise 1.2 supports integration with [OmniAuth](http://github.com/intridea/omnia
 
 The first step then is to add OmniAuth OAuth to our application, this can be done in our Gemfile:
 
-    gem "oa-oauth", :require => "omniauth/oauth"
+``` ruby
+gem "oa-oauth", :require => "omniauth/oauth"
+```
 
 With Rails 3.0.3, use this in your Gemfile instead if rails is having trouble loading oauth core:
     
