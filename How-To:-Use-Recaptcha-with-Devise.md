@@ -52,8 +52,6 @@ With OmniAuth:
     end
 ```
 
-***
-
 ## Alternate implementation
 
 **Warning: I'm not sure I'm any more qualified on this than the OP, but I preferred this setup in my own app.**
@@ -66,6 +64,7 @@ Steps 1 - 4 are the same
 class Users::RegistrationsController < Devise::RegistrationsController
   def create
     if !verify_recaptcha
+      flash.delete :recaptcha_error
       build_resource
       resource.valid?
       resource.errors.add(:base, "There was an error with the recaptcha code below. Please re-enter the code and click submit.")
@@ -82,3 +81,5 @@ class Users::RegistrationsController < Devise::RegistrationsController
   end
 end
 ```
+
+The `flash.delete :recaptcha_error` gets rid of the default error from the recaptcha gem, which in my case kept appearing as "incorrect-captcha-sol".
