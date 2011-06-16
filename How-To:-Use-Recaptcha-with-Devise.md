@@ -71,6 +71,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
       clean_up_passwords(resource)
       respond_with_navigational(resource) { render_with_scope :new }
     else
+      flash.delete :recaptcha_error
       super
     end
   end
