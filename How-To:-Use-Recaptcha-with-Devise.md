@@ -51,3 +51,32 @@ With OmniAuth:
       end
     end
 ```
+
+***
+
+## Alternate implementation
+
+**Warning: I'm not sure I'm any more qualified on this than the OP, but I preferred this setup in my own app.**
+
+The benefit to this method is that we can add any recaptcha errors to the rest of the form errors instead of an either/or scenario as would happen with the controllers listed above.
+
+Steps 1 - 4 are the same
+
+```ruby
+class Users::RegistrationsController < Devise::RegistrationsController
+  def create
+    if !verify_recaptcha
+      build_resource
+      resource.valid?
+      resource.errors.add(:base, "There was an error with the recaptcha code below. Please re-enter the code and click submit.")
+      respond_with_navigational(resource) { render_with_scope :new }
+    else
+      super
+    end
+  end
+  
+  def clean_up_passwords(resource)
+    # Delete this method to prevent the password fields from repopulating after a failed registration
+  end
+end
+```
