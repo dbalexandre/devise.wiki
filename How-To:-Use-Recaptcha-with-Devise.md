@@ -69,14 +69,16 @@ class Users::RegistrationsController < Devise::RegistrationsController
       build_resource
       resource.valid?
       resource.errors.add(:base, "There was an error with the recaptcha code below. Please re-enter the code and click submit.")
+      clean_up_passwords(resource)
       respond_with_navigational(resource) { render_with_scope :new }
     else
       super
     end
   end
   
-  def clean_up_passwords(resource)
-    # Delete this method to prevent the password fields from repopulating after a failed registration
+  def clean_up_passwords(*args)
+    # Delete or comment out this method to prevent the password fields from 
+    # repopulating after a failed registration
   end
 end
 ```
