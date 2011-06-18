@@ -1,7 +1,30 @@
 **Solution 1:**
 
-Override update_with_password in your model
-http://groups.google.com/group/plataformatec-devise/browse_thread/thread/f4912157cdf107d9
+1a. Override the update_with_password in your model, replacing it with [update_without_password](https://github.com/plataformatec/devise/commit/c0017ce76d53fb67ec51f60c8b33b3ccaa30ffcf) and removing the unnecessary :current_password param ( which should be removed from your views as well )
+
+*for versions => 1.4.0 only*
+
+```ruby
+def update_with_password(params={})
+  params.delete(:current_password)
+  self.update_without_password(params)
+end	
+```
+
+1b. Override the update_with_password in your model, removing the :password and :password_confirmation params and updating attributes directly - [Google Groups Discussion](http://groups.google.com/group/plataformatec-devise/browse_thread/thread/f4912157cdf107d9)
+
+*for versions =< 1.3.4 only*
+
+```ruby
+def update_with_password(params={}) 
+  if params[:password].blank? 
+    params.delete(:password) 
+    params.delete(:password_confirmation) if 
+    params[:password_confirmation].blank? 
+  end 
+  update_attributes(params) 
+end 
+```
 
 **Solution 2:**
 
