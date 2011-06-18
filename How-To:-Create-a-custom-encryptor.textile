@@ -35,7 +35,7 @@ Additionally, I had to add the following to my user model in order to be able to
 
 And how I tested it.
 <pre>
---- a/spec/models/user_spec.rb
++++ b/spec/models/user_spec.rb
 +  describe "devise valid_password?" do
 +    it "should use our hashing mechanism, not the default bcrypt" do
 +      Factory(:member).valid_password?('blahblah').should be_true
