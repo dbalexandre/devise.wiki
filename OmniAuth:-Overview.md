@@ -60,7 +60,8 @@ def self.find_for_facebook_oauth(access_token, signed_in_resource=nil)
   end
 end
 ```
-
+_note:_ This is simply an example. your application must take precautions if using User.find_by_email to link an existing User with a facebook account.
+ 
 Notice that Devise 1.2 only allows you to make one model omniauthable. If we have chosen a model named User and "devise_for :users" is already added to your config/routes.rb, Devise will create the following url methods:
 
 * user_omniauth_authorize_path(provider)
