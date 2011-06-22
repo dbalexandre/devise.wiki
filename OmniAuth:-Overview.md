@@ -42,7 +42,7 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET",
 
 A deeper discussion of this error can be found here: https://github.com/intridea/omniauth/issues/260
 
-And make your model (e.g. app/models/User.rb) omniauthable:
+And make your model (e.g. app/models/user.rb) omniauthable:
 
 ``` ruby
 devise :omniauthable
