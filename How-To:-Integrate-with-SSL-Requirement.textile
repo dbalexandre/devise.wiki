@@ -26,4 +26,4 @@ You need to install the ssl_requirement plugin, obviously. If the code above jus
 
 <pre><code>config.to_prepare { SessionsController.ssl_required :new, :create }</code></pre>
 
-Avoid of using SSL for single URLs, it's unnecessary performance impact for the browser and server. "This gist":https://gist.github.com/1040964 ensures that user is redirected to the http:// URL after signing in and signing up. However, it does not handles situation when the user decides to leave the sign in/sign up page by following one of the navigation links.
+Avoid of using SSL for all URLs, it's unnecessary performance impact for the browser and server. "This gist":https://gist.github.com/1040964 ensures that user is redirected to the http:// URL after signing in and signing up. However, it does not handles situation when the user decides to leave the sign in/sign up page by following one of the navigation links.
