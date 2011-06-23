@@ -10,12 +10,11 @@ class ApplicationController < ActionController::Base
   ...
 end
 
-# in config/initializers/devise.rb
-Devise.setup do |config|
-  ... stuff ...
-end
-
-SessionsController.ssl_required :new, :create
+# in config/environment.rb
+config.to_prepare do
+  SessionsController.ssl_required :new, :create
+  RegistrationsController.ssl_required :new, :create
+end 
 </code></pre>
 
 For Devise 1.1, you need to do at the bottom:
