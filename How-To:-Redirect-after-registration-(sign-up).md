@@ -33,3 +33,5 @@ https://github.com/plataformatec/devise/blob/master/app/controllers/devise/regis
 ```ruby
 devise_for :users, :controllers => { :registrations => "registrations" }
 ```
+
+Note: After changing the controller in the config/routes.rb file, you will want to copy over the devise registration views over to the new app/views/registrations path.
