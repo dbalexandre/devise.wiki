@@ -15,4 +15,6 @@ _app/controllers/application_controller.rb_
   		stored_location_for(resource) || welcome_path
 	end
 
+To make the above work, the root path has to be publicity visible!
+
 the resulting uri wil be  '/welcome', which can be properly processed 
