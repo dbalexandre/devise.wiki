@@ -56,7 +56,7 @@ end
 
 OR 
 
-4b. Put the following logic in the update method of the controller if you have non-password attributes that changed but NOT the password; since for password change its always good to ask for the previous one (not necessarily true if, you're using omniauth and the previous password is blank).
+4b. Put the following logic in the update method of the controller if you have non-password attributes that changed but NOT the password; since for password change its always* good to ask for the previous one (*unless you are using omniauth and the previous password is blank).
 
 ```ruby
   params[resource_name].delete(:password) if params[resource_name][:password].blank?
