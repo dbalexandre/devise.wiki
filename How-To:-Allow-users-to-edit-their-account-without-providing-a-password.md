@@ -35,7 +35,7 @@ end
 ```ruby
 class RegistrationsController < Devise::RegistrationsController
   def update
-    # Devise use update_with_password instead of update_attributes.
+    # Override Devise to use update_attributes instead of update_with_password.
     # This is the only change we make.
     if resource.update_attributes(params[resource_name])
       set_flash_message :notice, :updated
