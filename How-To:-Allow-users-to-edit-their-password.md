@@ -1,12 +1,9 @@
 We have two options to allow users to edit their password:
 
 * Use the **registerable** module, which will give you both sign up and edit user features;
-* Handle your own passwords controller to allow users editing their password. Example:
+* Handle your own passwords controller to allow users editing their password. 
 
-```ruby
-devise_for :users, :controllers => {:passwords => "passwords"}
-```
-
+Example:
 ```ruby
 class PasswordsController < ApplicationController
   before_filter :authenticate_user!
@@ -26,6 +23,11 @@ class PasswordsController < ApplicationController
     end
   end
 end
+```
+
+Overriding devise's password controller in your routes file like this:
+```ruby
+devise_for :users, :controllers => {:passwords => "passwords"}
 ```
 
 It is also crucial to have attr_accessible:  :password, :password_confirmation (in addition to others) in you model. Otherwise, password and confirmation validation will not take place.
