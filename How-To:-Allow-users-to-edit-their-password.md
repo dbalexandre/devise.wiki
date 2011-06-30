@@ -4,6 +4,10 @@ We have two options to allow users to edit their password:
 * Handle your own passwords controller to allow users editing their password. Example:
 
 ```ruby
+devise_for :users, :controllers => {:passwords => "passwords"}
+```
+
+```ruby
 class PasswordsController < ApplicationController
   before_filter :authenticate_user!
 
