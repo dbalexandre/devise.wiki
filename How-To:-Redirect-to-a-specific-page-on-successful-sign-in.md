@@ -5,9 +5,9 @@ _config/routes.rb_
     end
 
 
-If you are using  a gem that reads to uri for certain processing (like simple-navigation) the new uri will be '/users' even though you are at the '/welcome' uri (highlight is lost in simple-navigation and submenus are not rendered).
+If you are using  a gem that reads to URI for certain processing (like simple-navigation) the new URI will be '/users' even though you are at the '/welcome' URI (highlight is lost in simple-navigation and submenus are not rendered).
 
-So the solution can be achieved with this 
+So the solution can be achieved with this:
 
 _app/controllers/application_controller.rb_
 
@@ -17,4 +17,4 @@ _app/controllers/application_controller.rb_
 
 To make the above work, the root path has to be publicly visible!
 
-the resulting uri wil be  '/welcome', which can be properly processed 
+The resulting URI will be  '/welcome', which can be properly processed.
