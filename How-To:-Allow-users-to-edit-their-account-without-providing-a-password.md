@@ -1,5 +1,9 @@
 **Solution 1:**
 
+1. Create a CRUD interface for your model and grant access to the edit page to each user. See https://gist.github.com/1056194 for an example.
+
+**Solution 2:**
+
 1a. Override the update_with_password in your model, replacing it with [update_without_password](https://github.com/plataformatec/devise/commit/c0017ce76d53fb67ec51f60c8b33b3ccaa30ffcf) and removing the unnecessary :current_password param ( which should be removed from your views as well )
 
 *for versions => 1.4.0 only*
@@ -26,7 +30,7 @@ def update_with_password(params={})
 end 
 ```
 
-**Solution 2:**
+**Solution 3:**
 
 1. Create a app/controllers/registrations_controller.rb that inherits from Devise::RegistrationsController.
 
