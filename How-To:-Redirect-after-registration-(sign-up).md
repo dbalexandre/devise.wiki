@@ -1,6 +1,6 @@
 The proposed way is available since Devise 1.2.rc.
 
-## 1. Make a new controller "RegistrationsController" and customize the appropriate method:
+## 1. Make a new controller "Registrations" and customize the appropriate method:
 
 ```ruby
 class RegistrationsController < Devise::RegistrationsController
