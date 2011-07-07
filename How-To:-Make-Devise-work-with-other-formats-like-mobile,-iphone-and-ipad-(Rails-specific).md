@@ -30,3 +30,8 @@ ActionController::Responder.class_eval do
 end
 ```
 This code has to correspond to your format (ie: :to_ios, :to_ipad, :to_mobile)
+
+5.Add your format to config/initilaizers/mime_types.rb
+
+```Mime::Type.register_alias "text/html", :ios
+```
