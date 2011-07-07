@@ -25,3 +25,5 @@ Or the following for Rails 3:
 After this you'll need to modify the views in app/views/devise/sessions/new.html.erb and app/views/devise/registrations/new.html.erb to use the new form field.
 
 Note that if you aren't using e-mail as your authentication key, then it may be the case that users can have multiple accounts with the same e-mail address.  This will cause the "recoverable" module not to work well, as it will only include a link in the password reset e-mail to the first account for which  it finds a matching e-mail.  Here is a thread on the google group about how to implement adding all the accounts information into the password reset email:  [[https://groups.google.com/forum/?fromgroups#!topic/plataformatec-devise/Fr2TgDQcYmA]]
+
+*Important note*: remember than even if you don't want to sign in using email, you *must* have email in *sign up* form. See "StackOverflow thread":http://stackoverflow.com/questions/5343108/using-user-name-for-login-in-devise for more information.
