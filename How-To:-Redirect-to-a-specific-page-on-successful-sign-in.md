@@ -18,3 +18,5 @@ _app/controllers/application_controller.rb_
 To make the above work, the root path has to be publicly visible!
 
 The resulting URI will be  '/welcome', which can be properly processed.
+
+Question: does this work on heroku?  I am getting an error.
