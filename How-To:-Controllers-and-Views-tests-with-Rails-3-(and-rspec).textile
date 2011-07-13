@@ -14,6 +14,8 @@ To sign up as admin for a given test case, just do:
     end
   end
 ```
+Note: If you are using the confirmable module, you should set a @confirmed_at@ date inside the Factory or call
+@confirm!@ before @sign_in@
 
 h2. Controller specs
 
@@ -56,6 +58,7 @@ module ControllerMacros
     before(:each) do
       @request.env["devise.mapping"] = Devise.mappings[:user]
       @user = Factory.create(:user)
+      @user.confirm! # or set a confirmed_at inside the factory. Only necessary if you are using the confirmable module
       sign_in @user
     end
   end
