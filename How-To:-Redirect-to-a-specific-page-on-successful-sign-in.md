@@ -4,6 +4,9 @@ _config/routes.rb_
         root :to => "welcome#index"
     end
 
+This does not work with Rails 3.0.7 in production mode. Use this instead:
+
+    match '/user' => "welcome#index", :as => :user_root
 
 If you are using  a gem that reads to URI for certain processing (like simple-navigation) the new URI will be '/users' even though you are at the '/welcome' URI (highlight is lost in simple-navigation and submenus are not rendered).
 
