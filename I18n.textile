@@ -62,7 +62,7 @@ Icelandic (devise.is.yml)
 "http://gist.github.com/856333":http://gist.github.com/856333, by "@sozialhelden":http://github.com/sozialhelden
 
 Indonesian (devise.id.yml)
-"http://gist.github.com/754652":http://gist.github.com/754652, by "@ahmy":https://github.com/ahmy
+"http://gist.github.com/754652":http://gist.github.com/754652, by "@yulrizka":https://github.com/yulrizka
 
 Italian (devise.it.yml)
 "http://gist.github.com/443837":http://gist.github.com/443837 by "@dn2k":http://github.com/dn2k
