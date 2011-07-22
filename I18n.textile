@@ -86,6 +86,7 @@ Polish (devise.pl.yml)
 "http://gist.github.com/455635":http://gist.github.com/455635 by "@sickill":http://github.com/sickill
 "http://gist.github.com/487808":http://gist.github.com/487808 by "@grzesiub":http://github.com/grzesiub
 "http://gist.github.com/891279":http://gist.github.com/891279 by "@marioosh":http://github.com/marioosh (works with devise 1.2)
+"https://gist.github.com/1099061":https://gist.github.com/1099061 by "@rogal111":https://github.com/rogal111 (devise 1.4.2)
 
 Portugal Portuguese (devise.pt-PT.yml)
 "http://gist.github.com/579087":http://gist.github.com/579087 by "@alexreisner":http://github.com/alexreisner
