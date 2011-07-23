@@ -7,7 +7,7 @@ class RegistrationsController < Devise::RegistrationsController
   protected
 
   def after_sign_up_path_for(resource)
-    some_special_page
+    '/an/example/path'
   end
 end
 ```
@@ -19,7 +19,7 @@ class RegistrationsController < Devise::RegistrationsController
   protected
 
   def after_inactive_sign_up_path_for(resource)
-    some_special_page
+    '/an/example/path'
   end
 end
 ```
