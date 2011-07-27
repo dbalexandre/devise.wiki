@@ -4,21 +4,22 @@ To solve this problem, you can create custom failure app.
 
 In `config/initializers/devise.rb`
 configure your custom failure app:
-
-    config.warden do |manager|
-      manager.failure_app   = CustomFailureApp
-    end
-
+```ruby
+config.warden do |manager|
+  manager.failure_app = CustomFailureApp
+end
+```
 
 And `CustomFailureApp`:
-
-    class CustomFailureApp < Devise::FailureApp
-      def redirect
-        message = warden.message || warden_options[:message]
-        if message == :timeout     
-          redirect_to attempted_path
-        else 
-          super
-        end
-      end
+```ruby
+class CustomFailureApp < Devise::FailureApp
+  def redirect
+    message = warden.message || warden_options[:message]
+    if message == :timeout     
+      redirect_to attempted_path
+    else 
+      super
     end
+  end
+end
+```
