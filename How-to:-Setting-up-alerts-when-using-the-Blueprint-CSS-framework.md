@@ -21,3 +21,22 @@ This will generate the following elements:
 <div class='flash notice'> This is a notice </div>
 <div class='flash alert'> This is an alert </div>
 ```
+If you want user the Devise flash message without change the code html/rails code, you 
+can use the mixing features of Sass/Blueprint overwriting the css class
+```sass
+.alert {
+	 @extend .error;
+	 boder-left: none;
+	 border-left-width : 0px;
+	 border-right-width : 0px;
+
+      }
+.notice {
+	  @extend .success;
+	  @extend .no_side_border; 
+	  border-right-color : red;
+	  border-left-width: 0px;
+	  border-right-width: 0px;
+	}
+```
+		
