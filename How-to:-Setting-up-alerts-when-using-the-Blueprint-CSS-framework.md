@@ -21,7 +21,7 @@ This will generate the following elements:
 <div class='flash notice'> This is a notice </div>
 <div class='flash alert'> This is an alert </div>
 ```
-If you want user the Devise flash message without change the code html/rails code, you 
+If you want use the Devise flash message without change the code html/rails code, you 
 can use the mixing features of Sass/Blueprint overwriting the css class
 ```sass
 .alert {
