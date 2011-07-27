@@ -26,17 +26,10 @@ can use the mixing features of Sass/Blueprint overwriting the css class
 ```sass
 .alert {
 	 @extend .error;
-	 boder-left: none;
-	 border-left-width : 0px;
-	 border-right-width : 0px;
+       }
 
-      }
 .notice {
-	  @extend .success;
-	  @extend .no_side_border; 
-	  border-right-color : red;
-	  border-left-width: 0px;
-	  border-right-width: 0px;
+         @extend .success;
 	}
 ```
 		
