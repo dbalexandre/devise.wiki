@@ -24,12 +24,8 @@ This will generate the following elements:
 If you want use the Devise flash message without change the html/rails code, you 
 can use the mixing features of Sass/Blueprint overwriting the css class
 ```sass
-.alert {
-	 @extend .error;
-       }
+.alert { @extend .error }
 
-.notice {
-         @extend .success;
-	}
+.notice {@extend .success }
 ```
 		
