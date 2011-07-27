@@ -26,6 +26,6 @@ can use the mixing features of Sass/Blueprint overwriting the css class
 ```sass
 .alert { @extend .error }
 
-.notice {@extend .success }
+.notice { @extend .success }
 ```
 		
