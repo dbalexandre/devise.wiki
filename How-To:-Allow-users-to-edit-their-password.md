@@ -43,15 +43,16 @@ Create **passwords/edit.html.erb** in your view and add and modify the following
 
 ```erb
 # views/passwords/edit.html.erb
-<div class="section_name">Change Password</div>
+<h2>Change Password</h2>
 
 <div class="form_div">
 <%= form_for(@user, :as => @user, :url => password_path, :html => { :method => :put }) do |f| %>
 
   <p>
-        <%= f.label :current_password %>
-        <br />
-  	<%= f.password_field :current_password %></p>
+   <%= f.label :current_password %>
+   <br />
+   <%= f.password_field :current_password %></p>
+
   <p><%= f.label :password, "New password" %><br />
   <%= f.password_field :password %></p>
 
