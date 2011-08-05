@@ -13,4 +13,4 @@
 * before_filter :authenticate_admin! # Tell devise to use :admin map
 
 Also, you may want to use:
-* anybody_signed_in? - Check if the any scope is signed in session.
+* -anybody_signed_in?- signed_in? - Check if the any scope is signed in session. The default argument for this helper is scope=nil, you can pass other scopes to check if admin, user, etc. is signed in. ("see this line of code":https://github.com/plataformatec/devise/blob/master/lib/devise/controllers/helpers.rb#L77)
