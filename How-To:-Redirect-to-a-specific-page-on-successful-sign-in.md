@@ -12,7 +12,7 @@ If you are using  a gem that reads to URI for certain processing (like simple-na
 
 So the solution can be achieved with this:
 
-_app/controllers/application_helper.rb_
+_app/helpers/application_helper.rb_
 
 	def after_sign_in_path_for(resource)
   		stored_location_for(resource) || welcome_path
