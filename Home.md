@@ -19,13 +19,13 @@ There are many "how-to" articles that have been contributed by the community. He
 * [How To: Display a custom sign_in form anywhere in your app](https://github.com/plataformatec/devise/wiki/How-To:-Display-a-custom-sign_in-form-anywhere-in-your-app)
 * [How To: Provide a custom failure response with Warden](https://github.com/plataformatec/devise/wiki/How-To:-Provide-a-custom-failure-response-with-Warden)
 * [How To: Redirect to a specific page on successful sign in](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in)
-* [How To: Restrict access to specific actions](https://github.com/plataformatec/devise/wiki/How-To:-Restrict-access-to-specific-actions-)
+* [How To: Restrict access to specific actions](https://github.com/plataformatec/devise/wiki/How-To:-Restrict-access-to-specific-actions)
 * [How To: Test with Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
 * [How To: Controllers and Views tests with Rails 3 (and rspec)](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-and-Views-tests-with-Rails-3-(and-rspec\))
 * [How To: Use HTTP Authentication](https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Authentication)
 * [How To: How to add devise required columns to an existing users table](https://github.com/plataformatec/devise/wiki/How-To:-change-an-already-existing-table-to-add-devise-required-columns)
 * [How To: How to allow user to signup providing email address only](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/)
-* ...and LOTS more...!
+* ...and LOTS [more](http://github.com/plataformatec/devise/wiki/_pages)...!
 
 You can view all of the available "how-to" articles here: [[http://github.com/plataformatec/devise/wiki/_pages]]
 
