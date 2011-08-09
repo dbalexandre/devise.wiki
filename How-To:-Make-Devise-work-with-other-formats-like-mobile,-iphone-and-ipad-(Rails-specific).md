@@ -1,7 +1,8 @@
 1.Make your app render Apple iOS templates for iOS devices like iPhone, iPad, iPod Touch, etc.
 In the Rails `app/controllers/application_controller.rb` add this code:
-```ruby
-before_filter :adjust_format_for_iphone
+
+````ruby
+  before_filter :adjust_format_for_iphone
   private
     def adjust_format_for_iphone    
           request.format = :ios if ios_user_agent?
