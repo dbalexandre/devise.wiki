@@ -16,6 +16,7 @@ end
 ```
 
 Adjust the generated migration:
+
 ```ruby
 class DeviseCreateAdmins < ActiveRecord::Migration
   def self.up
@@ -34,6 +35,7 @@ end
 ```
 
 Routes should be automatically updated to contain the following
+
 ```ruby
  devise_for :admins
  devise_for :users
