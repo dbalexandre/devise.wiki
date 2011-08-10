@@ -33,6 +33,8 @@ Our approach is to create a guest user object in the database and store its id i
       ...
     end
 
+---
+
 The above approach did not work for me in Rails 3.0.9 - I'm not sure if it's because I did something wrong or if the above was for a different version of Rails. When I tried to apply the above solution I found 3 problems:
 
 * When I put the code in the application_helper my controller where I was using the code could not find any of the methods
@@ -45,6 +47,8 @@ So here is my working solution:
 
     class ApplicationController < ActionController::Base
     
+      protect_from_forgery
+      
       # if user is logged in, return current_user, else return guest_user
       def current_or_guest_user
         if current_user
@@ -79,4 +83,14 @@ So here is my working solution:
     
     end
 
+Finally in order to fix the problem with ajax requests you have to turn off protect_from_forgery for the controller action with the ajax request:
 
+    skip_before_filter :verify_authenticity_token, :only => [:name_of_your_action] 
+
+Another option is to remove protect_from_forgery from application_controller.rb and put in each of your controllers and use :except on the ajax ones:
+   
+    protect_from_forgery :except => :receive_guess
+    
+
+
+    
