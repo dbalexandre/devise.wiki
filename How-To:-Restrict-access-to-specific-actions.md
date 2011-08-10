@@ -8,13 +8,16 @@ end
 ```
 
 You can SELECTIVELY restrict access to certain actions using :only, and :except. The two example below have the same effect.
+
 ```ruby
 class UsersController < ApplicationController
    before_filter :authenticate_user!, :only => [:edit, :update, :destroy]
    ...
 end
 ```
-or 
+
+or
+ 
 ```ruby
 class UsersController < ApplicationController
    before_filter :authenticate_user!, :except => [:index, :show, :new, :create]
@@ -23,6 +26,7 @@ end
 ```
 
 or use router extension
+
 ```ruby
 App::Application.routes.draw do
   devise_for :users, :admins
