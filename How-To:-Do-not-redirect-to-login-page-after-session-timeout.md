@@ -4,6 +4,7 @@ To solve this problem, you can create custom failure app.
 
 In `config/initializers/devise.rb`
 configure your custom failure app:
+
 ```ruby
 config.warden do |manager|
   manager.failure_app = CustomFailureApp
@@ -11,6 +12,7 @@ end
 ```
 
 And `CustomFailureApp`:
+
 ```ruby
 class CustomFailureApp < Devise::FailureApp
   def redirect
