@@ -1,6 +1,7 @@
 This is achieved by storing records of previous password hashes, then checking them as a validation. I am using bcrypt on version 1.3.4 here, and rails 3. If you are using a different encryptor or version, then you might have to adjust the methods to suit your needs, but the concept is the same.
 
 Create a new db model to hold the hashes
+
 ```rb
 # db/migrations/<TIMESTAMP>_create_password_histories.rb
 class CreatePasswordHistories < ActiveRecord::Migration
@@ -19,6 +20,7 @@ end
 ```
 
 Modify the User model to enable the validation, and to save each password in a PasswordHistory model:
+
 ```rb
 # models/user.rb
   include ActiveModel::Validations
@@ -37,6 +39,7 @@ Modify the User model to enable the validation, and to save each password in a P
 ```
 
 Make a class that contains the validation code:
+
 ```rb
 # models/unique_password_validator.rb
 require 'bcrypt'
