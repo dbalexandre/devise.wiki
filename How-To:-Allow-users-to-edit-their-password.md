@@ -27,6 +27,7 @@ end
 ```
 
 Overriding devise's password controller in your routes file like this:
+
 ```ruby
 devise_for :users, :controllers => {:passwords => "passwords"}
 ```
