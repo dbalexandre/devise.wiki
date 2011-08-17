@@ -10,7 +10,9 @@ Depending on how you deploy out your application, you may wish to create the sol
 
 Alter the `devise_for` line in config/routes.rb to skip the registration controller:
 
-    devise_for :users, :skip => :registrations
+```ruby
+devise_for :users, :skip => :registrations
+```
 
 ## Step 2
 
@@ -18,14 +20,18 @@ Since the base Devise controllers (and views) assume you have registrations enab
 
 In a terminal:
 
-    mkdir -p app/views/devise/shared
-    touch app/views/devise/shared/_links.html.erb
+```
+mkdir -p app/views/devise/shared
+touch app/views/devise/shared/_links.html.erb
+````
 
 You may wish to keep the link to the forgot_password functionality (in case you do forget your password), in which case just add the following to app/views/devise/shared/_links.html.erb:
 
-    <%- if devise_mapping.recoverable? && controller_name != 'passwords' %>
-      <%= link_to "Forgot your password?", new_password_path(resource_name) %>
-    <% end -%>
+```erb
+<%- if devise_mapping.recoverable? && controller_name != 'passwords' %>
+  <%= link_to "Forgot your password?", new_password_path(resource_name) %>
+<% end -%>
+```
 
 ## That's it
 
@@ -33,8 +39,10 @@ The `/users/sign_in` path still gives you a login form, and `/users/sign_out` st
 
 You can add this to your application.html.erb to make some quick and easy links:
 
-    <% if user_signed_in? %>
-      <%= link_to('logout', destroy_user_session_path) %>
-    <% else %>
-      <%= link_to('login', new_user_session_path) %>
-    <% end %>
+```erb
+<% if user_signed_in? %>
+   <%= link_to('logout', destroy_user_session_path) %>
+<% else %>
+  <%= link_to('login', new_user_session_path) %>
+<% end %>
+```
