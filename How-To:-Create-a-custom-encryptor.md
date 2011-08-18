@@ -1,6 +1,9 @@
-When working with a legacy database where a non-supported password encryption method is used, you can implement a custom encryptor by loading the following in an initializer. (That means it goes in `config/initializers/md5_encryptor.rb` for example). 
+When working with a legacy database where a non-supported password encryption method is used, you can write your own custom encryptor:
 
 ```ruby
+# lib/devise/encryptors/md5.rb
+require 'digest/md5'
+
 module Devise
   module Encryptors
     class Md5 < Base
@@ -19,7 +22,13 @@ The above will authenticate using non-salted MD5-hashed passwords (a terrible id
 config.encryptor = :md5
 ```
 
-If you do not want this as an initializer, but in `lib/md5.rb` for instance, add this to your users' class: `require Rails.root.join('lib', 'md5')`
+Don’t forget to enable the `:encryptable` in your User model.
+
+Also, you should make sure that the new file is loaded, for instance by adding this to your users' class:
+
+```ruby
+require Rails.root.join('lib', 'devise', 'encryptors', 'md5')
+```
 
 See also: http://www.markrichman.com/2010/11/22/rails-devise-datamapper-authentication/
 
