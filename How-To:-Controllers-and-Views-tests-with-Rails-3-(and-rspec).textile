@@ -57,9 +57,9 @@ module ControllerMacros
   def login_user
     before(:each) do
       @request.env["devise.mapping"] = Devise.mappings[:user]
-      @user = Factory.create(:user)
-      @user.confirm! # or set a confirmed_at inside the factory. Only necessary if you are using the confirmable module
-      sign_in @user
+      user = Factory.create(:user)
+      user.confirm! # or set a confirmed_at inside the factory. Only necessary if you are using the confirmable module
+      sign_in user
     end
   end
   
@@ -79,6 +79,10 @@ So now in my controller specs I can now do:
 ```ruby
 describe MyController do
   login_admin
+
+  it "should have a current_user" do
+    subject.current_user.should_not be_nil
+  end
 
   it "should get index" do
     get 'index'
