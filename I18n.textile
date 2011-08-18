@@ -44,6 +44,7 @@ Finnish (devise.fi.yml):
 "https://gist.github.com/786127":https://gist.github.com/786127 by "@akonan":https://github.com/akonan
 
 French (devise.fr.yml):
+"https://gist.github.com/1153706":https://gist.github.com/1153706 by "@bbenezech":http://github.com/bbenezech
 "http://gist.github.com/379988":http://gist.github.com/379988 by "@tadatoshi":http://github.com/tadatoshi
 "https://gist.github.com/871074":https://gist.github.com/871074 by "@jujudellago":https://github.com/jujudellago (update for translated-views devise-1.1.2)
 
