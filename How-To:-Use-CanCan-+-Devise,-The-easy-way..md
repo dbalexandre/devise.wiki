@@ -17,6 +17,7 @@ end
 ```
 
 Add this to your ApplicationController or AuthorizedController:
+
 ```ruby
    rescue_from CanCan::AccessDenied do |exception|
     flash[:error] = exception.message
@@ -25,6 +26,7 @@ Add this to your ApplicationController or AuthorizedController:
 ```
 
 Now, every controller you need to be authorized must inherit Authorized controller.
+
 ```ruby
 class BooksController < AuthorizedController
    # your actions
