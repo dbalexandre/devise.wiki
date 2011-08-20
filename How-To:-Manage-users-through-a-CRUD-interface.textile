@@ -4,7 +4,23 @@ There are a couple things to remember though:
 
 Make sure to put your map.resources :users below the map.devise_for :users route (devise_for :users and resources :users for Rails 3).
 
-You can also set
-devise_for :users, :path_prefix => ‘d’
+You must also set the :path_prefix to isolate the devise logic from your crud user controller:
+```ruby
+devise_for :users, :path_prefix => 'd'
 resources :users
-to isolate the devise logic from your crud user controller.
+```
+
+
+In your UserController, you will also need to remove the password key of the params hash if it's blank.
+If not, Devise will fail to validate.
+Add something like that to your update method:
+```ruby
+if params[:user][:password].blank?
+  params[:user].delete(:password)
+  params[:user].delete(:password_confirmation)
+end
+```
+
+
+
+
