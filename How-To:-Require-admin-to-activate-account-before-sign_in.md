@@ -3,6 +3,7 @@ Instead of using the confirmable module (to allow users to activate their own ac
 ## Model changes
 
 Create a migration as follows (in this case, I'm assuming the model is called User):
+
 ```sh
   $ rails g migration add_approved_to_user approved:boolean
 ```
@@ -54,7 +55,7 @@ You'll want to create a controller method that is admin-accessible only, that li
 
 I added a simple link in my index.html.haml page to filter the results to show 'Users awaiting approval'
 
-```
+```haml
 %h1 Users
 
 = link_to "All Users", :action => "index"
@@ -70,6 +71,7 @@ I added a simple link in my index.html.haml page to filter the results to show '
 ```
 
 Then in my users controller I have this:
+
 ```ruby
   def index
     if params[:approved] == "false"
@@ -82,3 +84,14 @@ Then in my users controller I have this:
 ## Email Notifications
 
 (NOTE: still to come)
+
+## Reset password instructions
+
+In the User model:
+```ruby
+  def self.send_reset_password_instructions(attributes={})
+    recoverable = find_or_initialize_with_errors(reset_password_keys, attributes, :not_found)
+    recoverable.send_reset_password_instructions if recoverable.persisted? && recoverable.approved?
+    recoverable
+  end
+```
