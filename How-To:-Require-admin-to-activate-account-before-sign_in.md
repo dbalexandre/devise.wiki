@@ -53,7 +53,8 @@ You will need to create an entry for :not_approved in the i18n file, located at 
 You'll want to create a controller method that is admin-accessible only, that lists the unapproved users and provides a simple way to approve them.
 
 I added a simple link in my index.html.haml page to filter the results to show 'Users awaiting approval'
-```haml
+
+```
 %h1 Users
 
 = link_to "All Users", :action => "index"
