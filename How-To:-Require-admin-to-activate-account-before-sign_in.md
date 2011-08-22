@@ -87,7 +87,8 @@ Then in my users controller I have this:
 
 ## Reset password instructions
 
-In the User model:
+In the model (app/model/user.rb):
+
 ```ruby
   def self.send_reset_password_instructions(attributes={})
     recoverable = find_or_initialize_with_errors(reset_password_keys, attributes, :not_found)
