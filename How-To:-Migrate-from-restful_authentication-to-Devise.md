@@ -10,7 +10,7 @@ In your **model file**, add the below lines
 
 ```
 
-Modules :encryptable and :encryptor => :restful_authentication_sah1 are important here. Other modules are optional as per your app's business logic.
+Modules :encryptable and :encryptor => :restful_authentication_sha1 are important here. Other modules are optional as per your app's business logic.
 
 In **config/initializers/devise.rb**, configure as below
 
