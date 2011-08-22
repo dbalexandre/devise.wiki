@@ -1,5 +1,6 @@
 ### How To: CanCan + Devise, The easy way.
 **NOTICE: Only do this if you are NOT using a CRUD-based controller for managing your users.**
+
 There are many ways to use CanCan with Devise, but most of them will require customizing Devise's registrations controller. Customizing that can bite you back sooner than later. 
 
 With Devise properly installed just:
