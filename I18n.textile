@@ -66,7 +66,7 @@ Indonesian (devise.id.yml)
 "http://gist.github.com/754652":http://gist.github.com/754652, by "@yulrizka":https://github.com/yulrizka
 
 Italian (devise.it.yml)
-"http://gist.github.com/443837":http://gist.github.com/443837 by "@dn2k":http://github.com/dn2k
+"https://gist.github.com/1170644":https://gist.github.com/1170644 by "@mcanato":http://github.com/mcanato
 
 Japanese (devise.ja.yml)
 "http://gist.github.com/606476":http://gist.github.com/606476 by "@yhara":http://github.com/yhara
