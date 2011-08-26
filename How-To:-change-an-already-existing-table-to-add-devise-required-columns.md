@@ -23,6 +23,7 @@ class AddDeviseColumnsToUser < ActiveRecord::Migration
       t.remove :confirmed_at
       t.remove :confirmation_sent_at
       t.remove :reset_password_token
+      t.remove :reset_password_sent_at
       t.remove :remember_token
       t.remove :remember_created_at
       t.remove :sign_in_count
