@@ -1,16 +1,28 @@
 Normally, after a user edits their profile they are redirected to the root_path. To have Devise redirect to a custom route after an update, follow these steps:
 
-1. Make sure you already have a copy of the registrations_controller.rb from Devise in your /app/controllers directory (check Configuring Controller in Devise README for more information).
-2. In this controller file, add this protected/private method:
+1. Sub-class Devise's registration controller.
+2. Override the ```after_update_path_for(resource)``` method.
+3. Configure Devise's routing.
+
+Example subclass/override (```registrations_controller.rb```):
 
 ```ruby
-def after_update_path_for(resource)
-  edit_user_registration_path # You can put whatever path you want here
+class RegistrationsController < Devise::RegistrationsController
+
+  protected
+
+    def after_update_path_for(resource)
+      user_path(resource)
+    end
 end
 ```
 
-The above code, will redirect the user back to the edit page, after the form submits with success.
+Example routing config (in ```routes.rb```):
+```ruby
+devise_for :users, :controllers => { :registrations => :registrations }
+```
 
+The above code, will redirect the user back to the edit page, after the form submits with success. Depending on how you have configured your registrations views (if at all) you may need to move them into a different package.
 
 **Alternatively**, you can define user_root in your config/routes.rb:-
 
