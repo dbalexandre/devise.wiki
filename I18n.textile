@@ -98,6 +98,7 @@ Russian (devise.ru.yml):
 "http://gist.github.com/428668":http://gist.github.com/428668, by "@sergio-fry":http://github.com/sergio-fry
 
 Spanish (devise.es.yml)
+"https://gist.github.com/1196295":https://gist.github.com/1196295 (for Devise 1.4.4)
 "https://gist.github.com/1133929":https://gist.github.com/1133929 (for Devise 1.4.2) by "@willywg":https://gist.github.com/willywg
 "http://gist.github.com/1111315":http://gist.github.com/1111315 by "@scambra":http://github.com/scambra
 "http://gist.github.com/448139":http://gist.github.com/448139 by "@pacoguzman":http://github.com/pacoguzman
