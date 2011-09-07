@@ -21,10 +21,8 @@ For Devise 1.1, you need to do at the bottom:
 
 <pre><code>Devise::SessionsController.ssl_required :new, :create</code></pre>
 
-For Rails 3.1
-
-# in config/environments/production.rb
-<pre><code>
+For Rails 3.1:
+<pre><code>#in config/environments/production.rb
 config.to_prepare { Devise::SessionsController.force_ssl }
 config.to_prepare { Devise::RegistrationsController.force_ssl }
 </code></pre>
