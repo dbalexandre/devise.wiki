@@ -5,32 +5,33 @@
 3. Add `<%= recaptcha_tags %>` on your New Registration view (you must have generated Devise views) the line before your submit button.
 4. Create/Update your RegistrationsController - see the "controllers" section in the README to understand how to set up your own devise controllers, and don't forget to update the routes once you do.  Remember that "devise" expects you to use flash[:notice] and flash[:alert] and not flash[:error].  Include the following (the first is for a clean Devise install, and the second is for if you use OmniAuth like me):
 Clean:
+
 ```ruby
-  class RegistrationsController < Devise::RegistrationsController
+    class RegistrationsController < Devise::RegistrationsController
   
-    def create
-      if verify_recaptcha
-        super
-      else
-        build_resource
-        clean_up_passwords(resource)
-        flash[:alert] = "There was an error with the recaptcha code below. Please re-enter the code and click submit."
-        render_with_scope :new
+      def create
+        if verify_recaptcha
+          super
+        else
+          build_resource
+          clean_up_passwords(resource)
+          flash[:alert] = "There was an error with the recaptcha code below. Please re-enter the code and click submit."
+          render_with_scope :new
+        end
       end
     end
-    .
-    .
-    .
-    .
-  end
 ```
+
 5. In Rails 3.x you may need to add:
+
 ```ruby
 # ./config/application.rb
 require 'net/http'
 ```
-... to support the Recaptcha gem.
+to support the Recaptcha gem.
+
 With OmniAuth:
+
 ```ruby
   class RegistrationsController < Devise::RegistrationsController
   
