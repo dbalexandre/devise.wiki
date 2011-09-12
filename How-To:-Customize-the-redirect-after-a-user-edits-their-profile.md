@@ -18,6 +18,7 @@ end
 ```
 
 Example routing config (in ```routes.rb```):
+
 ```ruby
 devise_for :users, :controllers => { :registrations => :registrations }
 ```
