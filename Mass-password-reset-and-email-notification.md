@@ -1,6 +1,6 @@
 This code help you to assign a random password for each user and send a email notification to them:
 
-**soruce:** https://gist.github.com/1160873
+**source:** https://gist.github.com/1160873
 
 ````ruby
 # Assign an new random password for each user and send them a email notification
