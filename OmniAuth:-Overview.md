@@ -73,7 +73,7 @@ Note that devise does not create *_url method. While you will never use the seco
 <%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
 ```
 
-By clicking on this link, the user will be redirected to facebook. After inserting his credentials, we will be redirected back to your application. However this will fail as we have not implemented the callback yet. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
+By clicking on this link, the user will be redirected to facebook. (If this link doesn't exist, try restarting the server.) After inserting his credentials, we will be redirected back to your application. However this will fail as we have not implemented the callback yet. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
 
 ``` ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
