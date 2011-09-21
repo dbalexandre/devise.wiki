@@ -4,7 +4,7 @@ Some websites have the business logic where administrators create accounts which
 
 # Before you start
 
-Make sure that `confirm_within` is set to the default of 0 in your initializer. This method doesn't make any sense if people can sign in before they've confirmed.
+Make sure that `confirm_within` is set to the default of 0 in your initializer. Setting your password while confirming doesn't make any sense if people can sign in before they've confirmed.
 
 You should comment out this line in `config/initializers/devise`:
 
