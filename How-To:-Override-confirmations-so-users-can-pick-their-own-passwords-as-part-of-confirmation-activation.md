@@ -12,12 +12,13 @@ If you don't want to allow for a "service preview", make sure that `confirm_with
 
 ## For Rails 3 & Devise 1.2x
 
-### 1) Override the confirmations controller with:
+### 1) Override `ConfirmationsController`
 
 ```ruby
-#app/controllers/confirmations_controller.rb
+# app/controllers/confirmations_controller.rb
 class ConfirmationsController < Devise::PasswordsController
-  skip_before_filter(:authenticate_user!)
+  skip_before_filter :authenticate_user!
+
   # PUT /resource/confirmation
   def update
     with_unconfirmed_confirmable do
@@ -54,6 +55,7 @@ class ConfirmationsController < Devise::PasswordsController
   end
   
   protected
+
   def with_unconfirmed_confirmable
     @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, params[:confirmation_token])
     if !@confirmable.new_record?
@@ -76,9 +78,10 @@ class ConfirmationsController < Devise::PasswordsController
 end
 ```
 
-### 2) Add a view something like this:
+### 2) Add a custom confirmations view
 
 ```erb
+# app/views/confirmations/show.html.erb
 <h2>Account Activation</h2>
 
 <%= form_for resource, :as => resource_name, :url => update_user_confirmation_path, :html => {:method => 'put'}, :id => 'activation-form' do |f| %>
@@ -95,11 +98,11 @@ end
   </fieldset>
 <% end %>
 ```
-### 3) Update your routes.rb to include:
+### 3) Update `config/routes.rb`
 
 ```ruby
   as :user do
-      match '/user/confirmation' => 'confirmations#update', :via => :put, :as=> :update_user_confirmation
+      match '/user/confirmation' => 'confirmations#update', :via => :put, :as => :update_user_confirmation
   end
   devise_for :users, :controllers => { :confirmations => "confirmations" }
 ```
@@ -123,7 +126,9 @@ end
     unless_confirmed {yield}
   end
 ```
-### 5) If you are using `:validatable` you will also need to add the following to your using model:
+### 5) If you are using the Validatable strategy
+
+You will also need to add the following to your using model:
 
 ```ruby
 def password_required?
@@ -136,7 +141,9 @@ def password_required?
   end
 ```
 
-### 6) If you are adding confirmation to an existing dataset, you can grandfather older accounts (no confirmation required) with the following migration:
+### 6) If you are adding confirmation to an existing dataset
+
+You can grandfather older accounts (no confirmation required) with the following migration:
 
 ```ruby
 class AddUserConfirmable < ActiveRecord::Migration
@@ -156,10 +163,10 @@ end
 
 ## For Rail 2.3 & Devise 1.0.9
 
-### 1) Override the confirmations controller with:
+### Override `ConfirmationsController`
 
 ```ruby
-#app/controllers/confirmations_controller.rb
+# app/controllers/confirmations_controller.rb
 class ConfirmationsController < ApplicationController
   include Devise::Controllers::InternalHelpers
 
@@ -217,6 +224,7 @@ class ConfirmationsController < ApplicationController
   end
   
   protected
+
   def with_unconfirmed_confirmable
     @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, params[:confirmation_token])
     if !@confirmable.new_record?
@@ -238,9 +246,10 @@ class ConfirmationsController < ApplicationController
   end
 end
 ```
-### 2) Add a view something like this:
+### 2/ Add a custom confirmations view
 
 ```erb
+# app/views/confirmations/show.html.erb
 <h2>Account Activation</h2>
 <% form_for resource_name, resource, :url => update_user_confirmation_path, :html => {:method => 'put'}, :id => 'activation-form' do |f| %>
   <%= f.error_messages %>
@@ -257,13 +266,13 @@ end
 <% end %>
 ```
 
-### 3) Update your routes.rb to include:
+### 3) Update `config/routes.rb`
 
 ```ruby
 map.update_user_confirmation '/user/confirmation', :controller => 'confirmations', :action => 'update', :conditions => { :method => :put }
 ```
 
-### 4) Add these methods to your user model:
+### 4) Add some methods to your User/scope/whatever model
 
 ```ruby
   # new function to set the password without knowing the current password used in our confirmation controller. 
