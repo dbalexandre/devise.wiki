@@ -1,0 +1,13 @@
+By default, Devise will redirect you to the root path after sign in. If you would like to redirect to the previous page where the anonymous user wanna access. This can be done by the following.
+
+_application_controller.rb_
+
+<pre><code>def authenticate_user!
+	session[:return_to] = request.fullpath
+	super
+end
+
+def after_sign_in_path_for(resource)
+	stored_location_for(resource) || session[:return_to]
+	session[:return_to] = nil
+end</code></pre>
