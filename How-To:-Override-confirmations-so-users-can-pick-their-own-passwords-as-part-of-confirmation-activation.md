@@ -1,18 +1,18 @@
 # How To: Override confirmations so users can pick their own passwords as part of confirmation activation
 
-Some websites have the business logic where administrators create accounts which sends an activation e-mail to the account holder.  Following the activation link in the e-mail takes you to a page where the new user also chooses a password for themselves, thus there is no need to set a "starting password" and then change it.  Here's how to add this functionality to your website by overriding Devise's confirmations controller.
+Some websites allow to create an account providing only a username/email, dropping the password out. The sign up step is thus reduced to the bare minimum. At sign up time, an activation link is sent by e-mail. Following the link leads to a page where the new user must pick a password, at confirmation time.
 
-# Before you start
+The website may provide a few days to confirm the account and allow the "pending" user to use the website features in the mean time, as a "service preview". This could prove useful for SaaS, for instance.
 
-Make sure that `confirm_within` is set to the default of 0 in your initializer. Setting your password while confirming doesn't make any sense if people can sign in before they've confirmed.
+Here's how to add this functionality to your website by overriding Devise's confirmations controller.
 
-You should comment out this line in `config/initializers/devise`:
+## Before you start
 
-    config.confirm_within = 2.days
+If you don't want to allow for a "service preview", make sure that `confirm_within` is set to the default value of 0 in `config/initializer/devise.rb`. Setting your password while confirming doesn't make any sense if people can sign in before they've confirmed in this workflow. If you manage several scopes with Devise, you may set `confirm_within` per model, as an option to the `devise` instruction, so you could require admins to confirm their account but allows `2.days` for users.
 
-#For Rails 3 & Devise 1.2x
+## For Rails 3 & Devise 1.2x
 
-##1) Override the confirmations controller with:
+### 1) Override the confirmations controller with:
 
 ```ruby
 #app/controllers/confirmations_controller.rb
@@ -76,7 +76,8 @@ class ConfirmationsController < Devise::PasswordsController
 end
 ```
 
-##2) Add a view something like this:
+### 2) Add a view something like this:
+
 ```erb
 <h2>Account Activation</h2>
 
@@ -101,7 +102,8 @@ end
   end
   devise_for :users, :controllers => { :confirmations => "confirmations" }
 ```
-##4) Add these methods to your user model:
+### 4) Add these methods to your user model:
+
 ```ruby
   # new function to set the password without knowing the current password used in our confirmation controller. 
   def attempt_set_password(params)
@@ -120,7 +122,8 @@ end
     unless_confirmed {yield}
   end
 ```
-##5) If you are using `:validatable` you will also need to add the following to your using model:
+### 5) If you are using `:validatable` you will also need to add the following to your using model:
+
 ```ruby
 def password_required?
     # Password is required if it is being set, but not for new records
@@ -132,7 +135,8 @@ def password_required?
   end
 ```
 
-##6) If you are adding confirmation to an existing dataset, you can grandfather older accounts (no confirmation required) with the following migration:
+### 6) If you are adding confirmation to an existing dataset, you can grandfather older accounts (no confirmation required) with the following migration:
+
 ```ruby
 class AddUserConfirmable < ActiveRecord::Migration
   def self.up
@@ -149,9 +153,10 @@ class AddUserConfirmable < ActiveRecord::Migration
 end
 ```
 
-#For Rail 2.3 & Devise 1.0.9
+## For Rail 2.3 & Devise 1.0.9
 
-##1) Override the confirmations controller with:
+### 1) Override the confirmations controller with:
+
 ```ruby
 #app/controllers/confirmations_controller.rb
 class ConfirmationsController < ApplicationController
@@ -232,7 +237,7 @@ class ConfirmationsController < ApplicationController
   end
 end
 ```
-## 2) Add a view something like this:
+### 2) Add a view something like this:
 
 ```erb
 <h2>Account Activation</h2>
@@ -251,12 +256,14 @@ end
 <% end %>
 ```
 
-##3) Update your routes.rb to include:
+### 3) Update your routes.rb to include:
+
 ```ruby
 map.update_user_confirmation '/user/confirmation', :controller => 'confirmations', :action => 'update', :conditions => { :method => :put }
 ```
 
-##4) Add these methods to your user model:
+### 4) Add these methods to your user model:
+
 ```ruby
   # new function to set the password without knowing the current password used in our confirmation controller. 
   def attempt_set_password(params)
