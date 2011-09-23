@@ -95,7 +95,8 @@ end
   </fieldset>
 <% end %>
 ```
-##3) Update your routes.rb to include:
+### 3) Update your routes.rb to include:
+
 ```ruby
   as :user do
       match '/user/confirmation' => 'confirmations#update', :via => :put, :as=> :update_user_confirmation
