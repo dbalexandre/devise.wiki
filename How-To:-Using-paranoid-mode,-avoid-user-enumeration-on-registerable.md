@@ -12,7 +12,8 @@ There are two solutions that are very common in the internet, that should stop r
 Of course, it only stops robots doing a lot of requests. There is no way to stop anybody doing an enumeration by hand.
 
 In order to use the parameter, you have to turn on the paranoid mode on your devise.rb, like this:
-```ruby
+
+``` ruby
 Devise.setup do |config|
   config.paranoid = true
 end
