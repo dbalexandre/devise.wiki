@@ -20,7 +20,7 @@ end
 Add this to your ApplicationController or AuthorizedController:
 
 ```ruby
-   rescue_from CanCan::AccessDenied do |exception|
+  rescue_from CanCan::AccessDenied do |exception|
     flash[:error] = exception.message
     redirect_to root_url
   end
