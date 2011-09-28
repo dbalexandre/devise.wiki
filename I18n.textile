@@ -5,25 +5,25 @@ One easy way is to overwrite app/helpers/devise_helper.rb, which is mentioned as
 ```config.i18n.default_locale = :sv```
 
 Brazilian Portuguese (devise.pt-BR.yml)
-"http://gist.github.com/924555":http://gist.github.com/924555 by "@mateusg":http://github.com/mateusg
-"http://gist.github.com/766771":http://gist.github.com/766771 by "@phstc":http://github.com/phstc
-"http://gist.github.com/628507":http://gist.github.com/628507 by "@shadow11":http://github.com/shadow11
-"http://gist.github.com/1007304":http://gist.github.com/1007304 by "@lucascaton":http://github.com/lucascaton
-"http://gist.github.com/1045501":http://gist.github.com/1045501 by "@danilofavacho":http://github.com/danilofavacho
+"https://gist.github.com/924555":https://gist.github.com/924555 by "@mateusg":https://github.com/mateusg
+"https://gist.github.com/766771":https://gist.github.com/766771 by "@phstc":https://github.com/phstc
+"https://gist.github.com/628507":https://gist.github.com/628507 by "@shadow11":https://github.com/shadow11
+"https://gist.github.com/1007304":https://gist.github.com/1007304 by "@lucascaton":https://github.com/lucascaton
+"https://gist.github.com/1045501":https://gist.github.com/1045501 by "@danilofavacho":https://github.com/danilofavacho
 
 Catalan (devise.ca.yml):
-"https://gist.github.com/1002322":https://gist.github.com/1002322 by "@codegram":http://github.com/codegram and "@jrom":http://github.com/jrom
+"https://gist.github.com/1002322":https://gist.github.com/1002322 by "@codegram":https://github.com/codegram and "@jrom":https://github.com/jrom
 
 Chinese Simplified 
 devise.zh-cn.yml
-"http://gist.github.com/482530":http://gist.github.com/482530 by "@doabit":http://github.com/doabit
+"https://gist.github.com/482530":https://gist.github.com/482530 by "@doabit":https://github.com/doabit
 devise.zh-CN.yml
 "https://gist.github.com/1008642":https://gist.github.com/1008642
 
 
 Chinese Traditional (devise.zh-TW.yml)
-"https://gist.github.com/964066":https://gist.github.com/964066 by "@l4u":http://github.com/l4u
-"http://gist.github.com/477126":http://gist.github.com/477126 by "@gugod":http://github.com/gugod
+"https://gist.github.com/964066":https://gist.github.com/964066 by "@l4u":https://github.com/l4u
+"https://gist.github.com/477126":https://gist.github.com/477126 by "@gugod":https://github.com/gugod
 
 Croatian (devise.hr.yml)
 "https://gist.github.com/991538":https://gist.github.com/991538 by "@babinho":https://github.com/babinho
@@ -32,50 +32,50 @@ Czech (devise.cs.yml)
 "https://gist.github.com/889553":https://gist.github.com/889553 by "@bver":https://github.com/bver
 
 Danish (devise.da.yml)
-"http://gist.github.com/638785":http://gist.github.com/638785 by "@jgrau":http://github.com/jgrau
+"https://gist.github.com/638785":https://gist.github.com/638785 by "@jgrau":https://github.com/jgrau
 
 Dutch (devise.nl.yml)
-"http://gist.github.com/448125":http://gist.github.com/448125 by "@wilco":http://github.com/wilco
+"https://gist.github.com/448125":https://gist.github.com/448125 by "@wilco":https://github.com/wilco
 
 English (default)
-"http://github.com/plataformatec/devise/blob/master/config/locales/en.yml":http://github.com/plataformatec/devise/blob/master/config/locales/en.yml
+"https://github.com/plataformatec/devise/blob/master/config/locales/en.yml":https://github.com/plataformatec/devise/blob/master/config/locales/en.yml
 
 Finnish (devise.fi.yml):
 "https://gist.github.com/786127":https://gist.github.com/786127 by "@akonan":https://github.com/akonan
 
 French (devise.fr.yml):
-"https://gist.github.com/1153706":https://gist.github.com/1153706 by "@bbenezech":http://github.com/bbenezech
-"http://gist.github.com/379988":http://gist.github.com/379988 by "@tadatoshi":http://github.com/tadatoshi
+"https://gist.github.com/1153706":https://gist.github.com/1153706 by "@bbenezech":https://github.com/bbenezech
+"https://gist.github.com/379988":https://gist.github.com/379988 by "@tadatoshi":https://github.com/tadatoshi
 "https://gist.github.com/871074":https://gist.github.com/871074 by "@jujudellago":https://github.com/jujudellago (update for translated-views devise-1.1.2)
 
 German (devise.de.yml)
-"http://gist.github.com/520859":http://gist.github.com/520859 (Sie) by "@chrugail":http://github.com/chrugail
-"http://gist.github.com/624775":http://gist.github.com/624775 (Du) by "@mrjfk10":http://github.com/mrjfk10
-"http://gist.github.com/960718":http://gist.github.com/960718 (Du auch) by "@punkrats":http://github.com/punkrats
+"https://gist.github.com/520859":https://gist.github.com/520859 (Sie) by "@chrugail":https://github.com/chrugail
+"https://gist.github.com/624775":https://gist.github.com/624775 (Du) by "@mrjfk10":https://github.com/mrjfk10
+"https://gist.github.com/960718":https://gist.github.com/960718 (Du auch) by "@punkrats":https://github.com/punkrats
 
 Hungarian (devise.hu.yml)
-"http://gist.github.com/716483":http://gist.github.com/716483 by "@czettnersandor":http://github.com/czettnersandor
+"https://gist.github.com/716483":https://gist.github.com/716483 by "@czettnersandor":https://github.com/czettnersandor
 
 Hebrew (devise.he.yml)
-"http://gist.github.com/503804":http://gist.github.com/503804, by "@shmichael":http://github.com/shmichael (devise 1.0.8)
+"https://gist.github.com/503804":https://gist.github.com/503804, by "@shmichael":https://github.com/shmichael (devise 1.0.8)
 
 Icelandic (devise.is.yml)
-"http://gist.github.com/856333":http://gist.github.com/856333, by "@sozialhelden":http://github.com/sozialhelden
+"https://gist.github.com/856333":https://gist.github.com/856333, by "@sozialhelden":https://github.com/sozialhelden
 
 Indonesian (devise.id.yml)
-"http://gist.github.com/754652":http://gist.github.com/754652, by "@yulrizka":https://github.com/yulrizka
+"https://gist.github.com/754652":https://gist.github.com/754652, by "@yulrizka":https://github.com/yulrizka
 
 Italian (devise.it.yml)
-"https://gist.github.com/1170644":https://gist.github.com/1170644 by "@mcanato":http://github.com/mcanato
+"https://gist.github.com/1170644":https://gist.github.com/1170644 by "@mcanato":https://github.com/mcanato
 
 Japanese (devise.ja.yml)
-"http://gist.github.com/606476":http://gist.github.com/606476 by "@yhara":http://github.com/yhara
+"https://gist.github.com/606476":https://gist.github.com/606476 by "@yhara":https://github.com/yhara
 
 Latvian (devise.lv.yml):
-"https://gist.github.com/1226317":https://gist.github.com/1226317 by "@mak-it":http://github.com/mak-it
+"https://gist.github.com/1226317":https://gist.github.com/1226317 by "@mak-it":https://github.com/mak-it
 
 Lithuanian (devise.lt.yml):
-"http://gist.github.com/432788":http://gist.github.com/432788 by "@pacifists":http://github.com/pacifists
+"https://gist.github.com/432788":https://gist.github.com/432788 by "@pacifists":https://github.com/pacifists
 
 Malaysian (devise.my.yml):
 "https://gist.github.com/977606":https://gist.github.com/977606 by "@iqbalhasnan":https://github.com/iqbalhasnan
@@ -87,29 +87,29 @@ Persian (devise.fa.yml)
 "https://gist.github.com/939048":https://gist.github.com/939048 by "@ryco":https://github.com/ryco
 
 Polish (devise.pl.yml)
-"http://gist.github.com/455635":http://gist.github.com/455635 by "@sickill":http://github.com/sickill
-"http://gist.github.com/487808":http://gist.github.com/487808 by "@grzesiub":http://github.com/grzesiub
-"http://gist.github.com/891279":http://gist.github.com/891279 by "@marioosh":http://github.com/marioosh (works with devise 1.2)
+"https://gist.github.com/455635":https://gist.github.com/455635 by "@sickill":https://github.com/sickill
+"https://gist.github.com/487808":https://gist.github.com/487808 by "@grzesiub":https://github.com/grzesiub
+"https://gist.github.com/891279":https://gist.github.com/891279 by "@marioosh":https://github.com/marioosh (works with devise 1.2)
 "https://gist.github.com/1099061":https://gist.github.com/1099061 by "@rogal111":https://github.com/rogal111 (devise 1.4.2)
 "https://gist.github.com/1235911":https://gist.github.com/1235911 by "@saepia":https://github.com/saepia (devise 1.4.6)
 
 Portugal Portuguese (devise.pt-PT.yml)
-"http://gist.github.com/579087":http://gist.github.com/579087 by "@alexreisner":http://github.com/alexreisner
-"http://gist.github.com/1002747":http://gist.github.com/1002747 by "@pama":http://github.com/pama
+"https://gist.github.com/579087":https://gist.github.com/579087 by "@alexreisner":https://github.com/alexreisner
+"https://gist.github.com/1002747":https://gist.github.com/1002747 by "@pama":https://github.com/pama
 
 Russian (devise.ru.yml):
-"http://gist.github.com/1242140":http://gist.github.com/1242140, by "@Antiarchitect":http://github.com/Antiarchitect
+"https://gist.github.com/1242140":https://gist.github.com/1242140, by "@Antiarchitect":https://github.com/Antiarchitect
 "https://github.com/korobkov/devise-russian":https://github.com/korobkov/devise-russian, by "@korobkov":https://github.com/korobkov
-"http://gist.github.com/428668":http://gist.github.com/428668, by "@sergio-fry":http://github.com/sergio-fry
+"https://gist.github.com/428668":https://gist.github.com/428668, by "@sergio-fry":https://github.com/sergio-fry
 
 Spanish (devise.es.yml)
 "https://gist.github.com/1196295":https://gist.github.com/1196295 (for Devise 1.4.4)
 "https://gist.github.com/1133929":https://gist.github.com/1133929 (for Devise 1.4.2) by "@willywg":https://gist.github.com/willywg
-"http://gist.github.com/1111315":http://gist.github.com/1111315 by "@scambra":http://github.com/scambra
-"http://gist.github.com/448139":http://gist.github.com/448139 by "@pacoguzman":http://github.com/pacoguzman
-"http://gist.github.com/463944":http://gist.github.com/463944 by "@eduludi":http://github.com/eduludi
+"https://gist.github.com/1111315":https://gist.github.com/1111315 by "@scambra":https://github.com/scambra
+"https://gist.github.com/448139":https://gist.github.com/448139 by "@pacoguzman":https://github.com/pacoguzman
+"https://gist.github.com/463944":https://gist.github.com/463944 by "@eduludi":https://github.com/eduludi
 
 Swedish (devise.sv.yml)
-"http://gist.github.com/440569":http://gist.github.com/440569 by "@flojon":http://github.com/flojon
+"https://gist.github.com/440569":https://gist.github.com/440569 by "@flojon":https://github.com/flojon
 
 
