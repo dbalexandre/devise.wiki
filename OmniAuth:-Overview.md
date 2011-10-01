@@ -127,6 +127,8 @@ def passthru
 end
 ```
 
+NOTE: This only does something if the user went through the oauth flow, and you build a User resource instead of creating one then redirect them to the signup page to gather further info from the user
+
 Notice that Devise RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement new_with_session in our model. Here is an example that copies the facebook email if available:
 
 ``` ruby
