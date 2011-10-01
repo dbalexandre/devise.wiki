@@ -2,7 +2,7 @@ Devise is great because of its flexibility. Performing basic CRUD actions on the
 
 There are a couple things to remember though:
 
-Make sure to put your map.resources :users below the map.devise_for :users route (devise_for :users and resources :users for Rails 3).
+Make sure to put your <code>resources :users</code> below the <code>devise_for :users</code> route (devise_for :users and resources :users for Rails 3).
 
 You must also set the :path_prefix to isolate the devise logic from your crud user controller:
 ```ruby
