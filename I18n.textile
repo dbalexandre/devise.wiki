@@ -103,11 +103,12 @@ Russian (devise.ru.yml):
 "https://gist.github.com/428668":https://gist.github.com/428668, by "@sergio-fry":https://github.com/sergio-fry
 
 Spanish (devise.es.yml)
-"https://gist.github.com/1196295":https://gist.github.com/1196295 (for Devise 1.4.4)
-"https://gist.github.com/1133929":https://gist.github.com/1133929 (for Devise 1.4.2) by "@willywg":https://gist.github.com/willywg
-"https://gist.github.com/1111315":https://gist.github.com/1111315 by "@scambra":https://github.com/scambra
-"https://gist.github.com/448139":https://gist.github.com/448139 by "@pacoguzman":https://github.com/pacoguzman
-"https://gist.github.com/463944":https://gist.github.com/463944 by "@eduludi":https://github.com/eduludi
+"https://gist.github.com/1196295":https://gist.github.com/1196295 (Tu) (for Devise 1.4.4)
+"https://gist.github.com/1133929":https://gist.github.com/1133929 (Tu) (for Devise 1.4.2) by "@willywg":https://gist.github.com/willywg
+"https://gist.github.com/1111315":https://gist.github.com/1111315 (Tu) by "@scambra":https://github.com/scambra
+"https://gist.github.com/448139":https://gist.github.com/448139 (Tu) by "@pacoguzman":https://github.com/pacoguzman
+"https://gist.github.com/463944":https://gist.github.com/463944 (Tu) by "@eduludi":https://github.com/eduludi
+"https://gist.github.com/1257123":https://gist.github.com/1257123 (Usted) by "@ChristopherThorpe":https://github.com/ChristopherThorpe, forked from "https://gist.github.com/1196295":1196295
 
 Swedish (devise.sv.yml)
 "https://gist.github.com/440569":https://gist.github.com/440569 by "@flojon":https://github.com/flojon
