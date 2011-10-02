@@ -99,7 +99,7 @@ Portugal Portuguese (devise.pt-PT.yml)
 
 Russian (devise.ru.yml):
 "https://gist.github.com/1242140":https://gist.github.com/1242140, by "@Antiarchitect":https://github.com/Antiarchitect
-"https://github.com/korobkov/devise-russian":https://github.com/korobkov/devise-russian, by "@korobkov":https://github.com/korobkov
+[GEM] "https://github.com/korobkov/devise-russian":https://github.com/korobkov/devise-russian, by "@korobkov":https://github.com/korobkov
 "https://gist.github.com/428668":https://gist.github.com/428668, by "@sergio-fry":https://github.com/sergio-fry
 
 Spanish (devise.es.yml)
