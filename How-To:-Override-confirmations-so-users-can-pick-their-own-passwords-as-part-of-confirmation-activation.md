@@ -17,8 +17,8 @@ If you don't want to allow for a "service preview", make sure that `confirm_with
 ```ruby
 # app/controllers/confirmations_controller.rb
 class ConfirmationsController < Devise::PasswordsController
-  # remove the following line if you don't want to enable logged users to
-  # access the confirmation page
+  # Remove the first skip_before_filter (:require_no_authentication) if you
+  # don't want to enable logged users to access the confirmation page.
   skip_before_filter :require_no_authentication
   skip_before_filter :authenticate_user!
 
