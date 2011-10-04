@@ -35,22 +35,8 @@ I also like to write controller_macros.rb inside spec/support file which contain
 module ControllerMacros
   def login_admin
     before(:each) do
-      build :admin # Using blueprints gem for fixtures data
       @request.env["devise.mapping"] = Devise.mappings[:admin]
-      sign_in @admin
-    end
-  end
-end
-```
-
-or if you're using factory_girl:
-
-```ruby
-module ControllerMacros
-  def login_admin
-    before(:each) do
-      @request.env["devise.mapping"] = Devise.mappings[:admin]
-      sign_in Factory.create(:admin)
+      sign_in Factory.create(:admin) # Using factory girl as an example
     end
   end
 
@@ -62,7 +48,6 @@ module ControllerMacros
       sign_in user
     end
   end
-  
 end
 ```
 
@@ -91,38 +76,10 @@ describe MyController do
 end
 ```
 
-h2. RSpec2 view tests with Rails3
+h2. Mappings
 
-For RSpec2 view tests with Rails3 you may need to stub out the "resource" and "resource_name" methods in @view to return the information for the model you're using, and also stub out the "devise_mapping" method to return Devise.mappings.  Here's an example view test for devise/sessions/new.html.erb where Devise is configured to use the "User" model:
-
-spec/views/devise/sessions/new.html.erb_spec.rb:
+Every time you want to unit test a devise controller, you need to tell Devise which mapping to use. We need that because ActionController::TestCase and spec/controllers bypass the router and it is the router that tells Devise which resource is currently being accessed, you can do that with:
 
 ```ruby
-require 'spec_helper'
-require 'devise/test_helpers'
-
-describe "devise/sessions/new.html.erb" do
-  let(:user) do
-    stub_model(User).as_new_record
-  end
-
-  before do
-    assign(:user, user)
-    # Devise provides resource and resource_name helpers and
-    # mappings so stub them here.
-    @view.stub(:resource).and_return(user)
-    @view.stub(:resource_name).and_return('user')
-    @view.stub(:devise_mapping).and_return(Devise.mappings[:user])
-  end
-
-  it "renders a form to sign the user in" do
-    render
-    rendered.should have_selector("form",
-                                  :method => "post",
-                                  :action => user_session_path
-                                  ) do |form|
-      form.should have_selector("input", :type => "submit")
-    end
-  end
-end
+    @request.env["devise.mapping"] = Devise.mappings[:admin]
 ```
