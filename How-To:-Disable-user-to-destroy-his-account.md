@@ -1,0 +1,14 @@
+To disable user to destroy his account just re-define routes for registrations controller without route to destroy action, so for example:
+
+    devise_for :users, skip: :registrations do
+      resource :registration,
+        only: [:new, :create, :edit, :update],
+        path: 'users',
+        path_names: { new: 'sign_up' },
+        controller: 'devise/registrations',
+        as: :user_registration do
+        get :cancel
+      end
+    end
+
+For more details see devise_registration method from lib/devise/rails/routes.rb.
