@@ -66,10 +66,9 @@ Create **passwords/edit.html.erb** in your view and add and modify the following
  </div>
 ```
 
-It is also crucial to have attr_accessible:  :password, :password_confirmation (in addition to others) in you model. Otherwise, password and confirmation validation will not take place.
+It is also crucial to have `attr_accessible :password, :password_confirmation` (in addition to others) in you model. Otherwise, password and confirmation validation will not take place.
 
-I have:   attr_accessible :email, :remember_me, :first_name, :last_name, :address_street, :address_city,
-         :address_state, :address_zip, :address_country, :password, :password_confirmation
+I have:   `attr_accessible :email, :remember_me, :first_name, :last_name, :address_street, :address_city,
+         :address_state, :address_zip, :address_country, :password, :password_confirmation`
 
-
-If you don't want to use _update_with_password_, which will require to enter the current password, see [[How To: Allow users to edit their account without providing a password]].
+If you don't want to use `update_with_password`, which will require to enter the current password, see [[How To: Allow users to edit their account without providing a password]].
