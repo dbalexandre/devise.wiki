@@ -2,7 +2,7 @@ This code help you to assign a random password for each user and send a email no
 
 **source:** https://gist.github.com/1160873
 
-````ruby
+```ruby
 # Assign an new random password for each user and send them a email notification
 # path: lib/tasks/devise.rake
 
@@ -27,11 +27,11 @@ namespace :devise do
     end
   end
 end
-````
+```
 
 And create the mailer:
 
-````ruby
+```ruby
 # Send password reset notification
 # path: app/mailers/user_mailer.rb
 class UserMailer < ActionMailer::Base
@@ -44,4 +44,4 @@ class UserMailer < ActionMailer::Base
          :subject => 'Password Reset Notification')
   end
 end
-````
+```
