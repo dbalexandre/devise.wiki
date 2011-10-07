@@ -240,3 +240,10 @@ change your `devise_for`and `users` recources according to this snippet:
     end
   end
 ```
+
+The cancan gem requires a new ability to allow the change of the password:
+
+```ruby
+# /app/models/ability.rb
+  can :change_password, User, _id: user.id
+```
