@@ -8,9 +8,8 @@ In my project, I want to give users the possibility to use either their email ad
       end
 
       def authenticate!
-        password = params[:user][:password]
-        resource = User.find(:first, :conditions => ["email = :token OR username = :token", {:token => params[:user][:email]} ])
-        if resource.valid_password?(password)
+        resource = User.where('email = :token OR username = :token', {token: params[:user][:email]}).first
+        if not resource.nil? and resource.valid_password?(params[:user][:password])
           resource.after_database_authentication
           success!(resource)
         elsif !halted?
@@ -18,6 +17,6 @@ In my project, I want to give users the possibility to use either their email ad
         end
       end
     end
-    manager.default_strategies(:scope=>:user).unshift :login_with_username_or_password
+    manager.default_strategies(scope: :user).unshift :login_with_username_or_password
   end
 }}}
