@@ -90,7 +90,7 @@ It would also work without this gems but would probably require some changes.
 # /app/controllers/users_controller.rb
 class UsersController < InheritedResources::Base
   actions :show, :update
-  custom_actions resource: :change_password
+  custom_actions :resource => :change_password
   load_and_authorize_resource
 
   def update
