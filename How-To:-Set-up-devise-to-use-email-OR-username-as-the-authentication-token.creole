@@ -1,8 +1,10 @@
-In my project, I want to give users the possibility to use either their email address or their username to login (together with their password, of course), this is achieved by writing a simple strategy for warden, my code looks like that: (put inside the initializers/devise.rb"
+In my project, I want to give users the possibility to use either their email address or their username to login (together with their password, of course). This is achieved by writing a simple strategy for warden. 
+
+My code looks like this (put inside the initializers/devise.rb):
 
 {{{
   config.warden do |manager|
-    manager.strategies.add(:login_with_username_or_password) do 
+    manager.strategies.add(:login_with_username_or_email) do 
       def valid?
         params[:user] && params[:user][:email] && params[:user][:password]
       end
@@ -17,6 +19,6 @@ In my project, I want to give users the possibility to use either their email ad
         end
       end
     end
-    manager.default_strategies(scope: :user).unshift :login_with_username_or_password
+    manager.default_strategies(scope: :user).unshift :login_with_username_or_email
   end
 }}}
