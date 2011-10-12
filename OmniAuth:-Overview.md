@@ -145,6 +145,28 @@ end
 
 Finally, if you want to allow your users to cancel sign up with Facebook, you can redirect them to "cancel_user_registration_path". This will remove all session data starting with "devise." and the new_with_session hook above will no longer be called.
 
+**Using OmniAuth with redirect after sign in**
+
+If the user accesses a restricted page, you'll probably want to authenticate them and then redirect back to the original requested page. In a normal devise installation you would store the redirect url in a session variable. As of 10/12/2011, the session variable was dropped for the facebook and google_apps OmniAuth Strategies. Here is a work around until that is fixed. Add this to your application_controller.rb
+
+``` ruby
+def authenticate_user!
+  if !current_user
+    # This should work, but session is lost. See https://github.com/plataformatec/devise/issues/1357
+    # session[:return_to] = request.fullpath
+    redirect_to user_omniauth_authorize_path(:google_apps, :origin => request.fullpath)
+  end
+end   
+
+def after_sign_in_path_for(resource)
+  # This should work, but session is lost. See https://github.com/plataformatec/devise/issues/1357
+  # return_to = session[:return_to]
+  # session[:return_to] = nil
+  return_to = request.env['omniauth.origin']
+  stored_location_for(resource) || return_to || root_path  
+end   
+```
+
 **Using OmniAuth without other authentications**
 
 If you are using ONLY omniauth authentication, you need your own sessions controller and define at least a named route called new_user_session. Below is an example of such routes (you don't need to include it if you are also using database or other authentication with omniauth):
