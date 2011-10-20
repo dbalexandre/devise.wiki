@@ -112,6 +112,7 @@ Spanish (devise.es.yml)
 "https://gist.github.com/448139":https://gist.github.com/448139 (Tu) by "@pacoguzman":https://github.com/pacoguzman
 "https://gist.github.com/463944":https://gist.github.com/463944 (Tu) by "@eduludi":https://github.com/eduludi
 "https://gist.github.com/1257123":https://gist.github.com/1257123 (Usted) by "@ChristopherThorpe":https://github.com/ChristopherThorpe, forked from "1196295":https://gist.github.com/1196295
+"https://gist.github.com/1302200":https://gist.github.com/1302200 - Spanish Mexican for Devise 1.4.8 by "Gabriel Medina Rha7":https://github.com/rha7dotcom
 
 Swedish (devise.sv.yml)
 "https://gist.github.com/440569":https://gist.github.com/440569 by "@flojon":https://github.com/flojon
