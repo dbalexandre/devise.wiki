@@ -35,3 +35,5 @@ devise_for :users, :controllers => { :registrations => "registrations" }
 ```
 
 Note: After changing the controller in the config/routes.rb file, you will want to copy over the devise registration views over to the new app/views/registrations path.
+
+Copy the files using "rails generate devise:views".  After doing this, you need to copy views/devise/registrations/new.html.erb to views/registrations/new.html.erb  Otherwise you will get a "Missing Template" error when you go to users/sign_up
