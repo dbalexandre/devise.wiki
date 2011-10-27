@@ -19,7 +19,8 @@ devise.zh-cn.yml
 "https://gist.github.com/482530":https://gist.github.com/482530 by "@doabit":https://github.com/doabit
 devise.zh-CN.yml
 "https://gist.github.com/1008642":https://gist.github.com/1008642
-
+devise.zh-CN.yml
+"https://gist.github.com/1319590":https://gist.github.com/1319590 by "@acenqiu":https://github.com/acenqiu
 
 Chinese Traditional (devise.zh-TW.yml)
 "https://gist.github.com/964066":https://gist.github.com/964066 by "@l4u":https://github.com/l4u
