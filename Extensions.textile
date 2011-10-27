@@ -15,6 +15,11 @@ h3. Encryption Support
 *devise_aes_encryptable* - AES-256 Reversible Encryption
 "http://github.com/chicks/devise_aes_encryptable":http://github.com/chicks/devise_aes_encryptable
 
+h3. Mailing List Support
+
+*devise_mailchimp* - MailChimp integration for Devise making it effortless for users to join mailing lists when they register their account.
+"http://jcnnghm.github.com/devise_mailchimp/":http://jcnnghm.github.com/devise_mailchimp/
+
 h3. Miscellaneous
 
 *cream* - Integrates Devise, Roles and CanCan with Permits for a Rails 3 app
