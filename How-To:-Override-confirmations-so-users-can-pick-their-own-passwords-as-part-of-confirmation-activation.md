@@ -131,17 +131,17 @@ end
 ```
 ### 5) If you are using the Validatable strategy
 
-You will also need to add the following to your using model:
+You will also need to add the following to your user model:
 
 ```ruby
 def password_required?
-    # Password is required if it is being set, but not for new records
-    if !persisted? 
-      false
-    else
-      !password.nil? || !password_confirmation.nil?
-    end
+  # Password is required if it is being set, but not for new records
+  if !persisted? 
+    false
+  else
+    !password.nil? || !password_confirmation.nil?
   end
+end
 ```
 
 ### 6) If you are adding confirmation to an existing dataset
