@@ -92,13 +92,13 @@ The callback should be implemented as an action with the same name as the provid
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def facebook
     # You need to implement the method below in your model
-    @user = User.find_for_facebook_oauth(env["omniauth.auth"], current_user)
+    @user = User.find_for_facebook_oauth(request.env["omniauth.auth"], current_user)
 
     if @user.persisted?
       flash[:notice] = I18n.t "devise.omniauth_callbacks.success", :kind => "Facebook"
       sign_in_and_redirect @user, :event => :authentication
     else
-      session["devise.facebook_data"] = env["omniauth.auth"]
+      session["devise.facebook_data"] = request.env["omniauth.auth"]
       redirect_to new_user_registration_url
     end
   end
@@ -107,7 +107,7 @@ end
 
 This action has a few aspects worth describing:
 
-1. All information retrieved from Facebook by OmniAuth is available as a hash at env["omniauth.auth"]. Check omniauth docs for more information.
+1. All information retrieved from Facebook by OmniAuth is available as a hash at request.env["omniauth.auth"]. Check omniauth docs for more information.
 
 2. In case a valid user is given from our model, we should sign it in. Notice we set a flash message using one of Devise's default messages, but that is up to you. Next, we sign the user in and redirect it. We pass the :event => :authentication to the sign_in_and_redirect method to force all authentication callbacks to be called.
 
@@ -214,6 +214,18 @@ Devise initializer:
 
 ``` ruby
 config.omniauth :google_apps, OpenID::Store::Filesystem.new('/tmp'), :domain => 'gmail.com'
+```
+User Model:
+``` ruby
+def self.find_for_googleapps_oauth(access_token, signed_in_resource=nil)
+  data = access_token['user_info']
+  if user = User.find_by_email(data['email'])
+    user
+  else #create a user with stub pwd
+    User.create!(:email => data['email'], :password => Devise.friendly_token[0,20])
+  end
+end
+
 ```
 View:
 
