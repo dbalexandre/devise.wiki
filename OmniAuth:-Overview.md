@@ -215,7 +215,9 @@ Devise initializer:
 ``` ruby
 config.omniauth :google_apps, OpenID::Store::Filesystem.new('/tmp'), :domain => 'gmail.com'
 ```
+
 User Model:
+
 ``` ruby
 def self.find_for_googleapps_oauth(access_token, signed_in_resource=nil)
   data = access_token['user_info']
@@ -226,7 +228,16 @@ def self.find_for_googleapps_oauth(access_token, signed_in_resource=nil)
   end
 end
 
+def self.new_with_session(params, session)
+  super.tap do |user|
+    if data = session['devise.googleapps_data'] && session['devise.googleapps_data']['user_info']
+      user.email = data['email']
+    end
+  end
+end
+
 ```
+
 View:
 
 ``` ruby
