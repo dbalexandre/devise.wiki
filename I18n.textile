@@ -10,7 +10,7 @@ Brazilian Portuguese (devise.pt-BR.yml)
 "https://gist.github.com/628507":https://gist.github.com/628507 by "@shadow11":https://github.com/shadow11
 "https://gist.github.com/1007304":https://gist.github.com/1007304 by "@lucascaton":https://github.com/lucascaton
 "https://gist.github.com/1045501":https://gist.github.com/1045501 by "@danilofavacho":https://github.com/danilofavacho
-"git://gist.github.com/1326333.git":git://gist.github.com/1326333.git for Devise 1.4.7 by "@daniambrosio":https://github.com/daniambrosio
+"https://gist.github.com/1326333":https://gist.github.com/1326333 for Devise 1.4.7 by "@daniambrosio":https://github.com/daniambrosio
 
 Catalan (devise.ca.yml):
 "https://gist.github.com/1002322":https://gist.github.com/1002322 by "@codegram":https://github.com/codegram and "@jrom":https://github.com/jrom
