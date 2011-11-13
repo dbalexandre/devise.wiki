@@ -7,12 +7,20 @@ The first step then is to add OmniAuth OAuth to our application, this can be don
 ``` ruby
 gem "oa-oauth", :require => "omniauth/oauth"
 ```
-
 With Rails 3.0.3, use this in your Gemfile instead if rails is having trouble loading oauth core:
 
 ``` ruby    
 gem "omniauth"
 ```
+
+As of 1.0.0, Omniauth doesn't contain providers strategies anymore. So you should add the strategies as gems on your Gemfile. 
+
+``` ruby
+gem "omniauth-facebook"
+gem "omniauth-twitter"
+```
+
+Generally, the gem name is "omniauth-#{provider}" where provider can be `"Facebook"`, `"Twitter"` or any other provider. For a full list, please check [Omniauth wiki](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
 
 Next, you need to declare the provider in your config/initializers/devise.rb:
 
