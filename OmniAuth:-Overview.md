@@ -191,7 +191,7 @@ end
 Add OmniAuth OpenID to your Gemfile:
 
 ``` ruby
-gem 'oa-openid', :require => 'omniauth/openid'
+gem 'omniauth-openid'
 ```
 
 In order to use following features, you have to require openid store in Devise initializer. For example:
@@ -205,8 +205,8 @@ require 'openid/store/filesystem'
 Add following code to Devise initializer
 
 ``` ruby
-config.omniauth :open_id, OpenID::Store::Filesystem.new('/tmp')
-config.omniauth :open_id, OpenID::Store::Filesystem.new('/tmp'), :name => 'google', :identifier => 'https://www.google.com/accounts/o8/id'
+config.omniauth :open_id, :store => OpenID::Store::Filesystem.new('/tmp'), :require => 'omniauth-openid'
+config.omniauth :open_id, :store => OpenID::Store::Filesystem.new('/tmp'), :name => 'google', :identifier => 'https://www.google.com/accounts/o8/id', :require => 'omniauth-openid'
 ```
 
 and use this to your view
