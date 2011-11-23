@@ -23,7 +23,7 @@ In a terminal:
 ```
 mkdir -p app/views/devise/shared
 touch app/views/devise/shared/_links.html.erb
-````
+```
 
 You may wish to keep the link to the forgot_password functionality (in case you do forget your password), in which case just add the following to app/views/devise/shared/_links.html.erb:
 
