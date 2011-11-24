@@ -62,7 +62,7 @@ Note that devise does not create *_url method. While you will never use the call
 <%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
 ```
 
-> As of March, Omniauth now calls through to the app for dynamic configuration settings and you will need to define a route for `/auth/:provider` that results in a 404 so Omniauth knows how to proceed. The reasoning behind this can be found here: http://stackoverflow.com/questions/5531263/omniauth-doesnt-work-with-route-globbing-in-rails3 . Inside your `devise_scope :user` routes block, add this:
+> As of March, Omniauth now calls through to the app for dynamic configuration settings and you will need to define a route for `/auth/:provider` that results in a 404 so Omniauth knows how to proceed in case you have a "catch all" route. The reasoning behind this can be found here: http://stackoverflow.com/questions/5531263/omniauth-doesnt-work-with-route-globbing-in-rails3 . Inside your `devise_scope :user` routes block, add this:
 >   
 > ``` ruby
 > get '/users/auth/:provider' => 'users/omniauth_callbacks#passthru'
@@ -193,6 +193,8 @@ link_to "sign in with google", user_omniauth_authorize_path(:google)
 ```
 
 ## Google Apps
+
+NOTE: As of today, 24th November 2011, it seems there isn't a gem that supports Google Apps on OmniAuth 1.0. When it is available, this tutorial should be updated to include the required gems in Gemfile.
 
 Devise initializer:
 
