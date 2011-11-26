@@ -162,7 +162,7 @@ devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_call
 end
 ```
 
-# OpenID and Google Apps examples
+# OpenID and Google examples
 
 Add OmniAuth OpenID to your Gemfile:
 
@@ -182,15 +182,67 @@ Add following code to Devise initializer
 
 ``` ruby
 config.omniauth :open_id, :store => OpenID::Store::Filesystem.new('/tmp'), :require => 'omniauth-openid'
-config.omniauth :open_id, :store => OpenID::Store::Filesystem.new('/tmp'), :name => 'google', :identifier => 'https://www.google.com/accounts/o8/id', :require => 'omniauth-openid'
 ```
 
-And use this to your view:
+Use this in your view:
 
 ``` ruby
 link_to "sign in with yahoo", user_omniauth_authorize_path(:open_id, :openid_url => "http://yahoo.com")
+
+```
+## Google
+
+Add following code to Devise initializer
+
+``` ruby
+config.omniauth :open_id, :store => OpenID::Store::Filesystem.new('/tmp'), :name => 'google', :identifier => 'https://www.google.com/accounts/o8/id', :require => 'omniauth-openid'
+```
+
+Add the following definition in models/user.rb
+
+``` ruby
+devise :omniauthable #followed by anything else you need
+
+def self.find_for_open_id(access_token, signed_in_resource=nil)
+  data = access_token.info
+  if user = User.find_by_email(data["email"])
+    user
+  else
+    User.create!(:email => data["email"], :password => Devise.friendly_token[0,20])
+  end
+end
+```
+
+Next create a file in app/controllers/users/omniauth_callbacks_controller.rb and give it the following content:
+
+``` ruby
+class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+  def google
+    @user = User.find_for_open_id(request.env["omniauth.auth"], current_user)
+
+    if @user.persisted?
+      flash[:notice] = I18n.t "devise.omniauth_callbacks.success", :kind => "Google"
+      sign_in_and_redirect @user, :event => :authentication
+    else
+      session["devise.google_data"] = request.env["omniauth.auth"]
+      redirect_to new_user_registration_url
+    end
+  end
+end
+```
+
+You'll also need to change the routing in routes.rb to:
+
+``` ruby
+devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
+```
+Finally use this in your view:
+
+``` ruby
 link_to "sign in with google", user_omniauth_authorize_path(:google)
 ```
+
+This code allows all users of Google Mail and Google Apps (i.e. with a domain name other than gmail.com, like JonDoe@domain-with-google-apps.com) to sign in. It is not restricted to a particular domain like a Google Apps solution would be. 
 
 ## Google Apps
 
