@@ -1,4 +1,4 @@
-We have two options to allow users to edit their password:
+We have three options to allow users to edit their password:
 
 * Use the **registerable** module, which will give you both sign up and edit user features
 * Handle your own passwords controller to allow users editing their password. (see Option 2)
