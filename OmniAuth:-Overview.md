@@ -153,7 +153,7 @@ And that is all you need! After you get your integration working, it's time to w
 
 # Using OmniAuth without other authentications
 
-If you are using ONLY omniauth authentication, you need your own sessions controller and define at least a named route called new_user_session. Below is an example of such routes (you don't need to include it if you are also using database or other authentication with omniauth):
+If you are using ONLY omniauth authentication, you need to define a route named new_user_session (if not defined, root will be used). Below is an example of such routes (you don't need to include it if you are also using database or other authentication with omniauth):
 
 ``` ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" } do
@@ -161,6 +161,8 @@ devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_call
   get 'sign_out', :to => 'users/sessions#destroy', :as => :destroy_user_session
 end
 ```
+
+In the exmaple above, the sessions controller doesn't need to do anything in special. For example, showing a link to the provider authentication will suffice.
 
 # OpenID and Google examples
 
