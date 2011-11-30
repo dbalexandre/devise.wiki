@@ -33,4 +33,4 @@ config.to_prepare { Devise::RegistrationsController.force_ssl }
 And make sure to enable SSL on the server (Nginx, Apache, etc.). If the servers are not configured properly, Rails will not recognize the request as SSL (even if it is), and cause an infinite redirect loop.
 
 
-Avoid using SSL for all URLs, it's unnecessary performance impact for the browser and server. "This gist":https://gist.github.com/1040964 ensures that user is redirected to the http:// URL after signing in and signing up.
+Avoid using SSL for all URLs, it's unnecessary performance impact for the browser and server. [This gist](https://gist.github.com/1040964) ensures that user is redirected to the http:// URL after signing in and signing up.
