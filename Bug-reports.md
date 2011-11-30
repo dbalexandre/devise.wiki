@@ -14,7 +14,7 @@ First off: if you have questions about Devise, please search the Wiki and Google
 * Include oauth2 and faraday gem versions if using OAuth;
 * Include error class, message and backtrace if you are getting an error;
 
-3) The information above can help us spot an obvious bug, however a few bugs may require you to investigate deeper. In such cases:
+3) The information above can help us spot an obvious bug, however most bugs may require you to investigate deeper. In such cases:
 
 * Please try to reproduce the bug in devise test suite. Devise test suite is a Rails application as any other (check test/rails_app in the repository) making it easy to reproduce bugs;
 * Or try to isolate the bug in a smaller application and push it to github;
