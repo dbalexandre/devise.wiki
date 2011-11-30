@@ -21,3 +21,13 @@ _app/controllers/application_controller.rb_
 To make the above work, the root path has to be publicly visible!
 
 The resulting URI will be  '/welcome', which can be properly processed.
+
+# After signing out
+
+This works a lot like [[How To: Redirect to a specific page on successful sign in]], except you use the method:
+
+```ruby
+def after_sign_out_path_for(resource_or_scope)
+  # logic here
+end
+```
