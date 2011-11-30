@@ -87,7 +87,7 @@ if current_user.try(:admin?)
 end
 ```
 
-With the above way if `current_user` were `nil`, then it would still work without raising an `undefined method 'admin' for nil:nilClass` exception.
+With the above way if `current_user` were `nil`, then it would still work without raising an `undefined method `admin?' for nil:NilClass` exception.
 
 The code below can be used to grant admin status to the current user.
 
