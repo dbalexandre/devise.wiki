@@ -2,7 +2,7 @@
 
 ## This feature was added in version 1.5.2 and is not available in older versions of Devise ##
 
-To dinamically set the timeout for each user, you can define a method in the user model called timeout_in that
+To dynamically set the timeout for each user, you can define a method in the user model called timeout_in that
 returns the timeout value.
 
     class User < ActiveRecord::Base
