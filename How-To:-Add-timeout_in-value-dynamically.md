@@ -1,6 +1,6 @@
 # How to: Add timeout in value dynamically #
 
-## This feature is currently only on Devise master and will be released soon. ##
+## This feature was added in version 1.5.2 and is not available in older versions of Devise ##
 
 To dinamically set the timeout for each user, you can define a method in the user model called timeout_in that
 returns the timeout value.
