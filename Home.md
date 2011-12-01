@@ -18,7 +18,7 @@ There are many "how-to" articles that have been contributed by the community. He
 * [How To: Customize the redirect after a user edits their profile](https://github.com/plataformatec/devise/wiki/How-To:-Customize-the-redirect-after-a-user-edits-their-profile)
 * [How To: Display a custom sign_in form anywhere in your app](https://github.com/plataformatec/devise/wiki/How-To:-Display-a-custom-sign_in-form-anywhere-in-your-app)
 * [How To: Provide a custom failure response with Warden](https://github.com/plataformatec/devise/wiki/How-To:-Provide-a-custom-failure-response-with-Warden)
-* [How To: Redirect to a specific page on successful sign in](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in)
+* [How To: Redirect to a specific page on successful sign in out](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in)
 * [How To: Test with Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
 * [How To: Controllers and Views tests with Rails 3 (and rspec)](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-and-Views-tests-with-Rails-3-(and-rspec\))
 * [How To: Use HTTP Authentication](https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Authentication)
