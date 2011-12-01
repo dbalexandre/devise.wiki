@@ -8,7 +8,7 @@ returns the timeout value.
     class User < ActiveRecord::Base
       devise (...), :timeoutable
 
-      def timeout
+      def timeout_in
         if user.admin?
           1.year
         else
