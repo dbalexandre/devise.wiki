@@ -1,23 +1,10 @@
 **Solution 1:**
 
-1a. Remove :current_password from your form. 
-
-OR 
-
-1b. Put the following logic in the update method of the controller if you have non-password attributes that changed but NOT the password; since for password change its always* good to ask for the previous one (*unless you are using omniauth and the previous password is blank).
-
-```ruby
-  params[resource_name].delete(:password) if params[resource_name][:password].blank?
-  params[resource_name].delete(:password_confirmation) if params[resource_name][:password_confirmation].blank?
-```
+1. Create a CRUD interface for your model and grant access to the edit page to each user. See https://gist.github.com/1056194 for an example.
 
 **Solution 2:**
 
-1. Create a CRUD interface for your model and grant access to the edit page to each user. See https://gist.github.com/1056194 for an example.
-
-**Solution 3:**
-
-3a. Override the update_with_password in your model, replacing it with [update_without_password](https://github.com/plataformatec/devise/commit/c0017ce76d53fb67ec51f60c8b33b3ccaa30ffcf) and removing the unnecessary :current_password param ( which should be removed from your views as well )
+2a. Override the update_with_password in your model, replacing it with [update_without_password](https://github.com/plataformatec/devise/commit/c0017ce76d53fb67ec51f60c8b33b3ccaa30ffcf) and removing the unnecessary :current_password param ( which should be removed from your views as well )
 
 *for versions => 1.4.0 only*
 
@@ -28,7 +15,7 @@ def update_with_password(params={})
 end	
 ```
 
-3b. Override the update_with_password in your model, removing the :password and :password_confirmation params and updating attributes directly - [Google Groups Discussion](http://groups.google.com/group/plataformatec-devise/browse_thread/thread/f4912157cdf107d9)
+2b. Override the update_with_password in your model, removing the :password and :password_confirmation params and updating attributes directly - [Google Groups Discussion](http://groups.google.com/group/plataformatec-devise/browse_thread/thread/f4912157cdf107d9)
 
 *for versions =< 1.3.4 only*
 
@@ -43,7 +30,7 @@ def update_with_password(params={})
 end 
 ```
 
-**Solution 4:**
+**Solution 3:**
 
 1. Create a app/controllers/registrations_controller.rb that inherits from Devise::RegistrationsController.
 
