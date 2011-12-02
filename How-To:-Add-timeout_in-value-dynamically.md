@@ -17,7 +17,7 @@ returns the timeout value.
       end
     end
 
-`timeout` should return a integer with the number of
+`timeout_in` should return a integer with the number of
 seconds (the `timedout?` method that devise uses, call the `ago` method on what timeout
 returns). But of course, you can use Rails `10.seconds` or `1.hour`
 to improve readability.
