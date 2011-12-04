@@ -68,7 +68,7 @@ Note that devise does not create *_url method. While you will never use the call
 > get '/users/auth/:provider' => 'users/omniauth_callbacks#passthru'
 > ```
 >
-> And then add this method inside of the previously created Omniauth Callbacks Controller:
+> And then add this method inside of the Omniauth Callbacks Controller (details follow):
 >
 > ``` ruby
 > def passthru
