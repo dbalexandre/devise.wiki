@@ -19,6 +19,8 @@ require "omniauth-facebook"
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
 ```
 
+to alter the permissions requested, add the :scope option.  See [omniauth-facebook wiki](https://github.com/mkdynamic/omniauth-facebook),
+
 > If for some reason Devise cannot load your strategy class, you can set it explicitly with the `:strategy_class` option:
 >
 > ```ruby
