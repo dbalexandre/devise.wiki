@@ -59,7 +59,7 @@ Currently, Devise only allows you to make one model omniauthable. After making a
 Note that devise does not create *_url method. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authorization:
 
 ``` ruby
-<%= link_to "Sign in with Facebook", user_omniauth_callback_path(:facebook) %>
+<%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
 ```
 
 > As of March, Omniauth now calls through to the app for dynamic configuration settings and you will need to define a route for `/auth/:provider` that results in a 404 so Omniauth knows how to proceed in case you have a "catch all" route. The reasoning behind this can be found here: http://stackoverflow.com/questions/5531263/omniauth-doesnt-work-with-route-globbing-in-rails3 . Inside your `devise_scope :user` routes block, add this:
