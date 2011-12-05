@@ -44,7 +44,7 @@ h3. Overwrite Devise's find_for_database_authentication method in Users
    def self.find_for_authentication(warden_conditions)
      conditions = warden_conditions.dup
      login = conditions.delete(:login)
-     where(conditions).where(["lower(username) = :value OR lower(email) = :value", { :value => login.downcase }]).first
+     where(conditions).where(["lower(username) = :value OR lower(email) = :value", { :value => login.strip.downcase }]).first
    end
 ```
 * *For Mongoid:*
