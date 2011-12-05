@@ -2,6 +2,8 @@ Since Devise 2.0, it no longer includes helpers for your migrations. Instead, it
 
 ## Active Record
 
+Below follows the generated code before and after Devise 2.0. You can use it as guideline but also consult your schema.rb for an extra help.
+
 ### Before
 
 <pre lang="ruby">
