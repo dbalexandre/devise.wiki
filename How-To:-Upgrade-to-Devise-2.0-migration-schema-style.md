@@ -23,8 +23,8 @@ end
 <pre lang="ruby">
 create_table(TABLE_NAME) do |t|
   ## Database authenticatable
-  t.string :email,              :null => false
-  t.string :encrypted_password, :null => false
+  t.string :email,              :null => false, :default => ""
+  t.string :encrypted_password, :null => false, :default => ""
 
   ## Recoverable
   t.string   :reset_password_token
@@ -34,7 +34,7 @@ create_table(TABLE_NAME) do |t|
   t.datetime :remember_created_at
 
   ## Trackable
-  t.integer  :sign_in_count
+  t.integer  :sign_in_count, :default => 0
   t.datetime :current_sign_in_at
   t.datetime :last_sign_in_at
   t.string   :current_sign_in_ip
