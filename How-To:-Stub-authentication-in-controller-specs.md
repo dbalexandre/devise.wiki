@@ -50,4 +50,22 @@ As a more fleshed out example, I have the following in a file I've added to my a
   end
 ```
 
-And then in controller examples we can just call `sign_in` to sign in as a user, or `sign_in nil` for examples that have no user signed in.
+And then in controller examples we can just call `sign_in` to sign in as a user, or `sign_in nil` for examples that have no user signed in. Here's two quick examples:
+
+```ruby
+  it "blocks unauthenticated access" do
+    sign_in nil
+    
+    get :index
+    
+    response.should redirect_to(new_user_session_path)
+  end
+  
+  it "allows authenticated access" do
+    sign_in
+    
+    get :index
+    
+    response.should be_success
+  end
+```
