@@ -285,3 +285,78 @@ View:
 ``` ruby
 link_to 'GMail', user_omniauth_authorize_path(:google_apps)
 ```
+
+## Linkedin
+
+Gemfile:
+
+``` ruby
+gem 'omniauth-linkedin'
+```
+
+Devise initializer:
+
+``` ruby
+config.omniauth :linkedin, YOUR_API_KEY, YOUR_API_SECRET
+```
+
+User Model:
+
+``` ruby
+def self.find_for_linkedin_oauth(access_token, signed_in_resource=nil)
+  data = access_token.extra.raw_info
+  if user = User.find_by_email(data.id)
+    user
+  else # Create a user with a stub password.
+    User.create!(:email => data.id, :encrypted_password => Devise.friendly_token[0, 20])
+  end
+end
+
+def self.new_with_session(params, session)
+  super.tap do |user|
+    if data = session["devise.linkedin_data"] && session["devise.linkedin_data"]["extra"]["user_hash"]
+      user.email = data["id"]
+    end
+  end
+end
+
+```
+
+Omniauth Callback Controller:
+
+``` ruby
+class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+  def linkedin
+    @user = User.find_for_linkedin_oauth(request.env["omniauth.auth"], current_user)
+    data = request.env["omniauth.auth"]["extra"]["raw_info"]
+    session["first_name"] = data.firstName
+    session["last_name"] = data.lastName
+
+    if @user.persisted?
+      flash[:notice] = I18n.t "devise.omniauth_callbacks.success", :kind => "Linkedin"
+      sign_in_and_redirect @user, :event => :authentication
+    else
+      session["devise.linkedin_data"] = request.env["omniauth.auth"]
+      redirect_to root_url
+    end
+  end
+end
+```
+
+View:
+
+``` rhtml
+<% if user_signed_in? %>
+    <li>
+      <%= link_to('Logout', destroy_user_session_path) %>
+    </li>
+    <li>
+      Hello <%= "#{session["first_name"]} #{session["last_name"]}" %>
+      <%= image_tag(session["picture_url"]) %>
+    </li>
+<% else %>
+    <li>
+      <%= link_to('Login with Linkedin', user_omniauth_authorize_path(:linkedin)) %>
+    </li>
+<% end %>
+```
