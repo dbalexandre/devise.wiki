@@ -286,7 +286,7 @@ View:
 link_to 'GMail', user_omniauth_authorize_path(:google_apps)
 ```
 
-## Linkedin
+## Linkedin Example
 
 Gemfile:
 
@@ -307,7 +307,7 @@ def self.find_for_linkedin_oauth(access_token, signed_in_resource=nil)
   data = access_token.extra.raw_info
   if user = User.find_by_email(data.id)
     user
-  else # Create a user with a stub password.
+  else # Create a user with a stub password and use the id for the email since Linkedin doesn't provide an email.
     User.create!(:email => data.id, :encrypted_password => Devise.friendly_token[0, 20])
   end
 end
