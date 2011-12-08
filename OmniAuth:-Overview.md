@@ -286,7 +286,7 @@ View:
 link_to 'GMail', user_omniauth_authorize_path(:google_apps)
 ```
 
-## Linkedin Example
+# Linkedin Example
 
 Gemfile:
 
