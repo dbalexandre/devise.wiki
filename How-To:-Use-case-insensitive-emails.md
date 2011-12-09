@@ -10,5 +10,5 @@ This works for forgot password, sign up, sign in, etc.
 
 Replace `:email` with the authentication key that you use.
 
-If you need to find a user (for example in a custom sessions_controller), note that `User.find_by_email(params[:email])` is case sensitive. Use `User.find_for_authentication(email: params[:email])` instead.
+If you need to find a user (for example in a custom sessions_controller), note that `User.find_by_email(params[:email])` is case sensitive. Use `User.find_for_authentication(:email =>  params[:email])` instead.
 
