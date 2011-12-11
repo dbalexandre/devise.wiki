@@ -164,7 +164,7 @@ devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_call
 end
 ```
 
-In the exmaple above, the sessions controller doesn't need to do anything in special. For example, showing a link to the provider authentication will suffice.
+In the example above, the sessions controller doesn't need to do anything in special. For example, showing a link to the provider authentication will suffice.
 
 # OpenID and Google examples
 
