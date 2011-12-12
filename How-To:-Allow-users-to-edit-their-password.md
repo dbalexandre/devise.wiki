@@ -78,7 +78,7 @@ If you don't want to use `update_with_password`, which will require to enter the
 
 ## Option 3 - Custom action in UsersController
 
-The disadvantage of option 2 ist that it 'abuses' the PasswordsController for something it was not meant.
+The disadvantage of option 2 is that it 'abuses' the PasswordsController for something it was not meant for.
 The original use of PasswordsController is to handle forgotten passwords and how to reset them.
 
 Instead you could introduce a custom action to UsersController.
