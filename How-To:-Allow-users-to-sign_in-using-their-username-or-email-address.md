@@ -37,11 +37,11 @@ h3. Tell Devise to use :login in the authentication_keys
    config.authentication_keys = [ :login ]
 ```
 
-h3. Overwrite Devise's find_for_database_authentication method in Users
+### Overwrite Devise's find_for_database_authentication method in Users
 
 * *For ActiveRecord:*
 ```ruby
-   def self.find_for_authentication(warden_conditions)
+   def self.find_for_database_authentication(warden_conditions)
      conditions = warden_conditions.dup
      login = conditions.delete(:login)
      where(conditions).where(["lower(username) = :value OR lower(email) = :value", { :value => login.strip.downcase }]).first
