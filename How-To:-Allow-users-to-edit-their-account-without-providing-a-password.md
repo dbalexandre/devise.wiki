@@ -5,6 +5,7 @@
 **Solution 2:**
 
 2a. Override the update_with_password in your model, replacing it with [update_without_password](https://github.com/plataformatec/devise/commit/c0017ce76d53fb67ec51f60c8b33b3ccaa30ffcf) and removing the unnecessary :current_password param ( which should be removed from your views as well )
+NB: This method will restrict the user from being able to change their password from the registrations#edit view.
 
 *for versions => 1.4.0 only*
 
