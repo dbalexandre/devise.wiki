@@ -121,4 +121,5 @@ Spanish (devise.es.yml)
 Swedish (devise.sv.yml)
 "https://gist.github.com/440569":https://gist.github.com/440569 by "@flojon":https://github.com/flojon
 
-
+Ukrainian (devise.uk.yml)
+"https://gist.github.com/1502781":https://gist.github.com/1502781 by "@kolodiazhnyi":https://github.com/kolodiazhnyi
