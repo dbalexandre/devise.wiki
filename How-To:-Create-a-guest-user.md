@@ -2,8 +2,7 @@ In some applications, it's useful to have a guest `User` object to pass around e
 
 Our approach is to create a guest user object in the database and store its id in `session[:guest_user_id]`.  When (and if) the user registers or logs in, we delete the guest user and clear the session variable.  A helper function, `current_or_guest_user`, returns `guest_user` if the user is not logged in and `current_user` if the user is logged in.
 
-    # file: app/controllers/application_controller.rb
-
+```ruby
     class ApplicationController < ActionController::Base
     
       protect_from_forgery
@@ -41,15 +40,19 @@ Our approach is to create a guest user object in the database and store its id i
       end
     
     end
+```
 
 Finally in order to fix the problem with ajax requests you have to turn off protect_from_forgery for the controller action with the ajax request:
 
+```ruby
     skip_before_filter :verify_authenticity_token, :only => [:name_of_your_action] 
+```
 
 Another option is to remove protect_from_forgery from application_controller.rb and put in each of your controllers and use :except on the ajax ones:
-   
+
+```ruby   
     protect_from_forgery :except => :receive_guess
-    
+```
 
 
     
