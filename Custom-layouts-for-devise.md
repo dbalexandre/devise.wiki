@@ -1,3 +1,4 @@
+```haml
 !!!
 %html
   %head
@@ -30,3 +31,4 @@
 
 
     = javascript_include_tag "jquery-ui-1.8.16.custom.min-DARKNESS.js"
+```
