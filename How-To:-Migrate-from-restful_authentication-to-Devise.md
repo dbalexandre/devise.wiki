@@ -22,7 +22,17 @@ In **config/initializers/devise.rb**, configure as below
 
 ```
 
-We are setting **empty pepper** and **stretches to 1**. This is how restful authentication works. It does not use stretches or pepper (by default). 
+We are setting **empty pepper** and **stretches to 1**. This is how restful authentication works. It does not use stretches or pepper (by default).
+
+In other case if You did set the REST_AUTH_SITE_KEY, then configure as below
+
+```ruby
+
+  config.stretches = 1
+
+  config.pepper = "<YOUR_REST_AUTH_SITE_KEY>"
+
+```
 
 That is it for configuration. Now we have to change the table column names (without deleting them) to give devise what it wants. Here is the migration file I used. Change it according to your app's business logic.
 
