@@ -28,7 +28,7 @@ In other case if You did set the REST_AUTH_SITE_KEY, then configure as below
 
 ```ruby
 
-  config.stretches = 1
+  config.stretches = 10
 
   config.pepper = "<YOUR_REST_AUTH_SITE_KEY>"
 
