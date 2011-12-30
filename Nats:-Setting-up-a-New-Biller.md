@@ -1,1 +1,0 @@
-Log into http://www.fuckyoucash.com with your admin credentials.
