@@ -10,7 +10,7 @@ First you need to store the current location, add this to your application contr
 	end
 
 	def after_sign_in_path_for(resource)
-		stored_location_for(resource) || root_url
+		stored_location_for(resource) || root_path
 	end
 
 
