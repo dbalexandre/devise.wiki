@@ -8,7 +8,7 @@ You can view all of the available wiki pages here: [[http://github.com/plataform
 
 There are many "how-to" articles that have been contributed by the community. Here's a small sample:
 
-* [How to: How To: Upgrade to Devise 2.0](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0)
+* [How To: Upgrade to Devise 2.0](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0)
 * [How To: Add an Admin role](https://github.com/plataformatec/devise/wiki/How-To:-Add-an-Admin-role)
 * [How To: Add sign_in, sign_out, and sign_up links to your layout template](https://github.com/plataformatec/devise/wiki/How-To:-Add-sign_in,-sign_out,-and-sign_up-links-to-your-layout-template)
 * [How To: Change overwrite the redirect path after destroying a session (signing out)](https://github.com/plataformatec/devise/wiki/How-To:-Change-the-redirect-path-after-destroying-a-session-i.e.-signing-out)
