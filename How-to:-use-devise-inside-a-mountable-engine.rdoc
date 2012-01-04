@@ -3,7 +3,7 @@
 http://github.com/BrucePerens/perens-instant-user/
 is an example Rails Engine that adds Devise to the application while keeping most of the complexity of using Devise in the engine rather than your application.
 
-It contains pre-defined mountable routes for Devise, and a pre-defined User model. Its installation steps are easier than those of stand-alone Devise. Unlike stand-alone Devise, you aren't advised to become a *Ruby Wizard* before installing it :-)
+It contains pre-defined mountable routes for Devise, and a pre-defined User model. Its installation steps are easier than those of stand-alone Devise. Unlike stand-alone Devise, you aren't advised to become a Ruby Wizard before installing it :-)
 
 Building it was almost identical to installing Devise in an application. However, I had to tell Devise that the routes it should use are in the engine rather than the main application. To do this, define <tt>Devise.router_name</tt> to be a symbol containing the name of the nountable engine's named-route set. In my engine, I created <tt>config/initializers/devise.rb</tt> with these contents:
     Devise.setup do |config|
