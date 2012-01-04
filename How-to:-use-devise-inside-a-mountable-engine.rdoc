@@ -9,3 +9,11 @@ Building it was almost identical to installing Devise in an application. However
     Devise.setup do |config|
       config.router_name = :perens_instant_user
     end
+
+If your engine uses <tt>isolate_namespace</tt>, Devise will assume that all of its controllers reside in your engine rather than Devise. To correct this, include <tt>:module => :devise</tt> in the parameters of <tt>devise_for</tt>. Here's my routes file:
+    Perens::InstantUser::Engine.routes.draw do
+      devise_for :users, {
+        class_name: 'Perens::InstantUser::User',
+        module: :devise,
+      }
+    end
