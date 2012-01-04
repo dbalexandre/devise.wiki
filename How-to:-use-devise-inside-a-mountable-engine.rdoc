@@ -1,4 +1,4 @@
-= How to use Devise Inside a Mountable Engine =
+= How to use Devise Inside a Mountable Engine
 
 http://github.com/BrucePerens/perens-instant-user/
 is an example Rails Engine that adds Devise to the application while keeping most of the complexity of using Devise in the engine rather than your application.
