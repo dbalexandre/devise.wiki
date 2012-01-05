@@ -37,7 +37,7 @@ h3. Tell Devise to use :login in the authentication_keys
    config.authentication_keys = [ :login ]
 ```
 
-### Overwrite Devise's find_for_database_authentication method in Users
+### Overwrite Devise's find_for_database_authentication method in Users model
 
 * *For ActiveRecord:*
 ```ruby
