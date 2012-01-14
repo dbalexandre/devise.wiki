@@ -14,6 +14,6 @@ If your engine uses <tt>isolate_namespace</tt>, Devise will assume that all of i
     Perens::InstantUser::Engine.routes.draw do
       devise_for :users, {
         class_name: 'Perens::InstantUser::User',
-        module: :devise,
+        module: :devise
       }
     end
