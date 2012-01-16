@@ -4,35 +4,6 @@
 
 **Solution 2:**
 
-2a. Override the update_with_password in your model, replacing it with [update_without_password](https://github.com/plataformatec/devise/commit/c0017ce76d53fb67ec51f60c8b33b3ccaa30ffcf) and removing the unnecessary :current_password param ( which should be removed from your views as well )
-NB: This method will restrict the user from being able to change their password from the registrations#edit view.
-
-*for versions => 1.4.0 only*
-
-```ruby
-def update_with_password(params={})
-  params.delete(:current_password)
-  self.update_without_password(params)
-end	
-```
-
-2b. Override the update_with_password in your model, removing the :password and :password_confirmation params and updating attributes directly - [Google Groups Discussion](http://groups.google.com/group/plataformatec-devise/browse_thread/thread/f4912157cdf107d9)
-
-*for versions =< 1.3.4 only*
-
-```ruby
-def update_with_password(params={}) 
-  if params[:password].blank? 
-    params.delete(:password) 
-    params.delete(:password_confirmation) if 
-    params[:password_confirmation].blank? 
-  end 
-  update_attributes(params) 
-end 
-```
-
-**Solution 3:**
-
 1. Create a app/controllers/registrations_controller.rb that inherits from Devise::RegistrationsController.
 
 2. Now let's write our own update action that does not ask for the current password:
