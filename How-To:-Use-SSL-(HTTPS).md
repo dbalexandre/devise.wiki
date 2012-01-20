@@ -27,7 +27,7 @@ Devise::SessionsController.ssl_required :new, :create
 If the code above just requires ssl on the first request in development, you may need to move the last line to a config.to_prepare block inside config/application.rb or config/environment.rb:
 
 ```ruby
-config.to_prepare { SessionsController.ssl_required :new, :create }</code></pre>
+config.to_prepare { SessionsController.ssl_required :new, :create }
 ```
 
 **Rails 3.1** no longer needs the ssl_requirement gem. Just place this in your environment file:
