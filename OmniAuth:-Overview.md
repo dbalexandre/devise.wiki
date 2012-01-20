@@ -64,10 +64,13 @@ Note that devise does not create *_url method. While you will never use the call
 <%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
 ```
 
-> As of March, Omniauth now calls through to the app for dynamic configuration settings and you will need to define a route for `/auth/:provider` that results in a 404 so Omniauth knows how to proceed in case you have a "catch all" route. The reasoning behind this can be found here: http://stackoverflow.com/questions/5531263/omniauth-doesnt-work-with-route-globbing-in-rails3 . Inside your `devise_scope :user` routes block, add this:
+> ### If you have a "catch all" route (route globbing):
+> Omniauth calls through to the app for dynamic configuration settings, so you will need to define a route for `/auth/:provider` that results in a 404 so Omniauth knows how to proceed if you have a "catch all" route. The reasoning behind this can be found [here](http://stackoverflow.com/questions/5531263/omniauth-doesnt-work-with-route-globbing-in-rails3). Inside your `devise_scope :user` routes block, add this:
 >   
 > ``` ruby
-> get '/users/auth/:provider' => 'users/omniauth_callbacks#passthru'
+> devise_scope :user do
+>   get '/users/auth/:provider' => 'users/omniauth_callbacks#passthru'
+> end
 > ```
 >
 > And then add this method inside of the Omniauth Callbacks Controller (details follow):
@@ -75,10 +78,12 @@ Note that devise does not create *_url method. While you will never use the call
 > ``` ruby
 > def passthru
 >   render :file => "#{Rails.root}/public/404.html", :status => 404, :layout => false
+>   # Or alternatively,
+>   # raise ActionController::RoutingError.new('Not Found')
 > end
 > ```
 
-By clicking on this link, the user will be redirected to facebook. (If this link doesn't exist, try restarting the server.) After inserting his credentials, we will be redirected back to your application. However this will fail as we have not implemented the callback yet. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
+By clicking on the above link, the user will be redirected to Facebook. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
 
 ``` ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
