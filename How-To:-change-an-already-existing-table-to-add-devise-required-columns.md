@@ -10,6 +10,7 @@ class AddDeviseColumnsToUser < ActiveRecord::Migration
       t.recoverable
       t.rememberable
       t.trackable
+      t.token_authenticatable
     end
   end
 
@@ -34,6 +35,7 @@ class AddDeviseColumnsToUser < ActiveRecord::Migration
       t.remove :failed_attempts
       t.remove :unlock_token
       t.remove :locked_at
+      t.remove :authentication_token
     end
   end
 end
