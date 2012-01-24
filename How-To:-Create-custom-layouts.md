@@ -57,7 +57,7 @@ config.to_prepare do
 end
 ```
 
-If you want the same layout for all Devise views, except for when the user is editing it's data, you could have something like this:
+If you want the same layout for all Devise views, except for when the user is editing its data, you could have something like this:
 
 ```ruby
 config.to_prepare do
