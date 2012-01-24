@@ -39,7 +39,7 @@ to alter the permissions requested, add the :scope option.  See [omniauth-facebo
 >       :client_options => {:ssl => {:ca_path => '/etc/ssl/certs'}}
 > ```
 >
-> If your app is running on Heroku (and you have been pulling your hair out for hours), the config section needs to look like this:
+> If your app is running on Heroku or Engine Yard (and you have been pulling your hair out for hours), the config section needs to look like this:
 >
 > ``` ruby
 > config.omniauth :facebook, "APP_ID", "APP_SECRET",
