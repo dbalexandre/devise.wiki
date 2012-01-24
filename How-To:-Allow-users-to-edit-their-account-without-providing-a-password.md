@@ -1,35 +1,20 @@
-**Solution 1:**
+By default, Devise allows users to change their password using the registerable module. But sometimes, developers wants to create other actions that allows the user to change their information without requiring a password. In such cases, the best option is for you to create manually a controller:
 
-1. Create a CRUD interface for your model and grant access to the edit page to each user. See https://gist.github.com/1056194 for an example.
+    class SettingsController < ApplicationController
+      def edit
+        @user = current_user
+      end
 
-**Solution 2:**
-
-1. Create a app/controllers/registrations_controller.rb that inherits from Devise::RegistrationsController.
-
-2. Now let's write our own update action that does not ask for the current password:
-
-```ruby
-class RegistrationsController < Devise::RegistrationsController
-  def update
-    self.resource = resource_class.to_adapter.get!(send(:"current_#{resource_name}").to_key)
-
-    # If the user has filled in any of the password fields, we'll update their password
-    any_passwords = %w(password password_confirmation current_password).any? do |field|
-      params[resource_name][field].present?
+      def update
+        @user = User.find(current_user.id)
+        if @user.update_attributes(params[:user])
+          # Sign in the user by passing validation in case his password changed
+          sign_in @user, :bypass => true
+          redirect_to root_path
+        else
+          render "edit"
+        end
+      end
     end
-    update_method = any_passwords ? :update_with_password : :update_without_password
 
-    if resource.send(update_method, params[resource_name])
-      set_flash_message :notice, :updated if is_navigational_format?
-      sign_in resource_name, resource, :bypass => true
-      respond_with resource, :location => after_update_path_for(resource)
-    else
-      clean_up_passwords(resource)
-      respond_with_navigational(resource){ render_with_scope :edit }
-    end
-  end
-end
-```
-
-3. In config/routes.rb add **:controllers => { :registrations => "registrations" }** to your **devise_for** root.
-
+In the example above, the user will be able to change any information he wants. Including the password, e-mail etc. If, you want users to update all information except the password itself, you can use `update_without_password` provided by Devise and then proceed to implement the views. Remember, Devise models are like any model in your application. If you want to provide custom behavior, just implement new actions and new controllers. Don't try to bend Devise.
