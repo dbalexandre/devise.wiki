@@ -2,7 +2,7 @@ The following migration can be used to add devise required columns to an existin
 
 ```ruby
 class AddDeviseColumnsToUser < ActiveRecord::Migration
-  def self.up
+  def change
     change_table :users do |t|
       # if you already have a email column, you have to comment the below line and add the :encrypted_password column manually (see devise/schema.rb).
       t.database_authenticatable
@@ -11,30 +11,7 @@ class AddDeviseColumnsToUser < ActiveRecord::Migration
       t.rememberable
       t.trackable
       t.token_authenticatable
-    end
-  end
-
-  def self.down
-    # the columns below are manually extracted from devise/schema.rb.
-    change_table :users do |t|
-      t.remove :encrypted_password
-      t.remove :password_salt
-      t.remove :authentication_token
-      t.remove :confirmation_token
-      t.remove :confirmed_at
-      t.remove :confirmation_sent_at
-      t.remove :reset_password_token
-      t.remove :reset_password_sent_at
-      t.remove :remember_token
-      t.remove :remember_created_at
-      t.remove :sign_in_count
-      t.remove :current_sign_in_at
-      t.remove :last_sign_in_at
-      t.remove :current_sign_in_ip
-      t.remove :last_sign_in_ip
-      t.remove :failed_attempts
-      t.remove :unlock_token
-      t.remove :locked_at
+      t.timestamps
     end
   end
 end
@@ -45,3 +22,7 @@ Note: If your existing users table already has a column `email`, then Devise's `
 ```
   t.string :encrypted_password, :null => false, :default => '', :limit => 128
 ```
+
+Devise 2.0 does not provide the migrations helpers, so you can see the list of columns generated automatically by Devise here:
+
+https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0-migration-schema-style
