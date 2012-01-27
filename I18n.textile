@@ -97,6 +97,7 @@ Polish (devise.pl.yml)
 "https://gist.github.com/891279":https://gist.github.com/891279 by "@marioosh":https://github.com/marioosh (works with devise 1.2)
 "https://gist.github.com/1099061":https://gist.github.com/1099061 by "@rogal111":https://github.com/rogal111 (devise 1.4.2)
 "https://gist.github.com/1235911":https://gist.github.com/1235911 by "@saepia":https://github.com/saepia (devise 1.4.6)
+"https://gist.github.com/1685976":https://gist.github.com/1685976 by "@kszksz":https://github.com/kszksz (devise 2.0.0)
 
 Portugal Portuguese (devise.pt-PT.yml)
 "https://gist.github.com/579087":https://gist.github.com/579087 by "@alexreisner":https://github.com/alexreisner
