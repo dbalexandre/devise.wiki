@@ -58,6 +58,8 @@ create_table(TABLE_NAME) do |t|
 
   # Token authenticatable
   # t.string :authentication_token
+
+  t.timestamps
 end
 </pre>
 
