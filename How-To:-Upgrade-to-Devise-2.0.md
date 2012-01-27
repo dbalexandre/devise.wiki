@@ -2,7 +2,7 @@ Devise 2.0 is actually a small release aimed mainly to clean up Devise source co
 
 The difficulty to migrate to Devise 2.0 will depend on when you started developing your application. If you started a long time ago, you will probably need to add or remove columns from your database schema. If recently, you will just need to rename a few configuration options.
 
-**Before upgrading to Devise 2.0, be sure that your application is fine running on Devise 1.5.x.**
+**Before upgrading to Devise 2.0, be sure that your application is fine running on Devise 1.5.x and that you are running on at least Rails 3.1**
 
 Devise 2.0 provides two main features:
 
