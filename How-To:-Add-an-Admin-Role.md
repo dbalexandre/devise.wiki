@@ -48,7 +48,7 @@ Enjoy!
 The easiest way of supporting an admin role is to simply add an attribute that can be used to identify administrators.
 
 ```sh
-$ rails generate migration add_admin_to_user admin:boolean
+$ rails generate migration add_admin_to_users admin:boolean
 ```
 
 Add this to the migration:
