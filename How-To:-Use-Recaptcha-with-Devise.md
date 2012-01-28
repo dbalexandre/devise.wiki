@@ -56,6 +56,7 @@ With OmniAuth:
 ## Alternate implementation
 
 **Warning: I'm not sure I'm any more qualified on this than the OP, but I preferred this setup in my own app.**
+**Note (advice by reader): If the sign-up is by email as primary key, giving an error that the email is already taken (regardless of recaptcha result) means that it could be used for email harvesting. **
 
 The benefit to this method is that we can add any recaptcha errors to the rest of the form errors instead of an either/or scenario as would happen with the controllers listed above.
 
