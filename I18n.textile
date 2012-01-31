@@ -39,6 +39,7 @@ Czech (devise.cs.yml)
 
 Danish (devise.da.yml)
 "https://gist.github.com/638785":https://gist.github.com/638785 by "@jgrau":https://github.com/jgrau
+"https://gist.github.com/1710884":https://gist.github.com/1710884 by "@martinjlowm":https://github.com/martinjlowm (Devise 2.0.0)
 
 Dutch (devise.nl.yml)
 "https://gist.github.com/448125":https://gist.github.com/448125 by "@wilco":https://github.com/wilco
