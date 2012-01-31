@@ -49,6 +49,7 @@ English (default)
 
 Finnish (devise.fi.yml):
 "https://gist.github.com/786127":https://gist.github.com/786127 by "@akonan":https://github.com/akonan
+"https://gist.github.com/1711301":https://gist.github.com/1711301 by "@jarijokinen":https://github.com/jarijokinen (Devise 2.0.0)
 
 French (devise.fr.yml):
 "https://gist.github.com/1153706":https://gist.github.com/1153706 by "@bbenezech":https://github.com/bbenezech
