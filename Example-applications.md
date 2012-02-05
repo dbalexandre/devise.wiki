@@ -1,1 +1,0 @@
-Encryptable: adds support of other authentication mechanisms besides the built-in Bcrypt (the default).
