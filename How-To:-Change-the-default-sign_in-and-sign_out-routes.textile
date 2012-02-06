@@ -2,7 +2,7 @@ When you are using only one role with Devise you may want to change the sign in 
 
 This does not work by default because Devise inspects the URL to find which scope you are accessing. So when it sees "/users/login", it knows the scope is "user", however, when you access "/login", Devise cannot know which scope it should use. Luckily, Devise provides a mechanism to specify a default scope, allowing us to have short URLs.
 
-h2. Steps for Devise 1.1.0 with Rails 3.0.0
+h2. Steps for Rails 3.0.0 forward
 
 All you need to do is to specify in your routes the devise_scope being accessed in that URL:
 
@@ -20,51 +20,23 @@ as :user do
 end
 ```
 
-Finally, you can also pass a block to devise_for:
-
-```ruby
-devise_for :users do
-  get "/login" => "devise/sessions#new"
-end
-```
-
 Similarly for sign_out:
 
 ```ruby
 devise_scope :user do
-  get "/logout" => "devise/sessions#destroy"
+  delete "/logout" => "devise/sessions#destroy"
 end
 ```
 
-Note that when you're overriding the Devise::SessionsController controller, in some cases it's necessary to skip the default session routes and to redefine all this routes manually as follows:
+Note that you can skip all sessions routes and define only your own using the skip option as below:
 
 ```ruby
-  devise_for :users, :controllers => {:sessions => 'custom_devise/sessions'}, :skip => [:sessions] do
-    get 'signin' => 'custom_devise/sessions#new', :as => :new_user_session
-    post 'signin' => 'custom_devise/sessions#create', :as => :user_session
-    get 'signout' => 'custom_devise/sessions#destroy', :as => :destroy_user_session
+  devise_for :users, :skip => [:sessions]
+  as :user do
+    get 'signin' => 'devise/sessions#new', :as => :new_user_session
+    post 'signin' => 'devise/sessions#create', :as => :user_session
+    delete 'signout' => 'devise/sessions#destroy', :as => :destroy_user_session
   end
 ```
 
 This way :authenticate_user! and other helpers will be redirecting the user to the proper custom pages you defined.
-
-h2. Steps for Devise 1.0.6 with Rails 2.3.5
-
-# in <em>config/initializers/devise.rb</em> change use_default_scope and default_scope (lines 81 and 85)
-```ruby
-config.use_default_scope = true
-config.default_scope = :user
-```
-
-#2 in <em>config/routes.rb</em> change devise_for route and add custom routes
-```ruby
-map.devise_for :users, :path_names => { :sign_in => 'login', :sign_out => 'logout' }
-map.new_user_session 'login', :controller => 'sessions', :action => 'new', :conditions => { :method => :get }
-map.user_session 'login', :controller => 'sessions', :action => 'create', :conditions => { :method => :post }
-map.destroy_user_session 'logout', :controller => 'sessions', :action => 'destroy', :conditions => { :method => :get }
-```
-
-Now this gives you already the ability to sign in and sign out through /login and /logout.
-If you use <b>before_filter :authenticate_user!</b> somewhere in your controllers you will see that devise still redirects to <em>/users/login</em>. That is because the path to redirect to is hardcoded in Devise 1.0 due to limitations of Rails 2.3.
-
-To get around this we can take a look at the solution here: [[How To: Redirect to a specific page when the user can not be authenticated]]
