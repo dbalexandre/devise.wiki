@@ -2,7 +2,7 @@ _config/routes.rb_
 
 ```ruby
 devise_for :user do
-    root :to => "welcome#index"
+  root :to => "welcome#index"
 end
 ```
 
