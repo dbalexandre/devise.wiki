@@ -20,7 +20,7 @@ _app/controllers/application_controller.rb_
 
 ```ruby
 def after_sign_in_path_for(resource)
-  	stored_location_for(resource) || welcome_path
+  stored_location_for(resource) || welcome_path
 end
 ```
 
