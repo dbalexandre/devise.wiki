@@ -8,9 +8,9 @@ Here's how to add this functionality to your website, by overriding Devise's `Co
 
 The website may provide a few days to confirm the account and, in the mean time, allow the "pending" user to use all of the website features, as a "service preview"; or it could limit the features scope. This could prove useful for SaaS, for instance. If the confirmation is not performed within a certain time range, the account is disabled somehow.
 
-If you don't want to allow for a "service preview", make sure that `confirm_within` (Devise < 2.0) or `allow_unconfirmed_access_for` (Devise 2.0+) is set to 0 in `config/initializer/devise.rb`. This is to prevent people from signing in. If you manage several scopes with Devise, you may set `confirm_within`/`allow_unconfirmed_access_for` per model, as an option to the `devise` instruction, so you could require admins to confirm their account but allows `2.days` for users.
+If you do want to allow for a "service preview", in `config/initializer/devise.rb`, set `confirm_within` (Devise < 2.0) or `allow_unconfirmed_access_for` (Devise 2.0+) config key to a value like `2.days` or anything suitable for your requirements.
 
-If you do want to allow for a "service preview", set `confirm_within`/`allow_unconfirmed_access_for` to a value like `2.days` or anything suitable for your requirements.
+If you do **not** want to allow for a "service preview", make sure that `confirm_within` or `allow_unconfirmed_access_for` is set to 0 in `config/initializer/devise.rb`. This is to prevent people from signing in. If you manage several scopes with Devise, you may set `confirm_within` or `allow_unconfirmed_access_for` *per model*, as an option to the `devise` instruction. Thus you could require admins to confirm their account, but allows `2.days` free-sign up for users.
 
 ## For Rails 3 & Devise 2.0.0
 
