@@ -1,4 +1,4 @@
-By default, Devise allows users to change their password using the registerable module. But sometimes, developers wants to create other actions that allows the user to change their information without requiring a password. In such cases, the best option is for you to manually create a controller:
+By default, Devise allows users to change their password using the registerable module. But sometimes, developers want to create other actions that allows the user to change their information without requiring a password. In such cases, the best option is for you to manually create a controller:
 
     class SettingsController < ApplicationController
       def edit
