@@ -1,21 +1,24 @@
 # How To: Override confirmations so users can pick their own passwords as part of confirmation activation
 
-Some websites allow to create an account providing only a username/email, dropping the password out. The sign up step is thus reduced to the bare minimum. At sign up time, an activation link is sent by e-mail. Following the link leads to a page where the new user must pick a password, at confirmation time.
+Some websites allow to create an account providing only a username/email, dropping the password out. The sign up step is thus reduced to the bare minimum. At sign up time, an activation/confirmation link is sent by e-mail to the newly registered user. Following the link leads to a page where the new user must pick a password to confirm the account.
 
-The website may provide a few days to confirm the account and allow the "pending" user to use the website features in the mean time, as a "service preview". This could prove useful for SaaS, for instance.
+Here's how to add this functionality to your website, by overriding Devise's `ConfirmationsController`.
 
-Here's how to add this functionality to your website by overriding Devise's confirmations controller.
+## As a service preview
 
-## Before you start
+The website may provide a few days to confirm the account and, in the mean time, allow the "pending" user to use all of the website features, as a "service preview"; or it could limit the features scope. This could prove useful for SaaS, for instance. If the confirmation is not performed within a certain time range, the account is disabled somehow.
 
-If you don't want to allow for a "service preview", make sure that `confirm_within` is set to the default value of 0 in `config/initializer/devise.rb`. Setting your password while confirming doesn't make any sense if people can sign in before they've confirmed in this workflow. If you manage several scopes with Devise, you may set `confirm_within` per model, as an option to the `devise` instruction, so you could require admins to confirm their account but allows `2.days` for users.
+If you don't want to allow for a "service preview", make sure that `confirm_within` (Devise < 2.0) or `allow_unconfirmed_access_for` (Devise 2.0+) is set to 0 in `config/initializer/devise.rb`. This is to prevent people from signing in. If you manage several scopes with Devise, you may set `confirm_within`/`allow_unconfirmed_access_for` per model, as an option to the `devise` instruction, so you could require admins to confirm their account but allows `2.days` for users.
+
+If you do want to allow for a "service preview", set `confirm_within`/`allow_unconfirmed_access_for` to a value like `2.days` or anything suitable for your requirements.
 
 ## For Rails 3 & Devise 2.0.0
 
- To use rails 3 and devise 2.0.0 you must do the same as it was to devise 1.2.x with a few exceptions. 
+To use Rails 3 and Devise 2.0.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
 
-### 1) Change render_with_scope method to render on `ConfirmationsController`
- Devise::Controllers::ScopedViews::render_with_scope was removed on version 2.0.0. One solution is to call render inside your controller passing the path of the view.
+### 1) Change `render_with_scope` method to render on `ConfirmationsController`
+
+`Devise::Controllers::ScopedViews::render_with_scope` was removed in version 2.0.0. One solution is to call `render` inside your controller, passing the path of the view, as usual.
 
 ```ruby
 # app/controllers/confirmations_controller.rb
@@ -84,9 +87,9 @@ class ConfirmationsController < Devise::PasswordsController
 end
 ```
 
-### 2) Change only_if_unconfirmed method on your model
+### 2) Change `only_if_unconfirmed` method on your model
 
- Devise::Models:unless_confirmed method doesn't exist in devise 2.0.0 anymore, instead you should use pending_any_confirmation.
+`Devise::Models:unless_confirmed` method doesn't exist in Devise 2.0.0 anymore. Instead you should use `pending_any_confirmation`.
 
 ```ruby
 def only_if_unconfirmed
