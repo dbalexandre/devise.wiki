@@ -132,5 +132,8 @@ Swedish (devise.sv.yml)
 Turkish (device.tr.yml)
 "https://gist.github.com/1564962":https://gist.github.com/1564962 by "@cihad":https://github.com/cihad
 
+Vietnamese (device.vi.yml)
+"https://gist.github.com/1802699":https://gist.github.com/1802699 by "@stnguyen":https://github.com/stnguyen
+
 Ukrainian (devise.uk.yml)
 "https://gist.github.com/1502781":https://gist.github.com/1502781 by "@kolodiazhnyi":https://github.com/kolodiazhnyi
