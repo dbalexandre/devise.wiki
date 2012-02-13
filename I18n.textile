@@ -61,6 +61,7 @@ German (devise.de.yml)
 "https://gist.github.com/624775":https://gist.github.com/624775 (Du) by "@mrjfk10":https://github.com/mrjfk10
 "https://gist.github.com/960718":https://gist.github.com/960718 (Du auch) by "@punkrats":https://github.com/punkrats
 "https://gist.github.com/1496869":https://gist.github.com/1496869 (Sie) by "@fschwahn":https://github.com/fschwahn (devise 2.0)
+"https://gist.github.com/1820398":https://gist.github.com/1820398 (Du) by "@ding280":https://github.com/ding280 (devise 2.0)
 
 Hungarian (devise.hu.yml)
 "https://gist.github.com/716483":https://gist.github.com/716483 by "@czettnersandor":https://github.com/czettnersandor
