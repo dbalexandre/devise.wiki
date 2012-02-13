@@ -56,3 +56,21 @@ describe "devise valid_password?" do
   end
 end
 ```
+
+## Workaround for empty salt
+
+Encryptable refuses to actually encrypt the password when the salt is not present. It can be deceived by returning an empty string from `User#password_salt` that overrides Rails' `present?` method, like this:
+
+```ruby
+# app/models/user.rb
+EMPTY_SALT = ''
+def EMPTY_SALT.present?
+  # the default implementation returns true only when the
+  # string isn't empty and contains non-whitespace characters.
+  true
+end
+
+def password_salt
+  EMPTY_SALT
+end
+```
