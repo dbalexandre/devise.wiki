@@ -59,18 +59,14 @@ end
 
 ## Workaround for empty salt
 
-Encryptable refuses to actually encrypt the password when the salt is not present. It can be deceived by returning an empty string from `User#password_salt` that overrides Rails' `present?` method, like this:
+Encryptable expects a `password_salt` attribute in the model, else it won't even call the custom encryptor or even cause exceptions:
 
 ```ruby
 # app/models/user.rb
-EMPTY_SALT = ''
-def EMPTY_SALT.present?
-  # the default implementation returns true only when the
-  # string isn't empty and contains non-whitespace characters.
-  true
+def password_salt
+  'no salt'
 end
 
-def password_salt
-  EMPTY_SALT
+def password_salt=(new_salt)
 end
 ```
