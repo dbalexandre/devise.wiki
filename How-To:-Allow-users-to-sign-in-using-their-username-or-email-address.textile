@@ -160,7 +160,7 @@ h3. Overwrite Devise's finder methods in Users
 
      if attributes.size == required_attributes.size
        if attributes.has_key?(:login)
-          login = attributes.delete(:login)
+          login = attributes[:login]
           record = find_record(login)
        else  
          record = where(attributes).first
