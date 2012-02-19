@@ -3,7 +3,7 @@ Some snippets how to test Devise with Cucumber (don't forget to "speed up your t
 h3. Examples and Tutorials
 
 * "Rails 3.2 example app using Devise + RSpec + Cucumber":https://github.com/railsapps/rails3-devise-rspec-cucumber. With a detailed "tutorial":https://github.com/RailsApps/rails3-devise-rspec-cucumber/wiki/Tutorial.
-* "Rails 3.2 example app using Devise + Mongoid + RSpec + Cucumber":https://github.com/RailsApps/rails3-mongoid-devise. With a detailed "tutorial":http://github.com/RailsApps/rails3-mongoid-devise/wiki/Tutorial-%28Walkthrough%29.
+* "Rails 3.2 example app using Devise + Mongoid + RSpec + Cucumber":https://github.com/RailsApps/rails3-mongoid-devise. With a detailed "tutorial":http://github.com/RailsApps/rails3-mongoid-devise/wiki/Tutorial.
 
 h3. Cucumber Testing for "Sign Out"
 
