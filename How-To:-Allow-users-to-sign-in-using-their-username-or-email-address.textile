@@ -61,7 +61,7 @@ Note: This code for Mongoid does some small things differently then the ActiveRe
 
   def self.find_for_database_authentication(conditions)
     login = conditions.delete(:login)
-    self.any_of({ :username => login }, { :email => login }).first
+    self.any_of({ :username =>  /^#{Regexp.escape(login)}$/i }, { :email =>  /^#{Regexp.escape(login)}$/i }).first
   end
 ```
 
@@ -187,8 +187,8 @@ h3. Overwrite Devise's finder methods in Users
 
 ```ruby
   def self.find_record(login)
-    found = where(:username => login).to_a
-    found = where(:email => login).to_a if found.empty?
+    found = where(:username => /^#{Regexp.escape(login)}$/i).first
+    found = where(:email => /^#{Regexp.escape(login)}$/i).first if found.blank?
     found
   end
 ```
