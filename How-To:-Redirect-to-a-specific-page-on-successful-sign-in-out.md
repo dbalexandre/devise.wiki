@@ -6,6 +6,8 @@ devise_for :user do
 end
 ```
 
+If you already have a `root` path, be sure to place it before devise's root path for users; otherwise, even unauthenticated users will redirect to your user root_path.
+
 This does not work with Rails 3.0.7 in production mode. Use this instead:
 
 ```ruby
