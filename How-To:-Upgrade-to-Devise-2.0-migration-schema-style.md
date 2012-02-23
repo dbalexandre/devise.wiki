@@ -60,8 +60,7 @@ create_table(TABLE_NAME) do |t|
   # t.string :authentication_token
 
   ## Invitable
-  # field :invitation_token, :type => String
-
+  # t.string :invitation_token
 
   t.timestamps
 end
@@ -106,4 +105,7 @@ Before Devise 2.0, Devise automatically configured your MongoDB. This is no long
 
   # Token authenticatable
   # field :authentication_token, :type => String
+
+  ## Invitable
+  # field :invitation_token, :type => String
 </pre>
