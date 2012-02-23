@@ -59,6 +59,10 @@ create_table(TABLE_NAME) do |t|
   # Token authenticatable
   # t.string :authentication_token
 
+  ## Invitable
+  # field :invitation_token, :type => String
+
+
   t.timestamps
 end
 </pre>
