@@ -1,24 +1,10 @@
-_config/routes.rb_
+Devise will by default redirect to the root_path. However, if you defined a `user_root_path` for your user model (`admin_root_path` for an admin model and so on), Devise will use it instead:
 
 ```ruby
-devise_for :user do
-  root :to => "welcome#index"
-end
+match '/welcome' => "welcome#index", :as => :user_root
 ```
 
-If you already have a `root` path, be sure to place it before devise's root path for users; otherwise, even unauthenticated users will redirect to your user root_path.
-
-This does not work with Rails 3.0.7 in production mode. Use this instead:
-
-```ruby
-match '/user' => "welcome#index", :as => :user_root
-```
-
-If you are using  a gem that reads to URI for certain processing (like simple-navigation) the new URI will be '/users' even though you are at the '/welcome' URI (highlight is lost in simple-navigation and submenus are not rendered).
-
-So the solution can be achieved with this:
-
-_app/controllers/application_controller.rb_
+If you want more fine grained control, you can simply override `after_sign_in_path_for`:
 
 ```ruby
 def after_sign_in_path_for(resource)
@@ -26,9 +12,7 @@ def after_sign_in_path_for(resource)
 end
 ```
 
-To make the above work, the root path has to be publicly visible!
-
-The resulting URI will be  '/welcome', which can be properly processed.
+To make the above work, the root path obviously needs to be publicly visible!
 
 ### After signing out
 
