@@ -9,7 +9,7 @@ h2. Plataformatec Devise Example
 
 h2. Devise Examples with Tutorials and Templates
 
-These Devise examples provide an example Rails app with a detailed tutorial plus an application template that can be used to create a starter app.
+These Devise examples provide an example Rails app with a detailed tutorial plus an application template that can be used to create a starter app. The application template offers options to install Devise Confirmable and Invitable modules for a starter app.
 
 |_. Author |_. Example App |_. Tutorial |_. App Template |_. Comments |
 | Daniel Kehoe | "Devise, RSpec, Cucumber":https://github.com/railsapps/rails3-devise-rspec-cucumber | "Tutorial":https://github.com/railsapps/rails3-devise-rspec-cucumber/wiki/Tutorial | "App Template":https://github.com/RailsApps/rails3-application-templates  | Rails 3.2, Uses ActiveRecord and SQLite |
