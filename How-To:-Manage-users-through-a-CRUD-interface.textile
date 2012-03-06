@@ -11,7 +11,7 @@ resources :users
 ```
 
 
-In your UserController, you will also need to remove the password key of the params hash if it's blank.
+In your UsersController, you will also need to remove the password key of the params hash if it's blank.
 If not, Devise will fail to validate.
 Add something like that to your update method:
 ```ruby
