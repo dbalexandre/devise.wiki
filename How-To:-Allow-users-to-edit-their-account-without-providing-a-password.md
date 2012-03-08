@@ -17,4 +17,4 @@ By default, Devise allows users to change their password using the registerable 
       end
     end
 
-In the example above, the user will be able to change any information he wants. Including the password, e-mail etc. If you want users to update all information except the password itself, you can use `update_without_password` provided by Devise and then proceed to implement the views. Remember, Devise models are like any model in your application. If you want to provide custom behavior, just implement new actions and new controllers. Don't try to bend Devise.
+In the example above, the user will be able to change any information they want. Including the password, e-mail etc. If you want users to update all information except the password itself, you can use `update_without_password` provided by Devise and then proceed to implement the views. Remember, Devise models are like any model in your application. If you want to provide custom behavior, just implement new actions and new controllers. Don't try to bend Devise.
