@@ -40,3 +40,15 @@ Note that you can skip all sessions routes and define only your own using the sk
 ```
 
 This way :authenticate_user! and other helpers will be redirecting the user to the proper custom pages you defined.
+
+Note that if you are making use of the :sign_out_via configuration option, then the 'signout' action above may cause errors.  You can duplicate the default behavior (which changes from delete to get based on :sign_out_via) by specifying:
+
+```ruby
+  devise_for :users, :skip => [:sessions]
+  as :user do
+    get 'signin' => 'devise/sessions#new', :as => :new_user_session
+    post 'signin' => 'devise/sessions#create', :as => :user_session
+    match 'signout' => 'devise/sessions#destroy', :as => :destroy_user_session,
+      :via => Devise.mappings[:user].sign_out_via
+  end
+```
