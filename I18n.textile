@@ -14,6 +14,9 @@ Brazilian Portuguese (devise.pt-BR.yml)
 "https://gist.github.com/1045501":https://gist.github.com/1045501 by "@danilofavacho":https://github.com/danilofavacho
 "https://gist.github.com/1326333":https://gist.github.com/1326333 for Devise 1.4.7 by "@daniambrosio":https://github.com/daniambrosio
 
+Bulgarian (devise.bg.yml)
+"https://gist.github.com/2021786":https://gist.github.com/2021786 by "@bbatsov":https://github.com/bbatsov
+
 Catalan (devise.ca.yml):
 "https://gist.github.com/1427701":https://gist.github.com/1427701 by "@codegram":https://github.com/codegram and "@jrom":https://github.com/jrom
 
