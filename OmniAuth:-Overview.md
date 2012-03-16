@@ -166,7 +166,9 @@ And that is all you need! After you get your integration working, it's time to w
 If you are using ONLY omniauth authentication, you need to define a route named new_user_session (if not defined, root will be used). Below is an example of such routes (you don't need to include it if you are also using database or other authentication with omniauth):
 
 ``` ruby
-devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" } do
+devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
+
+devise_scope :user do
   get 'sign_in', :to => 'users/sessions#new', :as => :new_user_session
   get 'sign_out', :to => 'users/sessions#destroy', :as => :destroy_user_session
 end
