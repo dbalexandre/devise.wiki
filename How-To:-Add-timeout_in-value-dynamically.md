@@ -1,4 +1,4 @@
-# How to: Add timeout in value dynamically #
+# How To: Add timeout in value dynamically #
 
 ## This feature was added in version 1.5.2 and is not available in older versions of Devise ##
 
