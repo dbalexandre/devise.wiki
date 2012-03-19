@@ -122,6 +122,7 @@ Slovak (devise.sk.yml)
 "https://gist.github.com/1295185":https://gist.github.com/1295185 by "@marospixel":https://github.com/marospixel
 
 Spanish (devise.es.yml)
+"https://gist.github.com/2125911":https://gist.github.com/2125911 by "@ianmurrays":https://github.com/ianmurrays
 "https://gist.github.com/1196295":https://gist.github.com/1196295 (Tu) (for Devise 1.4.4)
 "https://gist.github.com/1133929":https://gist.github.com/1133929 (Tu) (for Devise 1.4.2) by "@willywg":https://gist.github.com/willywg
 "https://gist.github.com/1111315":https://gist.github.com/1111315 (Tu) by "@scambra":https://github.com/scambra
