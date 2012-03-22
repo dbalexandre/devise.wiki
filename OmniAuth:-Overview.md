@@ -95,7 +95,7 @@ devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_call
 Now we just add the file "app/controllers/users/omniauth_callbacks_controller.rb":
 
 ``` ruby
-class User::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
 end
 ```
 
