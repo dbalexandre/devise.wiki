@@ -7,15 +7,12 @@ Here's how you can introduce confirmable to users while also marking existing us
 First, make sure that you've created a migration to add the proper columns:
 
     class AddConfirmableToUsers < ActiveRecord::Migration
-      def self.up
-        change_table(:users) do |t|
-          t.confirmable
-        end
+      def change
+        add_column :users, :confirmation_token, :string
+        add_column :users, :confirmed_at, :datetime
+        add_column :users, :confirmation_sent_at, :datetime
+        # add_column :users, :unconfirmed_email, :string # Only if using reconfirmable
         add_index :users, :confirmation_token, :unique => true
-      end
- 
-      def self.down
-        remove_column :users, :confirmable
       end
     end
 
