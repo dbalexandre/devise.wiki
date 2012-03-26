@@ -97,6 +97,27 @@ def only_if_unconfirmed
 end
 ```
 
+### 3) Lists the database fields explicitly for your migrations
+
+Since Devise 2.0, it no longer includes helpers for your migrations. Instead, it simply lists the database fields explicitly  .
+
+```ruby
+class AddUserConfirmable < ActiveRecord::Migration
+  def self.up
+    add_column :users, :confirmation_token, :string
+    add_column :users, :confirmed_at, :datetime
+    add_column :users, :confirmation_sent_at, :datetime
+    add_index :users, :confirmation_token, :unique => true
+
+    User.update_all({:confirmed_at => DateTime.now, :confirmation_token => "Grandfathered Account", :confirmation_sent_at => DateTime.now})
+  end
+
+  def self.down
+    remove_column :users, [:confirmed_at, :confirmation_token, :confirmation_sent_at]
+  end
+end
+```
+
 ## For Rails 3 & Devise 1.2x
 
 ### 1) Override `ConfirmationsController`
