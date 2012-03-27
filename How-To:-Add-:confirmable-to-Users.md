@@ -20,6 +20,10 @@ Next, add `:registerable` and `:confirmable` to the User model:
 
     devise :registerable, :confirmable
 
+If not using reconfirmable, change the configuration in config/intializers/devise.rb
+
+    config.reconfirmable = false
+
 To confirm all existing user accounts, load up a Rails console:
 
     rails console production
