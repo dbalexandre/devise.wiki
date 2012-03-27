@@ -1,7 +1,7 @@
 1.Make your app render Apple iOS templates for iOS devices like iPhone, iPad, iPod Touch, etc.
 In the Rails `app/controllers/application_controller.rb` add this code:
 
-````ruby
+```ruby
   before_filter :adjust_format_for_iphone
   private
     def adjust_format_for_iphone    
@@ -33,5 +33,6 @@ This code has to correspond to your format (ie: :to_ios, :to_ipad, :to_mobile)
 
 5.Add your format to config/initilaizers/mime_types.rb
 
-```Mime::Type.register_alias "text/html", :ios
+```ruby
+Mime::Type.register_alias "text/html", :ios
 ```
