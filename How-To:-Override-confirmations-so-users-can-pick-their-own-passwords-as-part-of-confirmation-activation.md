@@ -107,6 +107,7 @@ class AddUserConfirmable < ActiveRecord::Migration
     add_column :users, :confirmation_token, :string
     add_column :users, :confirmed_at, :datetime
     add_column :users, :confirmation_sent_at, :datetime
+    # add_column :users, :unconfirmed_email, :string # Only if using reconfirmable
     add_index :users, :confirmation_token, :unique => true
 
     User.update_all({:confirmed_at => DateTime.now, :confirmation_token => "Grandfathered Account", :confirmation_sent_at => DateTime.now})
@@ -117,6 +118,11 @@ class AddUserConfirmable < ActiveRecord::Migration
   end
 end
 ```
+
+### 4) Update `config/intializers/devise.rb`
+If not using reconfirmable, update the configuration in `config/intializers/devise.rb`
+
+    config.reconfirmable = false
 
 ## For Rails 3 & Devise 1.2x
 
