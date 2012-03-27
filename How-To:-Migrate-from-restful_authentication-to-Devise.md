@@ -24,7 +24,7 @@ In **config/initializers/devise.rb**, configure as below
 
 We are setting **empty pepper** and **stretches to 1**. This is how restful authentication works. It does not use stretches or pepper (by default).
 
-( Note: Your may find REST_AUTH_SITE_KEY in config/initializers/site_keys.rb )
+( Note: You may find REST_AUTH_SITE_KEY in config/initializers/site_keys.rb )
 
 In other case if You did set the REST_AUTH_SITE_KEY , then configure as below
 
