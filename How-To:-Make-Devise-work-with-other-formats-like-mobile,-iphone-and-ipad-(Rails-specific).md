@@ -9,7 +9,7 @@ In the Rails `app/controllers/application_controller.rb` add this code:
     end
     
     def ios_user_agent?
-        request.env["HTTP_USER_AGENT"] and request.env["HTTP_USER_AGENT"][/(Mobile\/.+Safari)/]
+        request.env["HTTP_USER_AGENT"] && request.env["HTTP_USER_AGENT"][/(Mobile\/.+Safari)/]
     end
 ```
 
