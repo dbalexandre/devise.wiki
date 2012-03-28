@@ -16,7 +16,7 @@ module Devise
 end
 ```
 
-The above will authenticate using non-salted MD5-hashed passwords (a terrible idea, but such are legacy apps). You can then set this as your encryptor in `config/initializers/devise.rb`:
+You can then set this as your encryptor in `config/initializers/devise.rb`:
 
 ```ruby
 config.encryptor = :md5
