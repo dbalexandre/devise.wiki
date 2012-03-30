@@ -14,7 +14,7 @@ h3. Create a username field in the @users@ table
 ```
 # Modify the @User@ model and add username, email, password, password confirmation and remember me to attr_accessible
 ```ruby
-   attr_accessible :login, :username, :email, :password, :password_confirmation, :remember_me
+   attr_accessible :username, :email, :password, :password_confirmation, :remember_me
 ```
 
 h3. Create a login virtual attribute in Users
