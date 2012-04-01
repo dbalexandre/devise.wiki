@@ -36,7 +36,7 @@ class ApplicationController < ActionController::Base
 
   def create_guest_user
     u = User.create(:name => "guest", :email => "guest_#{Time.now.to_i}#{rand(99)}@email_address.com")
-    u.save(false)
+    u.save(:validate => false)
     u
   end
 
