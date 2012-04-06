@@ -30,9 +30,6 @@ To confirm all existing user accounts, load up a Rails console:
 
 Iterate through each user and set their `confirmed_at` attribute equal to the current time, then save the user:
 
-    User.all.each do |u|
-        u.confirmed_at = Time.now.utc
-        u.save
-    end
+    User.update_all ["confirmed_at = ?", Time.now]
 
 All existing user accounts should be able to login after this.
