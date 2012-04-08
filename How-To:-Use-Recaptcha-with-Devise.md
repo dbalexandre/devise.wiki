@@ -87,3 +87,8 @@ end
 ```
 
 The `flash.delete :recaptcha_error` gets rid of the default error from the recaptcha gem, which in my case kept appearing as "incorrect-captcha-sol".
+
+For Devise 2.x change
+```respond_with_navigational(resource) { render_with_scope :new }```
+into
+```respond_with_navigational(resource) { render :new }```
