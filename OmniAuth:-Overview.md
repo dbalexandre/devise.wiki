@@ -260,6 +260,8 @@ This code allows all users of Google Mail and Google Apps (i.e. with a domain na
 
 ## Google Apps
 
+Add OmniAuth Google Apps to your Gemfile:
+
 ``` ruby
 gem 'omniauth-google-apps'
 ```
