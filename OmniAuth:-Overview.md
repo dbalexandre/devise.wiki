@@ -260,7 +260,9 @@ This code allows all users of Google Mail and Google Apps (i.e. with a domain na
 
 ## Google Apps
 
-NOTE: As of today, 24th November 2011, it seems there isn't a gem that supports Google Apps on OmniAuth 1.0. When it is available, this tutorial should be updated to include the required gems in Gemfile.
+``` ruby
+gem 'omniauth-google-apps'
+```
 
 Devise initializer:
 
