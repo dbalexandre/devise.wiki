@@ -84,6 +84,9 @@ Italian (devise.it.yml)
 Japanese (devise.ja.yml)
 "https://gist.github.com/606476":https://gist.github.com/606476 by "@yhara":https://github.com/yhara
 
+Korean (devise.ko.yml)
+"https://gist.github.com/2375422":https://gist.github.com/2375422 by "@ruseel":https://github.com/ruseel
+
 Latvian (devise.lv.yml):
 "https://gist.github.com/1226317":https://gist.github.com/1226317 by "@mak-it":https://github.com/mak-it
 
