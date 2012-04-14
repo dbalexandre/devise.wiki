@@ -1,7 +1,7 @@
 Devise will by default redirect to the root_path. However, if you defined a `user_root_path` for your user model (`admin_root_path` for an admin model and so on), Devise will use it instead:
 
 ```ruby
-match '/welcome' => "welcome#index", :as => :user_root
+match '/welcome' => "welcome#index", as: :user_root
 ```
 
 If you want more fine grained control, you can simply override `after_sign_in_path_for`:
@@ -17,10 +17,10 @@ If what you really want is to change the way `/` redirects for logged-in vs. una
 
 ```ruby
   authenticated :user do
-    root :to => 'welcome#index'
+    root to: 'welcome#index'
   end
 
-  root :to => 'landing#index'
+  root to: 'landing#index'
 ```
 
 ### After signing out
