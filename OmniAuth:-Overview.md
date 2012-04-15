@@ -269,7 +269,7 @@ gem 'omniauth-google-apps'
 Devise initializer:
 
 ``` ruby
-config.omniauth :google_apps, OpenID::Store::Filesystem.new('/tmp'), :domain => 'gmail.com'
+config.omniauth :google_apps, :store => OpenID::Store::Filesystem.new('/tmp'), :domain => 'gmail.com'
 ```
 
 User Model:
