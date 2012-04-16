@@ -40,6 +40,9 @@ h3. Miscellaneous
 
 h3. External authentication integration
 
+*devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
+"https://github.com/ringe/devise-browserid/":devise-browserid
+
 *facebook_connectable* - Adds support for Facebook Connect authentication, and optionally fetching user info from Facebook in the same step.
 "http://github.com/grimen/devise_facebook_connectable":http://github.com/grimen/devise_facebook_connectable
 
