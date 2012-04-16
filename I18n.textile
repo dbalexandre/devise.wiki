@@ -50,6 +50,9 @@ Dutch (devise.nl.yml)
 English (default)
 "https://github.com/plataformatec/devise/blob/master/config/locales/en.yml":https://github.com/plataformatec/devise/blob/master/config/locales/en.yml
 
+Estonian (devise.et.yml)
+"https://gist.github.com/2397606":https://gist.github.com/2397606 by "@borgand":https://github.com/borgand
+
 Finnish (devise.fi.yml):
 "https://gist.github.com/786127":https://gist.github.com/786127 by "@akonan":https://github.com/akonan
 "https://gist.github.com/1711301":https://gist.github.com/1711301 by "@jarijokinen":https://github.com/jarijokinen (Devise 2.0.0)
