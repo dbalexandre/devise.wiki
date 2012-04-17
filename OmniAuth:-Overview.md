@@ -276,9 +276,10 @@ User Model:
 
 ``` ruby
 def self.find_for_googleapps_oauth(access_token, signed_in_resource=nil)
-  data = access_token['user_info']
-  if user = User.where(:email => data['email']).first
-    user
+  data = access_token['info']
+  user = User.where(:email => data['email']).first
+  unless user.empty? 
+    return user
   else #create a user with stub pwd
     User.create!(:email => data['email'], :password => Devise.friendly_token[0,20])
   end
