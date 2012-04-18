@@ -18,3 +18,5 @@ By default, Devise allows users to change their password using the registerable 
     end
 
 And then proceed to implement the views. Remember, Devise models are like any model in your application. If you want to provide custom behavior, just implement new actions and new controllers. Don't try to bend Devise.
+
+TODO: How to use a "confirm_password" field to force user to enter old password before updating with the new one
