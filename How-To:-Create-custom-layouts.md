@@ -44,9 +44,9 @@ You can also set the layout for specific Devise controllers using a callback in 
 This allows for layouts to be specified on a per-controller basis. If, for example, you want a specific layout assigned to `Devise::SessionsController` views:
 
 ```ruby
-config.to_prepare { 
+config.to_prepare do
   Devise::SessionsController.layout "layout_for_sessions_controller" 
-} 
+end
 ```
 
 Or to configure the email layout:
