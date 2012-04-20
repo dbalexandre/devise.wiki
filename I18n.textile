@@ -62,6 +62,7 @@ Finnish (devise.fi.yml):
 "https://gist.github.com/1711301":https://gist.github.com/1711301 by "@jarijokinen":https://github.com/jarijokinen (Devise 2.0.0)
 
 French (devise.fr.yml):
+"https://gist.github.com/2427349":https://gist.github.com/2427349 by "@simonc":https://github.com/simonc (Devise >= 2.0.0)
 "https://gist.github.com/1153706":https://gist.github.com/1153706 by "@bbenezech":https://github.com/bbenezech
 "https://gist.github.com/379988":https://gist.github.com/379988 by "@tadatoshi":https://github.com/tadatoshi
 "https://gist.github.com/871074":https://gist.github.com/871074 by "@jujudellago":https://github.com/jujudellago (update for translated-views devise-1.1.2)
