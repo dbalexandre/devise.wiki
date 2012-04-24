@@ -1,1 +1,1 @@
-Here is a blog post with some quick code snippets and a link to a quick example app on github. [[http://zyphmartin.com/blog/manage-users-with-devise-and-cancan]]
+Here is a blog post with some quick code snippets and a link to a quick example app on github : [http://zyphdesignco.com/blog/manage-users-with-devise-and-cancan](http://zyphdesignco.com/blog/manage-users-with-devise-and-cancan).
