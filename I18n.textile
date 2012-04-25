@@ -106,6 +106,7 @@ Malaysian (devise.my.yml):
 
 Norwegian Bokmål (devise.nb.yml):
 "https://gist.github.com/902531":https://gist.github.com/902531 by "@bonkowski":https://github.com/bonkowski and "@kjbekkelund":https://github.com/kjbekkelund
+"https://gist.github.com/2492889":https://gist.github.com/2492889 by "@henningjensen":https://github.com/henningjensen (devise 2.0)
 
 Persian (devise.fa.yml)
 "https://gist.github.com/939048":https://gist.github.com/939048 by "@ryco":https://github.com/ryco
