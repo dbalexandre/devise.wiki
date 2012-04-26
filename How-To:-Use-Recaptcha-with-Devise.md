@@ -44,7 +44,8 @@ With OmniAuth:
           build_resource
           clean_up_passwords(resource)
           flash[:alert] = "There was an error with the recaptcha code below. Please re-enter the code."
-          render_with_scope :new
+          #use render :new for 2.x version of devise
+          render_with_scope :new 
         end
       else
         super
