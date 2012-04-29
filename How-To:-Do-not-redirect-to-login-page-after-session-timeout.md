@@ -11,7 +11,7 @@ config.warden do |manager|
 end
 ```
 
-And `CustomFailureApp`:
+And in `lib/custom_failure_app.rb`:
 
 ```ruby
 class CustomFailureApp < Devise::FailureApp
@@ -25,3 +25,5 @@ class CustomFailureApp < Devise::FailureApp
   end
 end
 ```
+
+If you're getting an uninitialized constant CustomFailureApp error, after you've put the CustomFailureApp class under your /lib directory, make sure to autoload your lib files in your application.rb file
