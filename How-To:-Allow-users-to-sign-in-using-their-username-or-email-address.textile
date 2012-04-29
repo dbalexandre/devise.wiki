@@ -67,7 +67,7 @@ Note: This code for Mongoid does some small things differently then the ActiveRe
 
 * *For MongoMapper:*
 ```ruby
-  def self.find_for_database_authentication(conditions)
+  def self.find_first_by_auth_conditions(conditions)
     login = conditions.delete(:login).downcase
     where('$or' => [{:username => login}, {:email => login}]).first
   end
