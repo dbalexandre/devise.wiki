@@ -19,7 +19,8 @@ require "omniauth-facebook"
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
 ```
 
-to alter the permissions requested, add the :scope option.  See [omniauth-facebook wiki](https://github.com/mkdynamic/omniauth-facebook),
+to alter the permissions requested, add the :scope option.  See [omniauth-facebook wiki](https://github.com/mkdynamic/omniauth-facebook).
+
 
 > If for some reason Devise cannot load your strategy class, you can set it explicitly with the `:strategy_class` option:
 >
@@ -55,6 +56,8 @@ After configuring your strategy, you need to make your model (e.g. app/models/us
 ``` ruby
 devise :omniauthable
 ```
+
+_Note: If you're running a rails server, you'll need to restart it to recognize the change in the Devise Initializer or adding :omniauthable to your User model will create an error_
 
 Currently, Devise only allows you to make one model omniauthable. After making a model named `User` omniauthable and if "devise_for :users" was already added to your config/routes.rb, Devise will create the following url methods:
 
