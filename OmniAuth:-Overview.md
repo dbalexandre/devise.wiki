@@ -234,6 +234,8 @@ Next create a file in app/controllers/users/omniauth_callbacks_controller.rb and
 
 ``` ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+  skip_before_filter :verify_authenticity_token, :only => [:google]
+
   def google
     @user = User.find_for_open_id(request.env["omniauth.auth"], current_user)
 
@@ -247,6 +249,8 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   end
 end
 ```
+
+Skip :verify_authenticity_token to make sure your session doesn't get reset when the token verification fails.  The OpenID server never sends it.
 
 You'll also need to change the routing in routes.rb to:
 
