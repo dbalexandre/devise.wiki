@@ -6,3 +6,7 @@
 
 If you're using encryptable on your models, you will now have to include `devise-encryptable` on your gemfile.
 
+## Deprecations added on 2.0 are now removed ##
+
+If you run your application with Devise 2.0 and have solved all the deprecations, you're good to go with Devise 2.1
+
