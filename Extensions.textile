@@ -13,7 +13,7 @@ h3. ORM Support
 h3. Encryption Support
 
 *devise-encryptable* - adds support of other authentication mechanisms besides the built-in Bcrypt (the default).
-"https://github.com/plataformatec/devise-encryptable"
+"https://github.com/plataformatec/devise-encryptable":https://github.com/plataformatec/devise-encryptable
 
 *devise_aes_encryptable* - AES-256 Reversible Encryption
 "http://github.com/chicks/devise_aes_encryptable":http://github.com/chicks/devise_aes_encryptable
