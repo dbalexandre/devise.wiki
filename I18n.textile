@@ -6,6 +6,9 @@ Alternatively, an effort to homogenize translations for devise is being made her
 2. Setting default locale (config/application.rb)
 ```config.i18n.default_locale = :sv```
 
+Arabic (devise.ar.yml)
+"https://gist.github.com/2686633":https://gist.github.com/2686633 by "@tactius":https://github.com/tactius
+
 Brazilian Portuguese (devise.pt-BR.yml)
 "https://gist.github.com/924555":https://gist.github.com/924555 by "@mateusg":https://github.com/mateusg
 "https://gist.github.com/766771":https://gist.github.com/766771 by "@phstc":https://github.com/phstc
