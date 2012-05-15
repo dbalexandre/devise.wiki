@@ -7,7 +7,7 @@ end
 ```
 However, as we're only using session, closing the browser will be enough to sign out.
 
-To enforce rememberable usage, you can add this function call to your omniauth callback controller (when `@user` is the resource):
+You may also notice that rememberable doesn't work because we don't send the rememberable check_in on login. To enforce rememberable usage, you can add this function call to your omniauth callback controller (when `@user` is the resource):
 
 ```ruby
 remember_me(@user)
