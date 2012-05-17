@@ -1,4 +1,37 @@
-When working with a legacy database where a non-supported password encryption method is used, you can write your own custom encryptor:
+When working with a legacy database where a non-supported password encryption method is used, you can write your own custom encryptor.
+
+## Devise version 2.1 and up
+
+You have to add the [devise-encryptable](https://github.com/plataformatec/devise-encryptable) in addition to the devise gem.
+
+```ruby
+# Gemfile
+gem 'devise-encryptable'
+```
+
+Implement your own encryptor.
+
+```ruby
+# lib/devise/encryptors/md5.rb
+require 'digest/md5'
+
+module Devise
+  module Encryptable
+    module Encryptors
+      class Md5 < Base
+        def self.digest(password, stretches, salt, pepper)
+          str = [password, salt].flatten.compact.join
+          Digest::MD5.hexdigest(str)
+        end
+      end
+    end
+  end
+end
+```
+
+## Devise versions prior to 2.1
+
+Implement your own encryptor.
 
 ```ruby
 # lib/devise/encryptors/md5.rb
