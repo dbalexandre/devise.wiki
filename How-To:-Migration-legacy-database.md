@@ -3,7 +3,7 @@ migrate a legacy user database to devise, which is using password MD5 hexdigest 
 ```ruby
 module Devise
   module Models
-    module DatabaseAuthenticatable      
+    DatabaseAuthenticatable.class_eval do      
       def valid_password_with_legacy?(password)
         if self.legacy_password_hash.present?
           if ::Digest::MD5.hexdigest(password).upcase == self.legacy_password_hash
@@ -22,7 +22,7 @@ module Devise
       alias_method_chain :valid_password?, :legacy
     end
 
-    module Recoverable
+    Recoverable.class_eval do
       def reset_password_with_legacy!(new_password, new_password_confirmation)
         self.legacy_password_hash = nil
         reset_password_without_legacy!(new_password, new_password_confirmation)
