@@ -36,7 +36,7 @@ end
 
 ***
 
-Josevalim suggested a much better solution ([issue #1858](https://github.com/plataformatec/devise/issues/1858)) is to override valid_password? and reset_password? and use 'super' in your devise model
+Josevalim suggested a much better solution in ([issue #1858](https://github.com/plataformatec/devise/issues/1858)), just override valid_password? and reset_password? and use 'super' in your devise model
 
 ```ruby
     class User
