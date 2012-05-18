@@ -33,3 +33,31 @@ module Devise
   end
 end
 ```
+
+***
+
+Josevalim suggested a much better solution ([issue #1858](https://github.com/plataformatec/devise/issues/1858)) is to override valid_password? and reset_password? and use 'super' in your devise model
+
+```ruby
+    class User
+      def valid_password?(password)
+        if self.legacy_password_hash.present?
+          if ::Digest::MD5.hexdigest(password).upcase == self.legacy_password_hash
+            self.password = password
+            self.legacy_password_hash = nil
+            self.save!
+            true
+          else
+            false
+          end
+        else
+          super
+        end
+      end
+
+      def reset_password!(*args)
+        self.legacy_password_hash = nil
+        super
+      end
+    end
+```
