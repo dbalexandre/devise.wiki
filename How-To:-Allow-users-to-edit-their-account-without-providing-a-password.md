@@ -18,3 +18,9 @@ By default, Devise allows users to change their password using the registerable 
     end
 ```
 In the example above, the user will be able to change any information they want. Including the password, e-mail etc. If you want users to update all information except the password itself, you can use `update_without_password` provided by Devise and then proceed to implement the views. Remember, Devise models are like any model in your application. If you want to provide custom behavior, just implement new actions and new controllers. Don't try to bend Devise.
+
+### Using with Apotomo
+
+Add the following line in your [Apotomo](https://github.com/apotonick/apotomo) widget class:
+
+    include Devise::Controllers::Helpers
