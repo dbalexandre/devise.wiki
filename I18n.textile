@@ -84,7 +84,7 @@ Hebrew (devise.he.yml)
 "https://gist.github.com/503804":https://gist.github.com/503804, by "@shmichael":https://github.com/shmichael (devise 1.0.8)
 
 Icelandic (devise.is.yml)
-"https://gist.github.com/856333":https://gist.github.com/856333, by "@sozialhelden":https://github.com/sozialhelden
+See "devise-i18n":https://github.com/tigrish/devise-i18n
 
 Indonesian (devise.id.yml)
 "https://gist.github.com/754652":https://gist.github.com/754652, by "@yulrizka":https://github.com/yulrizka
