@@ -20,6 +20,7 @@ The <code>:method => :delete</code> part is optional.  If you use it, you will n
   # The default HTTP method used to sign out a resource. Default is :get.
   config.sign_out_via = :delete
 ```
+
 and make sure you specify <code>:delete</code> on _all_ your sign_out links.  Next come the sign_up links.  Again, these can be substituted with something else useful if the user is already signed in:
 
 ```erb
