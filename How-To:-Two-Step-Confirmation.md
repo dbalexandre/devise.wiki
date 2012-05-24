@@ -1,4 +1,4 @@
-Sometimes, you want a "gradual engagement" feature where a visitor signs up using only their email address. Or maybe their account is setup when they contact the business and a signup invitation is sent to them via email. Whatever the logic, the visitor completes their account at a later date.
+Sometimes, you want a "gradual engagement" feature where a visitor signs up using only their email address. Or maybe their account is setup when they contact the business and a signup invitation is sent to them via email. Whatever the logic, the visitor completes their sign up at a later date.
 
 The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). This page combines Claudio's example code with code from the comments and updates it for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**
 
@@ -50,7 +50,7 @@ We need a convenient way to test that :password_confirmation matches :password a
 
 ### 4. Overwrite the Devise confirmations controller's #show
 
-Create a new controller app/controllers/confirmations.rb to overwrite Devise's #show. If the user is already confirmed, they are only confirming a change in email address so call super. And do you remember calling #confirm_path in the #show view? The #confirm method will be called when the user submits the form. But we'll only confirm the user if :password matches :password_confirmation, otherwise re-render the #show view so the user can try again. (In the #show 
+Create a new controller app/controllers/confirmations.rb to overwrite Devise's #show. If the user is already confirmed, they are only confirming a change in email address so call super. And do you remember calling #confirm_path in the #show view? The #confirm method will be called when the user submits the form. But we'll only confirm the user if :password matches :password_confirmation, otherwise re-render the #show view so the user can try again.
 
     class ConfirmationsController < Devise::ConfirmationsController
       def show
@@ -72,7 +72,7 @@ Create a new controller app/controllers/confirmations.rb to overwrite Devise's #
 
 ### 5. Tell Devise to use the new controller
 
-Finally, tell Devise about the new controller. For Devise 2, we have to pass the scope block to #devise_scope. (Notice the pluralized resource name in the #devise_for method call and the singular resource name in the #devise_scope method call):
+Finally, tell Devise about the new controller. (Notice the pluralized resource name in the #devise_for method call and the singular resource name in the #devise_scope method call):
 
     devise_for :users, :controllers => {:sessions => 'sessions', :confirmations => 'confirmations'}
 
@@ -82,7 +82,7 @@ Finally, tell Devise about the new controller. For Devise 2, we have to pass the
 
 ## Examples for multiple resources
 
-Here's an example for multiple resources, which is why we use `resource` and `resource_name` and `resource_class` in the confirmations controller. We use named routes so Devise can detect the different resource scopes yet use the same controller.
+Here's an example for multiple resources, which is why we use `resource` and `resource_name` and `resource_class` in the confirmations controller. We use named routes so Devise can detect the different resource scopes and use the same confirmations controller.
 
 First, the routes:
 
@@ -91,13 +91,13 @@ First, the routes:
     devise_for :supervisors, :controllers => {:confirmations => 'confirmations'}
 
     devise_scope :client do
-      match "/client/confirm" => "confirmations#confirm", :as => :client_confirm
+      put "/client/confirm" => "confirmations#confirm", :as => :client_confirm
     end
     devise_scope :admin do
-      match "/admin/confirm" => "confirmations#confirm", :as => :admin_confirm
+      put "/admin/confirm" => "confirmations#confirm", :as => :admin_confirm
     end
     devise_scope :supervisor do
-      match "/supervisor/confirm" => "confirmations#confirm", :as => :supervisor_confirm
+      put "/supervisor/confirm" => "confirmations#confirm", :as => :supervisor_confirm
     end
 
 Next, the #show view (we just change the confirm_path helper call):
