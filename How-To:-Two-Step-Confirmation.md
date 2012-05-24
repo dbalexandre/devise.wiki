@@ -1,6 +1,6 @@
 Sometimes, you want a "gradual engagement" feature where a visitor signs up using only their email address. Or maybe their account is setup when they contact the business and a signup invitation is sent to them via email. Whatever the logic, the visitor completes their account at a later date.
 
-The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). Claudio's post deals with Devise < 2.0 whereas this deals with Devise ~> 2.0.
+The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). This page combines Claudio's example code with code from the comments and updates it for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**
 
 If you use multiple resources (like :clients and :admins) there is an example at the bottom of this page.
 
@@ -80,13 +80,13 @@ Finally, tell Devise about the new controller. For Devise 2, we have to pass the
       put "/confirm" => "confirmations#confirm"
     end
 
-### Examples for multiple resources
+## Examples for multiple resources
 
 Here's an example for multiple resources, which is why we use `resource` and `resource_name` and `resource_class` in the confirmations controller. We use named routes so Devise can detect the different resource scopes yet use the same controller.
 
 First, the routes:
 
-    devise_for :users,       :controllers => {:confirmations => 'confirmations'}
+    devise_for :clients,     :controllers => {:confirmations => 'confirmations'}
     devise_for :admins,      :controllers => {:confirmations => 'confirmations'}
     devise_for :supervisors, :controllers => {:confirmations => 'confirmations'}
 
@@ -97,7 +97,7 @@ First, the routes:
       match "/admin/confirm" => "confirmations#confirm", :as => :admin_confirm
     end
     devise_scope :supervisor do
-      match "/super_user/confirm" => "confirmations#confirm", :as => :supervisor_confirm
+      match "/supervisor/confirm" => "confirmations#confirm", :as => :supervisor_confirm
     end
 
 Next, the #show view (we just change the confirm_path helper call):
