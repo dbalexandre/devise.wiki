@@ -25,7 +25,7 @@ There are many "how-to" articles that have been contributed by the community. He
 * [How To: Controllers and Views tests with Rails 3 (and rspec)](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-and-Views-tests-with-Rails-3-(and-rspec\))
 * [How To: Use HTTP Authentication](https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Basic-Authentication)
 * [How To: How to add devise required columns to an existing users table](https://github.com/plataformatec/devise/wiki/How-To:-change-an-already-existing-table-to-add-devise-required-columns)
-* [How To: How to allow user to signup providing email address only](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/)
+* [How To: Two Step Confirmation](https://github.com/plataformatec/devise/wiki/How-To:-Two-Step-Confirmation)
 * ...and LOTS [more](http://github.com/plataformatec/devise/wiki/_pages)...!
 
 You can view all of the available "how-to" articles here: [[http://github.com/plataformatec/devise/wiki/_pages]]
