@@ -7,3 +7,7 @@ If you run your application with Devise 2.0 and have solved all the deprecations
 ## Encryptable now is in a gem ##
 
 If you're using encryptable on your models, you will now have to include `devise-encryptable` on your gemfile.
+
+## Sign out through JSON or XML format now returns a contentless header ##
+
+Now the `sign_out` through JSON or XML returns a contentless response instead of an empty response.
