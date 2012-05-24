@@ -10,4 +10,4 @@ If you're using encryptable on your models, you will now have to include `devise
 
 ## Sign out through JSON or XML format now returns a contentless header ##
 
-Now the `sign_out` through JSON or XML returns a contentless response instead of an empty response.
+Now the `sign_out` through JSON or XML returns a contentless response instead of a response with an empty body.
