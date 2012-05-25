@@ -1,6 +1,6 @@
 Sometimes, you want a "gradual engagement" feature where a visitor signs up using only their email address. Or maybe their account is setup when they contact the business and a signup invitation is sent to them via email. Whatever the logic, the visitor completes their sign up at a later date.
 
-The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). This page combines Claudio's example code with code from the comments and updates it for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**
+The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). This page combines Claudio's example code with the code in the comments section of his post and updates everything for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**
 
 If you use multiple resources (like :clients and :admins) there is an example at the bottom of this page.
 
@@ -91,13 +91,13 @@ First, the routes:
     devise_for :supervisors, :controllers => {:confirmations => 'confirmations'}
 
     devise_scope :client do
-      put "/client/confirm" => "confirmations#confirm", :as => :client_confirm
+      put "/clients/confirm" => "confirmations#confirm", :as => :client_confirm
     end
     devise_scope :admin do
-      put "/admin/confirm" => "confirmations#confirm", :as => :admin_confirm
+      put "/admins/confirm" => "confirmations#confirm", :as => :admin_confirm
     end
     devise_scope :supervisor do
-      put "/supervisor/confirm" => "confirmations#confirm", :as => :supervisor_confirm
+      put "/supervisors/confirm" => "confirmations#confirm", :as => :supervisor_confirm
     end
 
 Next, the #show view (we just change the confirm_path helper call):
