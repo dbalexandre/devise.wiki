@@ -41,10 +41,13 @@ Then, override the following methods in your model (User.rb):
   end
 ```
 
-You will need to create an entry for :not_approved in the i18n file, located at `config/locales/devise.##.yml`:
+You will need to create an entry for `:not_approved` and `:signed_up_but_not_approved` in the i18n file, located at `config/locales/devise.##.yml`:
 
 ```ruby
   devise:
+    registrations:
+      user:
+        signed_up_but_not_approved: 'You have signed up successfully but your account has not been approved by your administrator yet'
     failure:
       not_approved: 'Your account has not been approved by your administrator yet.'
 ```
