@@ -1,8 +1,10 @@
 # How to upgrade to Devise 2.1
 
+We're supposing that you are currently using Devise 2.0, if not, before doing any of the tips below, [upgrade your app to Devise 2.0](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0)
+
 ### Deprecations added on 2.0 are now removed
 
-If you run your application with Devise 2.0 and have solved all the deprecations, you're good to go with Devise 2.1. If you are not on Devise 2.0, migrate first to 2.0 before running on 2.1.
+If you run your application with Devise 2.0 and have removed all the deprecation warnings, you're good to go with Devise 2.1.
 
 ### Encryptable now is in a gem ##
 
