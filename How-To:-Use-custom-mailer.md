@@ -1,8 +1,7 @@
 To use a custom mailer, create a class that extends `Devise::Mailer`, like this:
 
     class MyMailer < Devise::Mailer   
-      include ApplicationHelper   
-      helper_method :foo, :bar   
+      helper :application # gives access to all helpers defined within `application_helper`.
     end
 
 Then, in your config/initializers/devise.rb, set `config.mailer` to `"MyMailer"`.
