@@ -135,6 +135,9 @@ Russian (devise.ru.yml)
 "https://gist.github.com/428668":https://gist.github.com/428668, by "@sergio-fry":https://github.com/sergio-fry
 "https://github.com/kiote/devise-rus":https://github.com/kiote/devise-rus (devise 2.0.1 +)
 
+Serbian (ћирилица) (devise.sr.yml)
+"https://gist.github.com/2837770":https://gist.github.com/2837770 by "@batamire":https://github.com/batamire (devise >= 2.1)
+
 Slovak (devise.sk.yml)
 "https://gist.github.com/1295185":https://gist.github.com/1295185 by "@marospixel":https://github.com/marospixel
 
