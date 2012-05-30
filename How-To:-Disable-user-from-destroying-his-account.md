@@ -1,4 +1,4 @@
-To disable user from destroying his account just redefine routes for registrations controller without route to destroy action, so for example:
+To disable users from destroying their accounts just redefine routes for registrations controller without route to destroy action, so for example:
 
     devise_for :users, skip: :registrations do
       resource :registration,
