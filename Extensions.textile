@@ -41,6 +41,9 @@ h3. Miscellaneous
 *devise_security_extension* - Add "enterprise" functionality (strong passwords, password expire..., new: captcha support)
 "http://github.com/phatworx/devise_security_extension":https://github.com/phatworx/devise_security_extension
 
+*devise-basecamper* - Add basecamp-style subdomain scoped authentication
+"https://github.com/digitalopera/devise-basecamper":https://github.com/digitalopera/devise-basecamper
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
