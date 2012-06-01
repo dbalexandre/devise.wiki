@@ -26,3 +26,5 @@ Note: If your existing users table already has a column `email`, then Devise's `
 Devise 2.0 does not provide the migrations helpers, so you can see the list of columns generated automatically by Devise here:
 
 https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0-migration-schema-style
+
+Note: it is sometimes easier to just delete the table and re-create it using Devise instead of trying to retrofit Devise into your table. 
