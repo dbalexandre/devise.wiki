@@ -13,15 +13,15 @@ First add sign_in/out links, so the appropriate one will show up depending on wh
 <% end %>
 ```
 
-The <code>:method => :delete</code> part is optional.  If you use it, you will need to tell Devise this:
+The <code>:method => :delete</code> part is required if you use the default HTTP method.  To change it, you will need to tell Devise this:
 
 ```ruby
 # config/initializers/devise.rb
-  # The default HTTP method used to sign out a resource. Default is :get.
-  config.sign_out_via = :delete
+  # The default HTTP method used to sign out a resource. Default is :delete.
+  config.sign_out_via = :get
 ```
 
-and make sure you specify <code>:delete</code> on _all_ your sign_out links.
+You can then commit <code>:method => :delete</code> on all your sign_out links.
 
 Next come the sign_up links.  Again, these can be substituted with something else useful if the user is already signed in:
 
