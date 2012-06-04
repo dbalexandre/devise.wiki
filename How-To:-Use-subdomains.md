@@ -9,13 +9,13 @@ Completed 401 Unauthorized in 1ms
 You need to configure `config/initializers/session_store.rb` to share accross subdomains, for example:
 
 ```ruby
-WeddingInvitor::Application.config.session_store :cookie_store, key: 'wedvite_session', domain: '.example.com'
+WeddingInvitor::Application.config.session_store :cookie_store, key: '_my_app', domain: '.example.com'
 ```
 
 To configure per environment you could use the following:
 
 ```ruby
-WeddingInvitor::Application.config.session_store :cookie_store, key: 'wedvite_session', domain: {
+WeddingInvitor::Application.config.session_store :cookie_store, key: '_my_app', domain: {
   production: '.example.com'
   development: '.example.dev'
 }.fetch(Rails.env.to_sym, :all)
