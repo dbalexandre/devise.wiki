@@ -21,7 +21,7 @@ The <code>:method => :delete</code> part is required if you use the default HTTP
   config.sign_out_via = :get
 ```
 
-You can then ommit <code>:method => :delete</code> on all your sign_out links.
+You can then omit <code>:method => :delete</code> on all your sign_out links.
 
 Next come the sign_up links.  Again, these can be substituted with something else useful if the user is already signed in:
 
