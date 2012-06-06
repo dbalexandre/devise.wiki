@@ -2,13 +2,15 @@ Sometimes, you want a "gradual engagement" feature where a visitor signs up usin
 
 The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). This page combines Claudio's example code with the code in the comments section of his post and updates everything for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**
 
+After performing the following modifications, you will be able to create accounts on behalf of users and a confirmation email will be sent to each user created. When the user clicks the link in the email to confirm their account, they will be asked to set their password. You can also (optionally) have a sign-up process that asks users for only their email, to make sign-up as simple as possible. Again, the user will be sent a confirmation email and during the confirmation process will be asked to set their password. If the user does not set their password, they will not be confirmed; they must set their password before their account can be confirmed.
+
 If you use multiple resources (like :clients and :admins) there is an example at the bottom of this page.
 
 ### 1. Modify the #new view in app/view/users/registrations (optional)
 
 We want to make this easy on the new user, so just ask for their email address and forget about passwords for now. (These examples use the [formtastic](https://github.com/justinfrench/formtastic) and [haml](https://github.com/haml/haml) gems because they're both fantastic, they make the example cleaner, and it's less typing. Also see [simple_form](https://github.com/plataformatec/simple_form) for easier form creation.)
 
-This step is optional -- if you skip this step, the user will be asked to create a password and everything works as-is. But you'll need the other steps for the case when the user is created by an admin or the system, for instance a user contacts the business and their account is created by the business agent.
+This step is optional -- if you skip this step, the user will be asked to create a password and everything works as usual. But you'll need the following steps for the case when the user is created by an admin or the system, for instance a user contacts the business, their account is created by the business agent, the user is sent a confirmation email, and the user sets their password later during the confirmation process.
 
     %h2 Sign up. All we need is your email address.
     = semantic_form_for(resource, :as => resource_name, :url => user_registration_path(resource)) do |form|
@@ -35,7 +37,7 @@ In this view, we ask the new user to create a password and confirm it. We embed 
 
 ### 3. Create a #password_match? method and overwrite Devise's #password_required?
 
-We need a convenient way to test that :password_confirmation matches :password and report any errors. We also need to overwrite Devise's #password_required? method so the user can sign up without specifying a password (but requires a password after confirmation). So in your model, add these public methods:
+We need a convenient way to test that :password_confirmation matches :password and report any errors. We also need to overwrite Devise's #password_required? method so the user can sign up without specifying a password. (The #password_required? method can probably be skipped if you skipped step 1.) So in your model, add these public methods:
 
     class User < ActiveRecord::Base
       def password_required?
