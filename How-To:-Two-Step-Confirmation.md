@@ -4,9 +4,11 @@ The following technique was documented by [Claudio Marai](http://blog.devinterfa
 
 If you use multiple resources (like :clients and :admins) there is an example at the bottom of this page.
 
-### 1. Modify the #new view in app/view/users/registrations
+### 1. Modify the #new view in app/view/users/registrations (optional)
 
-We want to make this easy on the new user, so just ask for their email address and forget about passwords for now. (These examples use the [formtastic](https://github.com/justinfrench/formtastic) and [haml](https://github.com/haml/haml) gems because they're both fantastic, they make the example cleaner, and it's less typing.)
+We want to make this easy on the new user, so just ask for their email address and forget about passwords for now. (These examples use the [formtastic](https://github.com/justinfrench/formtastic) and [haml](https://github.com/haml/haml) gems because they're both fantastic, they make the example cleaner, and it's less typing. Also see [simple_form](https://github.com/plataformatec/simple_form) for easier form creation.)
+
+This step is optional -- if you skip this step, the user will be asked to create a password and everything works as-is. But you'll need the other steps for the case when the user is created by an admin or the system, for instance a user contacts the business and their account is created by the business agent.
 
     %h2 Sign up. All we need is your email address.
     = semantic_form_for(resource, :as => resource_name, :url => user_registration_path(resource)) do |form|
@@ -51,6 +53,8 @@ We need a convenient way to test that :password_confirmation matches :password a
 ### 4. Overwrite the Devise confirmations controller's #show
 
 Create a new controller app/controllers/confirmations.rb to overwrite Devise's #show. If the user is already confirmed, they are only confirming a change in email address so call super. And do you remember calling #confirm_path in the #show view? The #confirm method will be called when the user submits the form. But we'll only confirm the user if :password matches :password_confirmation, otherwise re-render the #show view so the user can try again.
+
+Because we call `super` if the user is already confirmed, the first step above is optional and only desired if you want to create a ["gradual engagement"](http://www.lukew.com/ff/entry.asp?1130) type of sign-up.
 
     class ConfirmationsController < Devise::ConfirmationsController
       def show
