@@ -37,7 +37,7 @@ In this view, we ask the new user to create a password and confirm it. We embed 
 
 ### 3. Create a #password_match? method and overwrite Devise's #password_required?
 
-We need a convenient way to test that :password_confirmation matches :password and report any errors. We also need to overwrite Devise's #password_required? method so the user can sign up without specifying a password. (The #password_required? method can probably be skipped if you skipped step 1.) So in your model, add these public methods:
+We need a convenient way to test that :password_confirmation matches :password and report any errors. We also need to overwrite Devise's #password_required? method so the user can sign up without specifying a password. So in your model, add these public methods:
 
     class User < ActiveRecord::Base
       def password_required?
@@ -78,9 +78,9 @@ Because we call `super` if the user is already confirmed, the first step above i
 
 ### 5. Tell Devise to use the new controller
 
-Finally, tell Devise about the new controller. (Notice the pluralized resource name in the #devise_for method call and the singular resource name in the #devise_scope method call):
+Finally, tell Devise about the new controller and its #confirm action. (Notice the pluralized resource name in the #devise_for method call and the singular resource name in the #devise_scope method call):
 
-    devise_for :users, :controllers => {:sessions => 'sessions', :confirmations => 'confirmations'}
+    devise_for :users, :controllers => {:confirmations => 'confirmations'}
 
     devise_scope :user do
       put "/confirm" => "confirmations#confirm"
