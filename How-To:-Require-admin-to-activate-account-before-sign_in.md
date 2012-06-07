@@ -9,7 +9,7 @@ Create a migration as follows (in this case, I'm assuming the model is called Us
 ```
 
 ```ruby
-class AddAdminActivationToUsers < ActiveRecord::Migration
+class AddApprovedToUser < ActiveRecord::Migration
   def self.up
     add_column :users, :approved, :boolean, :default => false, :null => false
     add_index  :users, :approved
