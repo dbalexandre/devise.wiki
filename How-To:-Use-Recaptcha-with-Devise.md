@@ -31,11 +31,18 @@ require 'net/http'
 ```
 to support the Recaptcha gem.
 
-6. Yo need to add:
+6. With Ruby 1.9.x, you need to add:
 
 ```ruby
 # ./config/routes.rb
-devise_for :users, **controllers: { registrations: 'registrations' }**
+devise_for :users, controllers: { registrations: 'registrations' }
+```
+
+With Ruby 1.8.x:
+
+```ruby
+# ./config/routes.rb
+devise_for :users, :controllers => { :registrations => 'registrations' }
 ```
 
 With OmniAuth:
