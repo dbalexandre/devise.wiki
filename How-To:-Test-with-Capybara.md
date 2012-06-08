@@ -34,3 +34,4 @@ Now you should be good to go.
 If you're wondering why we can't just use Devise's built in `sign_in` and `sign_out` methods it's because these require direct access to the request object which is not available while using Capybara. To bundle the functionality of both methods together you can create a helper method. 
 
 Good luck and happy testing. 
+[Blog post with more details](http://schneems.com/post/15948562424/speed-up-capybara-tests-with-devise)
