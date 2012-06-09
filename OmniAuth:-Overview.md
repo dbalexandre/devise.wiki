@@ -132,12 +132,16 @@ After the controller is defined, we need to implement the `find_for_facebook_oau
 
 ``` ruby
 def self.find_for_facebook_oauth(access_token, signed_in_resource=nil)
-  data = access_token.extra.raw_info
-  if user = self.find_by_email(data.email)
-    user
-  else # Create a user with a stub password. 
-    self.create(:email => data.email, :password => Devise.friendly_token[0,20]) 
-  end
+  user = User.where(:provider => auth.provider, :uid => auth.uid).first
+    unless user
+      user = User.create(name:auth.extra.raw_info.name,
+                         provider:auth.provider,
+                         uid:auth.uid,
+                         email:auth.info.email,
+                         password:Devise.friendly_token[0,20]
+                         )
+    end
+  user
 end
 ```
 
