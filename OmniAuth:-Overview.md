@@ -131,7 +131,7 @@ This action has a few aspects worth describing:
 After the controller is defined, we need to implement the `find_for_facebook_oauth` method in our model:
 
 ``` ruby
-def self.find_for_facebook_oauth(access_token, signed_in_resource=nil)
+def self.find_for_facebook_oauth(auth, signed_in_resource=nil)
   user = User.where(:provider => auth.provider, :uid => auth.uid).first
     unless user
       user = User.create(name:auth.extra.raw_info.name,
