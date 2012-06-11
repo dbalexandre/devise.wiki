@@ -4,6 +4,10 @@ The Devise Wiki has lots of additional information about Devise including many "
 
 You can view all of the available wiki pages here: [[http://github.com/plataformatec/devise/wiki/_pages]]
 
+### Getting started...
+
+Here is the basic information to get started: [[Getting Started]]
+
 ### How To's
 
 There are many "how-to" articles that have been contributed by the community. Here's a small sample:
