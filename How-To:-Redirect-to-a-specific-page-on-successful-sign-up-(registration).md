@@ -34,6 +34,14 @@ https://github.com/plataformatec/devise/blob/master/app/controllers/devise/regis
 devise_for :users, :controllers => { :registrations => "registrations" }
 ```
 
+### Optionally Copy Views
+
+Note: In rails 3.2.5 running Ruby 1.9.2-p290 the steps below don't seem to be necessary.  You just need to create your RegistrationsController and alter your routes.  Then, by virtue of inheriting from Devise::RegistrationsController, you pick up the existing Devise registrations views.  This holds regardless of whether you've created those views already with
+
+    rails g devise:views
+
+or not.
+
 Note: After changing the controller in the config/routes.rb file, you will want to copy over the devise registration views over to the new app/views/registrations path.
 
 Copy the files using "rails generate devise:views".  After doing this, you need to copy views/devise/registrations/new.html.erb to views/registrations/new.html.erb  Otherwise you will get a "Missing Template" error when you go to users/sign_up
