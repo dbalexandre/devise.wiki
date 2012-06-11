@@ -6,7 +6,7 @@ You can view all of the available wiki pages here: [[http://github.com/plataform
 
 ### Getting started...
 
-Here is the basic information to get started: [[Getting Started]]
+Here is the basic information to get started: [Getting Started](https://github.com/plataformatec/devise#getting-started)
 
 ### How To's
 
