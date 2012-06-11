@@ -1,5 +1,3 @@
-## Getting started
-
 Devise 2.0 works with Rails 3.1 onwards. You can add it to your Gemfile with:
 
 ```ruby
