@@ -1,7 +1,7 @@
 By default, Devise allows users to change their password using the registerable module. But sometimes, developers want to provide their custom actions that change the password. In such cases, the best option is for you to create manually a controller:
 
 ```ruby
-class SettingsController < ApplicationController
+class UsersController < ApplicationController
   def edit
     @user = current_user
   end
@@ -19,6 +19,31 @@ class SettingsController < ApplicationController
 end
 ```
 
-And then proceed to implement the views. Remember, Devise models are like any model in your application. If you want to provide custom behavior, just implement new actions and new controllers. Don't try to bend Devise.
+And then proceed to implement the view, as below:
 
-TODO: How to use a "confirm_password" field to force user to enter old password before updating with the new one
+```ruby
+<%= form_for(@user, :url => { :action => "update_password" } ) do |f| %>
+  <div class="field">
+    <%= f.label :password, "Password" %><br />
+    <%= f.password_field :password, :autocomplete => "off"  %>
+  </div>
+  <div class="field">
+    <%= f.label :password_confirmation %><br />
+    <%= f.password_field :password_confirmation %>
+  </div>
+  <div class="action_container">
+    <%= f.submit %>
+  </div>
+<% end %>
+```
+
+To use "confirm_password" field to force user to enter old password before updating with the new one: Change @user.update_attributes(params[:user]) to @user.update_with_password(params[:user]) in the controller and add the following to the view code:
+
+```ruby
+  <div class="field">
+    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
+    <%= f.password_field :current_password %>
+  </div>
+```
+
+Remember, Devise models are like any model in your application. If you want to provide custom behavior, just implement new actions and new controllers. Don't try to bend Devise.
