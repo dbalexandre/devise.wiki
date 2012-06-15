@@ -40,5 +40,4 @@ These example apps have not been updated to the newest versions of Rails or Devi
 
 |_. Author |_. Project |_. Comments |
 | Holden Thomas | "Rails 3.0 Omniauth Devise":http://github.com/holden/devise-omniauth-example | Rails 3.0 and Devise 1.2 |
-| Brandon Martin | "devise-roles-user-management":https://github.com/zmbmartin/devise-roles-user-management | Rails 3.0 with CanCan and Mongoid |
 | Shenouda Bertel | "devise_couch_example":http://github.com/shenoudab/devise_couch_example | Rails 3.0 with Devise and CouchDB |
