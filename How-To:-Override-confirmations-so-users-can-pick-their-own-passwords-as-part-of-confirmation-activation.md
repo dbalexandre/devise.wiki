@@ -45,7 +45,7 @@ class ConfirmationsController < Devise::PasswordsController
     end
 
     if !@confirmable.errors.empty?
-      render 'devise/confirmations/new' #Change this if you doens't have the views on default path
+      render 'devise/confirmations/new' #Change this if you don't have the views on default path
     end
   end
 
@@ -59,7 +59,7 @@ class ConfirmationsController < Devise::PasswordsController
       end
     end
     if !@confirmable.errors.empty?
-      render 'devise/confirmations/new' #Change this if you doens't have the views on default path 
+      render 'devise/confirmations/new' #Change this if you don't have the views on default path 
     end
   end
   
@@ -76,7 +76,7 @@ class ConfirmationsController < Devise::PasswordsController
     @confirmation_token = params[:confirmation_token]
     @requires_password = true
     self.resource = @confirmable
-    render 'devise/confirmations/show' #Change this if you doens't have the views on default path
+    render 'devise/confirmations/show' #Change this if you don't have the views on default path
   end
 
   def do_confirm
@@ -99,7 +99,7 @@ end
 
 ### 3) Lists the database fields explicitly for your migrations
 
-Since Devise 2.0, it no longer includes helpers for your migrations. Instead, it simply lists the database fields explicitly  .
+Since Devise 2.0 helper methods for your migrations are no longer included. Instead, it explicitly lists the database fields.
 
 ```ruby
 class AddUserConfirmable < ActiveRecord::Migration
