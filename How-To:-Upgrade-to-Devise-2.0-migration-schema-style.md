@@ -1,8 +1,10 @@
-Since Devise 2.0, it no longer includes helpers for your migrations. Instead, it simply lists the database fields explicitly. This page shows the before and after of the migrations so you can easily compare and update your code.
+Devise 2.0 no longer includes helpers for your migrations (even for your old migrations creating tables used in versions prior to 2.0). Instead, we simply list the database fields explicitly. This page shows the before and after of your original Devise migration(s) so you can easily compare and update your code.
+
+Meaning: You will need to change your *original* Devise migration(s) to not use the Before helpers, but instead use the fields listed in After, here.  Be sure to check all of your migrations, not just your initial migration creating your User table (for instance), for those migrations where you might have added additional Devise features and previously used the helpers.
 
 ## Active Record
 
-Below follows the generated code before and after Devise 2.0. You can use it as guideline but also consult your schema.rb for an extra help.
+Below follows the generated code before and after Devise 2.0. You can use it as guideline but also consult your schema.rb for extra help.
 
 ### Before
 
