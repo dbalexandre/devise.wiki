@@ -54,7 +54,7 @@ We need a convenient way to test that :password_confirmation matches :password a
 
 ### 4. Overwrite the Devise confirmations controller's #show
 
-Create a new controller app/controllers/confirmations.rb to overwrite Devise's #show. If the user is already confirmed, they are only confirming a change in email address so call super. And do you remember calling #confirm_path in the #show view? The #confirm method will be called when the user submits the form. But we'll only confirm the user if :password matches :password_confirmation, otherwise re-render the #show view so the user can try again.
+Create a new controller app/controllers/confirmations_controller.rb to overwrite Devise's #show. If the user is already confirmed, they are only confirming a change in email address so call super. And do you remember calling #confirm_path in the #show view? The #confirm method will be called when the user submits the form. But we'll only confirm the user if :password matches :password_confirmation, otherwise re-render the #show view so the user can try again.
 
 Because we call `super` if the user is already confirmed, the first step above is optional and only desired if you want to create a ["gradual engagement"](http://www.lukew.com/ff/entry.asp?1130) type of sign-up.
 
