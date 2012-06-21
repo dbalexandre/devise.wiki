@@ -12,7 +12,7 @@ This is pretty straight forward. for an oauth signin, `request.env['omniauth.ori
 		end
 	end
 
-## redirect back to current page **whithout** oauth signin?
+## redirect back to current page **without** oauth signin?
 
     class ApplicationController < ActionController::Base                                                                                                          
       protect_from_forgery                                                                                                                                        
