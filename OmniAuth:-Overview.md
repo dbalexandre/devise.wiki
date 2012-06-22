@@ -106,7 +106,7 @@ The callback should be implemented as an action with the same name as the provid
 ``` ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def facebook
-    # You need to implement the method below in your model
+    # You need to implement the method below in your model (e.g. app/models/user.rb)
     @user = User.find_for_facebook_oauth(request.env["omniauth.auth"], current_user)
 
     if @user.persisted?
@@ -128,7 +128,7 @@ This action has a few aspects worth describing:
 
 3. In case the user is not persisted, we store the OmniAuth data in the session. Notice we store this data using "devise." as key namespace. This is useful because Devise removes all the data starting with "devise." from the session whenever a user signs in, so we get automatic session clean up. At the end, we redirect the user back to our registration form.
 
-After the controller is defined, we need to implement the `find_for_facebook_oauth` method in our model:
+After the controller is defined, we need to implement the `find_for_facebook_oauth` method in our model (e.g. app/models/user.rb):
 
 ``` ruby
 def self.find_for_facebook_oauth(auth, signed_in_resource=nil)
