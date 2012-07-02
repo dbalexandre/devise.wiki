@@ -103,3 +103,4 @@ end
 def password_salt=(new_salt)
 end
 ```
+**This advice of 'working around' the absence of a salt is not sound.  Not only is MD5 no longer safe http://www.kb.cert.org/vuls/id/836068 (SHA2 > 256 key length is recommended see http://en.wikipedia.org/wiki/SHA-2) but even then hashes without a salt are open to rainbow table (brute force) attacks.  Don't become another LinkedIn, use a strong hashing function with a salt.**
