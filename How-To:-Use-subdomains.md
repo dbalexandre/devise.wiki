@@ -16,7 +16,7 @@ To configure per environment you could use the following:
 
 ```ruby
 MyApp::Application.config.session_store :cookie_store, key: '_my_app_session', domain: {
-  production: '.example.com'
+  production: '.example.com',
   development: '.example.dev'
 }.fetch(Rails.env.to_sym, :all)
 ```
