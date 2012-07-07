@@ -195,6 +195,108 @@ end
 
 In the example above, the sessions controller doesn't need to do anything special. For example, showing a link to the provider authentication will suffice.
 
+
+
+# Google OAuth2 example
+
+There are two main advantages of using OAuth2 instead of OpenID. First, this is the new and simplified authorization protocol for all Google APIs. Second, when you create an account to have access to the API, you can customize it with your logo and more information about your company or site. 
+
+First, you need to get an API key at [https://code.google.com/apis/console/](https://code.google.com/apis/console/).
+
+You also need to update the `Redirect's URIs` at the API Access. If you are using your localhost to test, use the following URI:
+
+```
+http://localhost:3000/users/auth/google_oauth2/callback
+```
+
+_Note: This address can be different from your development machine. Don't forget to edit this URI when your application go live._
+
+The next step is to add Google OAuth2 gem to the application. This can be done in the Gemfile.
+
+``` ruby
+gem 'omniauth-google-oauth2'
+```
+
+Don't forget to run `bundle install`.
+
+Next, you need to declare the provider in your config/initializers/devise.rb and require it:
+
+``` ruby
+require "omniauth-google-oauth2"
+config.omniauth :google_oauth2, "APP_ID", "APP_SECRET", { access_type: "offline", approval_prompt: "" }
+```
+
+_Note: If you want to be prompted for permission every time, set `approval_prompt: "force"`, otherwise leave it empty._
+
+To alter the permissions requested, add the :scope option. See [Using OAuth 2.0 for Login](https://developers.google.com/accounts/docs/OAuth2Login).
+
+After configuring the strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
+
+``` ruby
+devise :omniauthable
+```
+
+_Note: If you're running a rails server, you'll need to restart it to recognize the change in the Devise Initializer or adding :omniauthable to your User model will create an error_
+
+Now you can add the helper to your views. 
+
+``` ruby
+<%= link_to "Sign in with Google", user_omniauth_authorize_path(:google_oauth2) %>
+```
+
+By clicking on the above link, the user will be redirected to Google. (If this link doesn't exist, try restarting the server.) After inserting their credentials and approving the permission requested, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
+
+``` ruby
+devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
+```
+
+Now we just add the file "app/controllers/users/omniauth_callbacks_controller.rb":
+
+``` ruby
+class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+end
+```
+
+The callback should be implemented as an action with the same name as the provider. Here is an example action for our Google OAuth2 provider that we could add to our controller:
+
+``` ruby
+class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+	def google_oauth2
+	    # You need to implement the method below in your model (e.g. app/models/user.rb)
+	    @user = User.find_for_google_oauth2(request.env["omniauth.auth"], current_user)
+
+	    if @user.persisted?
+	      flash[:notice] = I18n.t "devise.omniauth_callbacks.success", :kind => "Google"
+	      sign_in_and_redirect @user, :event => :authentication
+	    else
+	      session["devise.google_data"] = request.env["omniauth.auth"]
+	      redirect_to new_user_registration_url
+	    end
+	end
+end
+```
+
+After the controller is defined, we need to implement the `find_for_google_oauth2` method in our model (e.g. app/models/user.rb):
+
+``` ruby
+def self.find_for_google_oauth2(access_token, signed_in_resource=nil)
+    data = access_token.info
+    user = User.where(:email => data["email"]).first
+
+    unless user
+        user = User.create(name: data["name"],
+	    		   email: data["email"],
+	    		   password: Devise.friendly_token[0,20]
+	    		  )
+    end
+    user
+end
+```
+
+The method above simply tries to find an existing user by e-mail or create one with a random password otherwise. Note that this is simply an example. Your application may need to take other precautions. 
+
+And that is all you need!
+
 # OpenID and Google examples
 
 Add OmniAuth OpenID to your Gemfile:
