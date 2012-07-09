@@ -1,15 +1,25 @@
-1. Customise you own I18n solution. 
+h2. Customise you own I18n solution. 
+
 One easy way is to overwrite app/helpers/devise_helper.rb, which is mentioned as "A simple way to show error messages for the current devise resource. If you need to customize this method, you can either overwrite it in your application helpers or copy the views to your application." in the comment.
 
-Alternatively, an effort to homogenize translations for devise is being made here : "https://github.com/tigrish/devise-i18n":https://github.com/tigrish/devise-i18n
+h2. Set default locale (config/application.rb)
 
-2. Setting default locale (config/application.rb)
 ```config.i18n.default_locale = :sv```
 
-Arabic (devise.ar.yml)
+h3. Use the devise-i18n gem
+
+An effort to homogenize translations for devise is being made here: "https://github.com/tigrish/devise-i18n":https://github.com/tigrish/devise-i18n
+
+h3. Use a custom locale file
+
+Alternatively use one of the following locale files.
+Place them under config/locales.
+
+h4. Arabic (devise.ar.yml)
 "https://gist.github.com/2686633":https://gist.github.com/2686633 by "@tactius":https://github.com/tactius
 
-Brazilian Portuguese (devise.pt-BR.yml)
+h4. Brazilian Portuguese (devise.pt-BR.yml)
+
 "https://gist.github.com/924555":https://gist.github.com/924555 by "@mateusg":https://github.com/mateusg
 "https://gist.github.com/766771":https://gist.github.com/766771 by "@phstc":https://github.com/phstc
 "https://gist.github.com/628507":https://gist.github.com/628507 by "@shadow11":https://github.com/shadow11
@@ -17,13 +27,16 @@ Brazilian Portuguese (devise.pt-BR.yml)
 "https://gist.github.com/1045501":https://gist.github.com/1045501 by "@danilofavacho":https://github.com/danilofavacho
 "https://gist.github.com/1326333":https://gist.github.com/1326333 for Devise 1.4.7 by "@daniambrosio":https://github.com/daniambrosio
 
-Bulgarian (devise.bg.yml)
+h4. Bulgarian (devise.bg.yml)
+
 "https://gist.github.com/2021786":https://gist.github.com/2021786 by "@bbatsov":https://github.com/bbatsov
 
-Catalan (devise.ca.yml):
+h4. Catalan (devise.ca.yml)
+
 "https://gist.github.com/1427701":https://gist.github.com/1427701 by "@codegram":https://github.com/codegram and "@jrom":https://github.com/jrom
 
-Chinese Simplified 
+h4. Chinese Simplified 
+
 devise.zh-CN.yml (for Devise v2.0)
 "https://gist.github.com/1693549":https://gist.github.com/1693549 by "@HungYuHei":https://github.com/HungYuHei
 devise.zh-cn.yml
@@ -41,81 +54,104 @@ devise.zh-TW.yml (Chinese Traditional)
 "https://gist.github.com/964066":https://gist.github.com/964066 by "@l4u":https://github.com/l4u
 "https://gist.github.com/477126":https://gist.github.com/477126 by "@gugod":https://github.com/gugod
 
-Croatian (devise.hr.yml)
+h4. Croatian (devise.hr.yml)
+
 "https://gist.github.com/991538":https://gist.github.com/991538 by "@babinho":https://github.com/babinho
 
-Czech (devise.cs.yml)
+h4. Czech (devise.cs.yml)
+
 "https://gist.github.com/889553":https://gist.github.com/889553 by "@bver":https://github.com/bver
 
-Danish (devise.da.yml)
+h4. Danish (devise.da.yml)
+
 "https://gist.github.com/638785":https://gist.github.com/638785 by "@jgrau":https://github.com/jgrau
 "https://gist.github.com/1710884":https://gist.github.com/1710884 by "@martinjlowm":https://github.com/martinjlowm (Devise 2.0.0)
 
-Dutch (devise.nl.yml)
+h4. Dutch (devise.nl.yml)
+
 "https://gist.github.com/448125":https://gist.github.com/448125 by "@wilco":https://github.com/wilco
 
-English (default)
+h4. English (default)
+
 "https://github.com/plataformatec/devise/blob/master/config/locales/en.yml":https://github.com/plataformatec/devise/blob/master/config/locales/en.yml
 
-Estonian (devise.et.yml)
+This fill will be added automatically when using the generator.
+
+h4. Estonian (devise.et.yml)
+
 "https://gist.github.com/2397606":https://gist.github.com/2397606 by "@borgand":https://github.com/borgand
 
-Finnish (devise.fi.yml):
+h4. Finnish (devise.fi.yml)
+
 "https://gist.github.com/786127":https://gist.github.com/786127 by "@akonan":https://github.com/akonan
 "https://gist.github.com/1711301":https://gist.github.com/1711301 by "@jarijokinen":https://github.com/jarijokinen (Devise 2.0.0)
 
-French (devise.fr.yml):
+h4. French (devise.fr.yml)
+
 "https://gist.github.com/2427349":https://gist.github.com/2427349 by "@simonc":https://github.com/simonc (Devise >= 2.0.0)
 "https://gist.github.com/1153706":https://gist.github.com/1153706 by "@bbenezech":https://github.com/bbenezech
 "https://gist.github.com/379988":https://gist.github.com/379988 by "@tadatoshi":https://github.com/tadatoshi
 "https://gist.github.com/871074":https://gist.github.com/871074 by "@jujudellago":https://github.com/jujudellago (update for translated-views devise-1.1.2)
 
-German (devise.de.yml)
+h4. German (devise.de.yml)
+
 "https://gist.github.com/520859":https://gist.github.com/520859 (Sie) by "@chrugail":https://github.com/chrugail
 "https://gist.github.com/624775":https://gist.github.com/624775 (Du) by "@mrjfk10":https://github.com/mrjfk10
 "https://gist.github.com/960718":https://gist.github.com/960718 (Du auch) by "@punkrats":https://github.com/punkrats
 "https://gist.github.com/1496869":https://gist.github.com/1496869 (Sie) by "@fschwahn":https://github.com/fschwahn (devise 2.0)
 "https://gist.github.com/1820398":https://gist.github.com/1820398 (Du) by "@ding280":https://github.com/ding280 (devise 2.0)
 
-Hungarian (devise.hu.yml)
+h4. Hungarian (devise.hu.yml)
+
 "https://gist.github.com/716483":https://gist.github.com/716483 by "@czettnersandor":https://github.com/czettnersandor
 
-Hebrew (devise.he.yml)
+h4. Hebrew (devise.he.yml)
+
 "https://gist.github.com/503804":https://gist.github.com/503804, by "@shmichael":https://github.com/shmichael (devise 1.0.8)
 
-Icelandic (devise.is.yml)
+h4. Icelandic (devise.is.yml)
+
 See "devise-i18n":https://github.com/tigrish/devise-i18n
 
-Indonesian (devise.id.yml)
+h4. Indonesian (devise.id.yml)
+
 "https://gist.github.com/754652":https://gist.github.com/754652, by "@yulrizka":https://github.com/yulrizka
 
-Italian (devise.it.yml)
+h4. Italian (devise.it.yml)
 "https://gist.github.com/1170644":https://gist.github.com/1170644 by "@mcanato":https://github.com/mcanato
 "https://gist.github.com/2731634":https://gist.github.com/2731634 by "@fuzziness":https://github.com/fuzziness (Devise 2.1.0)
 
-Japanese (devise.ja.yml)
+h4. Japanese (devise.ja.yml)
+
 "https://gist.github.com/606476":https://gist.github.com/606476 by "@yhara":https://github.com/yhara
 
-Korean (devise.ko.yml)
+h4. Korean (devise.ko.yml)
+
 "https://gist.github.com/2375422":https://gist.github.com/2375422 by "@ruseel":https://github.com/ruseel
 
-Latvian (devise.lv.yml):
+h4. Latvian (devise.lv.yml)
+
 "https://gist.github.com/1226317":https://gist.github.com/1226317 by "@mak-it":https://github.com/mak-it
 
-Lithuanian (devise.lt.yml):
+h4. Lithuanian (devise.lt.yml)
+
 "https://gist.github.com/432788":https://gist.github.com/432788 by "@pacifists":https://github.com/pacifists
 
-Malaysian (devise.my.yml):
+h4. Malaysian (devise.my.yml)
+
 "https://gist.github.com/977606":https://gist.github.com/977606 by "@iqbalhasnan":https://github.com/iqbalhasnan
 
-Norwegian Bokmål (devise.nb.yml):
+h4. Norwegian Bokmål (devise.nb.yml)
+
 "https://gist.github.com/902531":https://gist.github.com/902531 by "@bonkowski":https://github.com/bonkowski and "@kjbekkelund":https://github.com/kjbekkelund
 "https://gist.github.com/2492889":https://gist.github.com/2492889 by "@henningjensen":https://github.com/henningjensen (devise 2.0)
 
-Persian (devise.fa.yml)
+h4. Persian (devise.fa.yml)
+
 "https://gist.github.com/939048":https://gist.github.com/939048 by "@ryco":https://github.com/ryco
 
-Polish (devise.pl.yml)
+h4. Polish (devise.pl.yml)
+
 "https://gist.github.com/455635":https://gist.github.com/455635 by "@sickill":https://github.com/sickill
 "https://gist.github.com/487808":https://gist.github.com/487808 by "@grzesiub":https://github.com/grzesiub
 "https://gist.github.com/891279":https://gist.github.com/891279 by "@marioosh":https://github.com/marioosh (devise 1.2)
@@ -124,24 +160,28 @@ Polish (devise.pl.yml)
 "https://gist.github.com/1685976":https://gist.github.com/1685976 by "@kszksz":https://github.com/kszksz (devise 2.0.0)
 "https://gist.github.com/1958933":https://gist.github.com/1958933 by "@Nowaker":https://github.com/nowaker (devise 2.0.1 + language fixes)
 
+h4. Portugal Portuguese (devise.pt-PT.yml)
 
-Portugal Portuguese (devise.pt-PT.yml)
 "https://gist.github.com/579087":https://gist.github.com/579087 by "@alexreisner":https://github.com/alexreisner
 "https://gist.github.com/1002747":https://gist.github.com/1002747 by "@pama":https://github.com/pama
 
-Russian (devise.ru.yml)
+h4. Russian (devise.ru.yml)
+
 "https://gist.github.com/1242140":https://gist.github.com/1242140, by "@Antiarchitect":https://github.com/Antiarchitect
 [GEM] "https://github.com/korobkov/devise-russian":https://github.com/korobkov/devise-russian, "https://rubygems.org/gems/devise-russian":https://rubygems.org/gems/devise-russian by "@korobkov":https://github.com/korobkov
 "https://gist.github.com/428668":https://gist.github.com/428668, by "@sergio-fry":https://github.com/sergio-fry
 "https://github.com/kiote/devise-rus":https://github.com/kiote/devise-rus (devise 2.0.1 +)
 
-Serbian (ћирилица) (devise.sr.yml)
+h4. Serbian (ћирилица) (devise.sr.yml)
+
 "https://gist.github.com/2837770":https://gist.github.com/2837770 by "@batamire":https://github.com/batamire (devise >= 2.1)
 
-Slovak (devise.sk.yml)
+h4. Slovak (devise.sk.yml)
+
 "https://gist.github.com/1295185":https://gist.github.com/1295185 by "@marospixel":https://github.com/marospixel
 
-Spanish (devise.es.yml)
+h4. Spanish (devise.es.yml)
+
 "https://gist.github.com/2125911":https://gist.github.com/2125911 by "@ianmurrays":https://github.com/ianmurrays
 "https://gist.github.com/1196295":https://gist.github.com/1196295 (Tu) (for Devise 1.4.4)
 "https://gist.github.com/1133929":https://gist.github.com/1133929 (Tu) (for Devise 1.4.2) by "@willywg":https://gist.github.com/willywg
@@ -154,14 +194,18 @@ Spanish (devise.es.yml)
 "https://gist.github.com/1330091":https://gist.github.com/1330091 (Mexico - Tú) by "@albertopadilla":https://github.com/albertopadilla
 "https://gist.github.com/2231938":https://gist.github.com/2231938 (Guatemala - Tu - devise 2.0.4) by "@sartip":https://github.com/sartip
 
-Swedish (devise.sv.yml)
+h4. Swedish (devise.sv.yml)
+
 "https://gist.github.com/440569":https://gist.github.com/440569 by "@flojon":https://github.com/flojon
 
-Turkish (device.tr.yml)
+h4. Turkish (device.tr.yml)
+
 "https://gist.github.com/1564962":https://gist.github.com/1564962 by "@cihad":https://github.com/cihad
 
-Vietnamese (device.vi.yml)
+h4. Vietnamese (device.vi.yml)
+
 "https://gist.github.com/1802699":https://gist.github.com/1802699 by "@stnguyen":https://github.com/stnguyen
 
-Ukrainian (devise.uk.yml)
+h4. Ukrainian (devise.uk.yml)
+
 "https://gist.github.com/1502781":https://gist.github.com/1502781 by "@kolodiazhnyi":https://github.com/kolodiazhnyi
