@@ -20,7 +20,7 @@ class Role < ActiveRecord::Base
   has_many :users
 end
 ```
-## Set up seed.rb with your roles
+## Set up seeds.rb with your roles
 
 ```
 ['registered', 'banned', 'moderator', 'admin'].each do |role|
