@@ -10,7 +10,7 @@ $ for i in `find app/views/devise -name '*.haml'` ; do haml2slim $i ${i%haml}sli
 $ for i in `find app/views/devise -name '*.haml'` ; do rm $i ; done
 ```
 
-h3. Explanation
+h2. Explanation
 
 h3. Create Haml views
 
