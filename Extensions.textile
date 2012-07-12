@@ -44,6 +44,9 @@ h3. Miscellaneous
 *devise-basecamper* - Add basecamp-style subdomain scoped authentication
 "https://github.com/digitalopera/devise-basecamper":https://github.com/digitalopera/devise-basecamper
 
+*two_factor_authentication* - Add two factor authentication, like Gmail
+"https://github.com/Houdini/two_factor_authentication":https://github.com/Houdini/two_factor_authentication
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
