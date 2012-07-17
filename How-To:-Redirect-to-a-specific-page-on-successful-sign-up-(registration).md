@@ -12,7 +12,7 @@ class RegistrationsController < Devise::RegistrationsController
 end
 ```
 
-If the account that is registered is not active yet, you have to override after_inactive_sign_up_path_for method.
+If the account that is registered is confirmable and not active yet, you have to override after_inactive_sign_up_path_for method.
 
 ```ruby
 class RegistrationsController < Devise::RegistrationsController
