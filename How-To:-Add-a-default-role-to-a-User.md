@@ -2,7 +2,7 @@
 
 ## Set up the Role and User models
 
-First create the Role model and link it to the User Modle
+First create the Role model and link it to the User Model
 
 ```
 $ rails g model Role name:string
