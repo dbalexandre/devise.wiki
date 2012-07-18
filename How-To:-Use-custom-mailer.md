@@ -6,4 +6,13 @@ To use a custom mailer, create a class that extends `Devise::Mailer`, like this:
 
 Then, in your config/initializers/devise.rb, set `config.mailer` to `"MyMailer"`.
 
-You may now use your `MyMailer` in the same way as any other mailer, so you can e.g. define a method `confirmation_instructions` and implement it in a standard way.
+You may now use your `MyMailer` in the same way as any other mailer. In case you want to override specific mails to add extra headers, you can do so by simply overriding the method and calling `super` after (triggering Devise's default behavior). For instance, we can add a new header for the confirmation_instructions e-mail as follow:
+
+You can still use devise views. You basically need to override the methods you mentioned and call super after:
+
+    def confirmation_instructions(record)
+      headers["Custom-header"] = "Bar"
+      super
+    end
+
+Remember, it is simply Ruby and Rails after all. Enjoy!
