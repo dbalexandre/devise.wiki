@@ -17,7 +17,7 @@ h3. Create a username field in the @users@ table
    attr_accessible :username, :email, :password, :password_confirmation, :remember_me
 ```
 
-h3. Create a login virtual attribute in Users
+h3. Create a login virtual attribute in the @User@ model
 
 # Add login as an attr_accessor
 ```ruby
@@ -44,7 +44,7 @@ h3. Tell Devise to use :login in the authentication_keys
          :validatable, :authentication_keys => [:login]
 ```
  
-### Overwrite Devise's find_for_database_authentication method in Users model
+### Overwrite Devise's find_for_database_authentication method in @User@ model
 
 * *For ActiveRecord:*
 ```ruby
@@ -113,7 +113,7 @@ h3. Update your views
 
 h3. Manipulate the :login label that Rails will display
 
-*Rails 3:*
+* *Rails 3* (config/locales/devise.en.yml)
 ```yaml
   en:
     activerecord:
