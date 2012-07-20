@@ -1,4 +1,4 @@
-Sometimes, you want a "gradual engagement" feature where a visitor signs up using only their email address. Or maybe their account is setup when they contact the business and a signup invitation is sent to them via email. Whatever the logic, the visitor completes their sign up at a later date.
+Sometimes, you want a "gradual engagement" feature where a visitor signs up using only their email address. Or maybe a user account is setup when a client contacts the business, an admin creates an account for the client, and an email confirmation is sent to the client. Whatever the logic, the visitor creates their password at a later date.
 
 The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). This page combines Claudio's example code with the code in the comments section of his post and updates everything for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**
 
@@ -10,7 +10,7 @@ If you use multiple resources (like :clients and :admins) there is an example at
 
 We want to make this easy on the new user, so just ask for their email address and forget about passwords for now. (These examples use the [formtastic](https://github.com/justinfrench/formtastic) and [haml](https://github.com/haml/haml) gems because they're both fantastic, they make the example cleaner, and it's less typing. Also see [simple_form](https://github.com/plataformatec/simple_form) for easier form creation.)
 
-This step is optional -- if you skip this step, the user will be asked to create a password and everything works as usual. But you'll need the following steps for the case when the user is created by an admin or the system, for instance a user contacts the business, their account is created by the business agent, the user is sent a confirmation email, and the user sets their password later during the confirmation process.
+This modification is optional -- if you skip this modification, the user will be asked to create a password when they sign up and everything works as usual. But you'll need to do all the following modifications if you want an admin or the system to create the user, the user is sent a confirmation email, and the user creates their password during the confirmation process.
 
     %h2 Sign up. All we need is your email address.
     = semantic_form_for(resource, :as => resource_name, :url => user_registration_path(resource)) do |form|
@@ -105,6 +105,8 @@ First, the routes:
     devise_scope :supervisor do
       put "/supervisors/confirm" => "confirmations#confirm", :as => :supervisor_confirm
     end
+
+You have to create app/views/clients/registrations/new.html.haml, app/views/admins/registrations/new.html.haml, and app/views/supervisor/registrations/new.html.haml templates.
 
 Next, the #show view (we just change the confirm_path helper call):
 
