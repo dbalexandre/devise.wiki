@@ -2,18 +2,26 @@ Devise is great because of its flexibility. Performing basic CRUD actions on the
 
 There are a couple things to remember though:
 
-Make sure to put your <code>resources :users</code> below the <code>devise_for :users</code> route (<code>map.devise_for :users</code> and <code>map.resources :users</code> for Rails 2).
+Make sure to put your <code>resources :users</code> below the <code>devise_for :users</code> route.
 
-You must also set the :path_prefix to isolate the devise logic from your crud user controller:
+Since the registration routes and user managing routes can conflict, you need to change one of them. You can either put devise under a specific prefix:
+
 ```ruby
-devise_for :users, :path_prefix => 'd'
+devise_for :users, :path_prefix => 'my'
 resources :users
 ```
 
+Or your users
 
-In your UserController, you will also need to remove the password key of the params hash if it's blank.
-If not, Devise will fail to validate.
-Add something like that to your update method:
+```ruby
+devise_for :users
+scope "/admin" do
+  resources :users
+end
+```
+
+In your `UsersController`, you will also need to remove the password key of the params hash if it's blank. If not, Devise will fail to validate. Add something like that to your update method:
+
 ```ruby
 if params[:user][:password].blank?
   params[:user].delete(:password)
