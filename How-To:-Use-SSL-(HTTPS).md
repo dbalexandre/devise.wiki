@@ -38,6 +38,8 @@ config.to_prepare { SessionsController.ssl_required :new, :create }
 #in config/environments/production.rb
 config.to_prepare { Devise::SessionsController.force_ssl }
 config.to_prepare { Devise::RegistrationsController.force_ssl }
+config.to_prepare { Devise::PasswordsController.force_ssl }
+# or your customized controller, extending from Devise
 ```
 
 And make sure to enable SSL on the server (Nginx, Apache, etc.). If the servers are not configured properly, Rails will not recognize the request as SSL (even if it is), and cause an infinite redirect loop.
