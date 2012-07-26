@@ -8,13 +8,26 @@ To do so, first add it to your Gemfile:
 gem "devise-async"
 ```
 
-Then tell Devise to use the proxy mailer in `config/initializers/devise.rb`:
+### For Devise >= 2.1.1
+Include `Devise::Async::Model` to your Devise model
+
+```ruby
+class User < ActiveRecord::Base
+  devise :database_authenticatable, :confirmable # etc ...
+
+  include Devise::Async::Model # should be below call to `devise`
+end
+```
+
+### For Devise < 2.1.1
+Tell Devise to use the proxy mailer in `config/initializers/devise.rb`:
 
 ```ruby
 # Configure the class responsible to send e-mails.
 config.mailer = "Devise::Async::Proxy"
 ```
 
+### For all versions
 And last but not least, set your queuing backend by creating `config/initializers/devise_async.rb`:
 
 ```ruby
