@@ -71,3 +71,4 @@ Then, remove haml files from app/views/devise folder.
 ```sh
 $ for i in `find app/views/devise -name '*.haml'` ; do rm $i ; done
 ```
+add auth
