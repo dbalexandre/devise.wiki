@@ -88,5 +88,5 @@ h3. External authentication integration
 *devise_google_authenticator* - Adds support for "Google's Authenticator":http://code.google.com/p/google-authenticator/
 "http://github.com/AsteriskLabs/devise_google_authenticator":http://github.com/AsteriskLabs/devise_google_authenticator
 
-*devise_shibboleth_authenticator* - Adds support for "Shibboleth":http://shibboleth.net
-"https://github.com/jgeorge300/devise_shibboleth_authenticatable":https://github.com/jgeorge300/devise_shibboleth_authenticatable/devise_google_authenticator
+*devise_shibboleth_authenticatable* - Adds support for "Shibboleth":http://shibboleth.net
+"https://github.com/jgeorge300/devise_shibboleth_authenticatable":https://github.com/jgeorge300/devise_shibboleth_authenticatable
