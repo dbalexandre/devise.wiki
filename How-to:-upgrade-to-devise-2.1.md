@@ -1,9 +1,12 @@
-How to: upgrade to devise 2.1New Page Edit Page Page History
 We're supposing that you are currently using Devise 2.0, if not, before doing any of the tips below, [upgrade your app to Devise 2.0](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0)
 
 ### Deprecations added on 2.0 are now removed
 
 If you run your application with Devise 2.0 and have removed all the deprecation warnings, you're good to go with Devise 2.1.
+
+### Devise.use_salt_as_remember_token is removed
+
+In Devise 2.0, the only acceptable value for this option was true, since we no longer maintained a remember_token. Since it always had to be true, the option was removed all together (we had planned a two steps deprecation since 2.0 release).
 
 ### Encryptable now is in a gem
 
