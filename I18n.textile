@@ -46,11 +46,13 @@ devise.zh-CN.yml
 devise.zh-CN.yml
 "https://gist.github.com/1319590":https://gist.github.com/1319590 by "@acenqiu":https://github.com/acenqiu
 
-devise.zh-TW.yml (Chinese Traditional)
+h4. Chinese Traditional
+
+devise.zh-TW.yml
 (for Devise v2.0, thanks to "@l4u":https://github.com/l4u and "@gugod":https://github.com/gugod)
 "https://gist.github.com/2410992":https://gist.github.com/2410992 by "@tomchentw":https://github.com/tomchentw
 
-devise.zh-TW.yml (Chinese Traditional)
+devise.zh-TW.yml
 "https://gist.github.com/964066":https://gist.github.com/964066 by "@l4u":https://github.com/l4u
 "https://gist.github.com/477126":https://gist.github.com/477126 by "@gugod":https://github.com/gugod
 
