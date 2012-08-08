@@ -1,6 +1,6 @@
 h1. Devise Example Applications
 
-A list of example Rails applications that demonstrate how to use Devise.
+A list of example Rails applications that demonstrate how to use Devise.xxx
 
 h2. Plataformatec Devise Example
 
