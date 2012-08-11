@@ -168,6 +168,10 @@ h4. Portugal Portuguese (devise.pt-PT.yml)
 "https://gist.github.com/579087":https://gist.github.com/579087 by "@alexreisner":https://github.com/alexreisner
 "https://gist.github.com/1002747":https://gist.github.com/1002747 by "@pama":https://github.com/pama
 
+h4. Romanian (devise.ro.yml)
+
+"https://gist.github.com/3323183":https://gist.github.com/3323183 by "@polmolea":https://github.com/polmolea
+
 h4. Russian (devise.ru.yml)
 
 "https://gist.github.com/1242140":https://gist.github.com/1242140, by "@Antiarchitect":https://github.com/Antiarchitect
