@@ -19,7 +19,7 @@ end
 
 h2. Setting up the views
 
-You will then have to create views for these, fx
+You will then have to create views for these, for example:
 
 @# views/customer/private/registrations/new.html.haml@
 @# views/customer/public/registrations/new.html.haml@
