@@ -60,7 +60,6 @@ Because we call `super` if the user is already confirmed, the first step above i
 
     class ConfirmationsController < Devise::ConfirmationsController
       def show
-        # Should this be resource_class.confirm_by_token(params[:confirmation_token]) ?
         self.resource = resource_class.find_by_confirmation_token(params[:confirmation_token])
         super if resource.confirmed? 
       end
