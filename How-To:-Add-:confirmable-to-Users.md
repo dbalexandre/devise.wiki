@@ -1,6 +1,6 @@
 If you find yourself needing to introduce confirmable to your user model after the application has already been used for sometime, you will end up marking existing users as unconfirmed in the application.
 
-For example, assume that you have a system full of users and you need to implement email notifications for user accounts. In doing this, existing user accounts will be left unconfirmed thus unable to login.
+For example, assume that you have a system full of users and you need to implement email notifications for user accounts. In doing this, existing user accounts will be left unconfirmed thus unable to log in.
 
 Here's how you can introduce confirmable to users while also marking existing users as confirmed.
 
@@ -19,7 +19,7 @@ class AddConfirmableToUsers < ActiveRecord::Migration
     # To avoid a short time window between running the migration and updating all existing
     # users as confirmed, do the following
     User.update_all(:confirmed_at => Time.now)
-    # All existing user accounts should be able to login after this.
+    # All existing user accounts should be able to log in after this.
   end
 
   def down
