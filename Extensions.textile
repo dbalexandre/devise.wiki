@@ -90,3 +90,6 @@ h3. External authentication integration
 
 *devise_shibboleth_authenticatable* - Adds support for "Shibboleth":http://shibboleth.net
 "https://github.com/jgeorge300/devise_shibboleth_authenticatable":https://github.com/jgeorge300/devise_shibboleth_authenticatable
+
+*devise-radius-authenticatable* - Adds support for authenticating against radius servers
+"https://github.com/cbascom/devise-radius-authenticatable":https://github.com/cbascom/devise-radius-authenticatable
