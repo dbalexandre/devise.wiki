@@ -79,9 +79,6 @@ h3. External authentication integration
 *openid_authenticatable* - Adds support for "OpenID":http://openid.net authentication.
 "http://github.com/nbudin/devise_openid_authenticatable":http://github.com/nbudin/devise_openid_authenticatable
 
-*devise_webmoney* - Adds support for "Webmoney":http://www.webmoney.ru authentication
-"http://github.com/SkyEagle/devise_webmoney":http://github.com/SkyEagle/devise_webmoney
-
 *devise_paypal* - Adds support for "Paypal":http://www.paypal.com authentication
 "http://github.com/dwilkie/devise_paypal":http://github.com/dwilkie/devise_paypal
 
