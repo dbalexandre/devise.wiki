@@ -81,6 +81,20 @@ Note: This code for Mongoid does some small things differently than the ActiveRe
   end
 ```
 
+The code below also supports Mongoid but uses the where method and the OR operator to choose between username and email.
+
+```ruby
+  # function to handle user's login via email or username
+  def self.find_for_database_authentication(warden_conditions)
+    conditions = warden_conditions.dup
+    if login = conditions.delete(:login).downcase
+      where(conditions).where('$or' => [ {:username => /^#{Regexp.escape(login)}$/i}, {:email => /^#{Regexp.escape(login)}$/i} ]).first
+    else
+      where(conditions).first
+    end
+  end 
+```
+
 h3. Update your views
 
 # Make sure you have the Devise views in your project so that you can customize them
