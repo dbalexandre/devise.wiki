@@ -81,8 +81,7 @@ Note: This code for Mongoid does some small things differently than the ActiveRe
   end
 ```
 
-The code below also supports Mongoid but uses the where method and the OR operator to choose between username and email.
-
+* The code below also supports Mongoid but uses the where method and the OR operator to choose between username and email.
 ```ruby
   # function to handle user's login via email or username
   def self.find_for_database_authentication(warden_conditions)
