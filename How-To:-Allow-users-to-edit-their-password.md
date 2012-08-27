@@ -1,4 +1,40 @@
-By default, Devise allows users to change their password using the registerable module. But sometimes, developers want to provide their custom actions that change the password. In such cases, the best option is for you to create manually a controller:
+By default, Devise allows users to change their password using the registerable module. 
+
+Here we are gonna to provide few solutions how to allow users to change their password.
+
+**Solution 1.**
+
+Just make such link in your view:
+
+```ruby
+= link_to "Change your password", edit_user_registration_path
+```
+
+Notice: This'll work if you didn't do any modification in your **routes.rb** file such as 
+
+`devise_for :users, :skip => [:registrations]`
+
+**Solution 2.**
+
+Lets suppose that you don't want to allow to sign up but you want to allow to change password for registered users. Just paste this code in **routes.rb**:
+
+```ruby
+devise_for :users, :skip => [:registrations]                                          
+    as :user do
+      get 'users/edit' => 'devise/registrations#edit', :as => 'edit_user_registration'    
+      put 'users' => 'devise/registrations#update', :as => 'user_registration'            
+    end
+```
+
+And then you can make such link in your view:
+
+```ruby
+= link_to "Change your password", edit_user_registration_path
+```
+
+**Solution 3.**
+
+But sometimes, developers want to provide their custom actions that change the password. In such cases, the best option is for you to create manually a controller:
 
 ```ruby
 class UsersController < ApplicationController
