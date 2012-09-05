@@ -1,6 +1,6 @@
 By default, Devise allows users to change their password using the registerable module. 
 
-Here we are going to provide few solutions how to allow users to change their password.
+Here we are going to provide a few solutions on how to allow users to change their password.
 
 **Solution 1.**
 
