@@ -1,15 +1,15 @@
-## Option 1 - Creating an admin model
+## Option 1 - Creating an user model
 
-First generate the model and migration for the Admin role:
+First generate the model and migration for the User role:
 
 ```sh
-$ rails generate devise Admin
+$ rails generate devise User
 ```
 
-Configure your Admin model
+Configure your User model
 
 ```ruby
-class Admin < ActiveRecord::Base
+class User < ActiveRecord::Base
   devise :database_authenticatable, :trackable, :timeoutable, :lockable  
   attr_accessible :email, :password, :password_confirmation
 end
@@ -18,9 +18,9 @@ end
 Adjust the generated migration:
 
 ```ruby
-class DeviseCreateAdmins < ActiveRecord::Migration
+class DeviseCreateUsers < ActiveRecord::Migration
   def self.up
-    create_table(:admins) do |t|
+    create_table(:users) do |t|
       t.database_authenticatable :null => false
       t.trackable
       t.lockable
@@ -29,7 +29,7 @@ class DeviseCreateAdmins < ActiveRecord::Migration
   end
 
   def self.down
-    drop_table :admins
+    drop_table :users
   end
 end
 ```
@@ -37,7 +37,6 @@ end
 Routes should be automatically updated to contain the following
 
 ```ruby
- devise_for :admins
  devise_for :users
 ```
 
