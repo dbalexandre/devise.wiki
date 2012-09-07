@@ -10,6 +10,15 @@ $ for i in `find app/views/devise -name '*.haml'` ; do haml2slim $i ${i%haml}sli
 $ for i in `find app/views/devise -name '*.haml'` ; do rm $i ; done
 ```
 
+h3. On Windows
+
+```cmd
+> gem install haml ruby_parser
+> rails generate devise:views
+> for /r app\views\devise %I in (*) do html2haml -e %I %~dpnI.haml
+> del /f /s /q app\views\devise\*.erb
+```
+
 h2. Explanation
 
 h3. Create Haml views
