@@ -43,9 +43,7 @@ class User < ActiveRecord::Base
 
   private
   def set_default_role
-    if self.role.nil?
-      self.role = Role.find_by_name('registered')
-    end
+    self.role ||= Role.find_by_name('registered')
   end
 end
 ```
