@@ -1,1 +1,1 @@
-Where has this page gone?
+https://github.com/plataformatec/devise/wiki/How-To:-Override-confirmations-so-users-can-pick-their-own-passwords-as-part-of-confirmation-activation
