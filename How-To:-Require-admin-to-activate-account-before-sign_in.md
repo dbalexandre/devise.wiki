@@ -86,7 +86,7 @@ Then in my users controller I have this:
 ```
 ## Email Notifications
 
-Add to `app/model/user.rb`
+Add to `app/models/user.rb`
 
 ```ruby
   after_create :send_admin_mail
