@@ -1,7 +1,7 @@
 ## Code
 In ApplicationController write following:
 
-`
+```
 after_filter :store_location
 def store_location
   session[:previous_urls] ||= []
@@ -12,7 +12,7 @@ end
 def after_sign_in_path_for(resource)
   session[:previous_urls].last || root_path
 end
-`
+```
 
 ## Explanation
 Main idea is to use quese and keep two last visited urls and pick the last one.
