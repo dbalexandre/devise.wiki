@@ -86,7 +86,16 @@ Then in my users controller I have this:
 ```
 ## Email Notifications
 
-(NOTE: still to come)
+Add to `app/model/user.rb`
+
+```ruby
+  after_create :send_admin_mail
+  def send_admin_mail
+    AdminMailer.new_user_waiting_for_approval(self).deliver
+  end
+```
+
+For more details how to send email, see [ActionMailer](http://guides.rubyonrails.org/action_mailer_basics.html)
 
 ## Reset password instructions
 
