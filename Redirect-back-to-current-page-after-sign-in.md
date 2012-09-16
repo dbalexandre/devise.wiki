@@ -1,16 +1,17 @@
 ## Code
 In ApplicationController write following:
-` after_filter :store_location
-` def store_location
-`   session[:previous_urls] ||= []
-`   # store unique urls only
-`   session[:previous_urls].prepend request.fullpath if session[:previous_urls].first != request.fullpath
-`   session[:previous_urls].pop if session[:previous_urls].count > 2
-` end
-` def after_sign_in_path_for(resource)
-`   session[:previous_urls].last || root_path
-` end
-
+`
+after_filter :store_location
+def store_location
+  session[:previous_urls] ||= []
+  # store unique urls only
+  session[:previous_urls].prepend request.fullpath if session[:previous_urls].first != request.fullpath
+  session[:previous_urls].pop if session[:previous_urls].count > 2
+end
+def after_sign_in_path_for(resource)
+  session[:previous_urls].last || root_path
+end
+`
 ## Explanation
 Main idea is to use quese and keep two last visited urls and pick the last one.
 When we are entered to article page, like "/articles/123", then clicked "sign in" and entered "/users/sign_in" page, urls stack will be following:
