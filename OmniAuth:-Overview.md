@@ -9,6 +9,7 @@ The first step then is to add OmniAuth OAuth to our application, this can be don
 ``` ruby
 gem 'omniauth'
 gem 'oauth2'
+gem 'omniauth-facebook'
 ```
 
 As of 1.0.0, Omniauth doesn't contain providers strategies anymore. So you should add the strategies as gems on your Gemfile. Generally, the gem name is "omniauth-#{provider}" where provider can be `:facebook`, `:twitter` or any other provider. For a full list, please check [Omniauth wiki](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
