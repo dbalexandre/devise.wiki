@@ -7,7 +7,8 @@ Since version 1.5, Devise supports OmniAuth 1.0 forward which will be the versio
 The first step then is to add OmniAuth OAuth to our application, this can be done in our Gemfile:
 
 ``` ruby
-gem "omniauth-facebook"
+gem 'omniauth'
+gem 'oauth2'
 ```
 
 As of 1.0.0, Omniauth doesn't contain providers strategies anymore. So you should add the strategies as gems on your Gemfile. Generally, the gem name is "omniauth-#{provider}" where provider can be `:facebook`, `:twitter` or any other provider. For a full list, please check [Omniauth wiki](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
