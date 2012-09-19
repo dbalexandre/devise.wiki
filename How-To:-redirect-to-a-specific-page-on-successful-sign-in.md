@@ -22,7 +22,9 @@ This is pretty straight forward. for an oauth signin, `request.env['omniauth.ori
         if request.referer == sign_in_url                                                                                                                    
           super                                                                                                                                                 
         else                                                                                                                                                    
-          request.referer || stored_location_for(resource) || root_path                                                                                         
+          stored_location_for(resource) || request.referer || root_path                                                                                         
         end                                                                                                                                                     
       end                                                                                                                                                       
     end
+
+If you don't put stored_location_for before request.referer you'll get some weird behaviour and sometimes, you won't get to the stored location.
