@@ -41,7 +41,7 @@ The above example takes care of validating the presence of users' current passwo
 
 Note that you need to tell Devise to route registrations to your new controller in `config/routes.rb`:
 ```ruby
-  devise_for :users, :controllers => { :registrations => "registrations" } do
+  devise_for :users, :controllers => { :registrations => "registrations" }
 ```
 
 Remember, Devise models are like any model in your application. If you want to provide custom behavior, just implement new actions and new controllers. Don't try to bend Devise.
