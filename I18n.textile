@@ -36,7 +36,8 @@ h4. Catalan (devise.ca.yml)
 "https://gist.github.com/1427701":https://gist.github.com/1427701 by "@codegram":https://github.com/codegram and "@jrom":https://github.com/jrom
 
 h4. Chinese Simplified 
-
+devise.zh-CN.yml (for Devise v2.1)
+"https://gist.github.com/3768778":https://gist.github.com/3768778
 devise.zh-CN.yml (for Devise v2.0)
 "https://gist.github.com/1693549":https://gist.github.com/1693549 by "@HungYuHei":https://github.com/HungYuHei
 devise.zh-cn.yml
