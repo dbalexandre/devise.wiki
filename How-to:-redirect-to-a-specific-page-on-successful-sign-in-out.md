@@ -6,3 +6,10 @@ end
 ```
 
 There exists a similar method for sign out; `after_sign_out_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_out_path_for)]
+
+## Keeping user on the same page after signing out
+```
+def after_sign_out_path_for(resource_or_scope)
+  request.referrer
+end
+```
