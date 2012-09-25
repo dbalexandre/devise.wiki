@@ -37,7 +37,7 @@ If you're wondering why we can't just use Devise's built in `sign_in` and `sign_
 If you have trouble using Warden's login_as method with the **capybara-webkit** driver, try setting run_callbacks to false in the login_as struct
 ```ruby
 user = Factory.create(:user)
-login_as(user, :run_callbacks => false)
+login_as(user, :scope => :user, :run_callbacks => false)
 ```
 
 Good luck and happy testing. 
