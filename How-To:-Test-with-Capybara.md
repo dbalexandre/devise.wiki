@@ -33,5 +33,12 @@ Now you should be good to go.
 
 If you're wondering why we can't just use Devise's built in `sign_in` and `sign_out` methods, it's because these require direct access to the request object which is not available while using Capybara. To bundle the functionality of both methods together you can create a helper method. 
 
+## Capybara-Webkit
+If you have trouble using Warden's login_as method with the **capybara-webkit** driver, try setting run_callbacks to false in the login_as struct
+```ruby
+user = Factory.create(:user)
+login_as(user, :run_callbacks => false)
+```
+
 Good luck and happy testing. 
 [Blog post with more details](http://schneems.com/post/15948562424/speed-up-capybara-tests-with-devise)
