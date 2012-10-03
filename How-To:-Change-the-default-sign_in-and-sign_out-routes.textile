@@ -55,10 +55,4 @@ Note that if you are making use of the :sign_out_via configuration option, then 
 
 h2. Another simple way to do the same thing
 
-The devise_for method has a lot of optional parameters to make things easier. If you just want to remove the "users" namespace before all the routes and rename "sign_in", "sign_out" to "login", "logout". Try this way:
-
-```ruby
-  devise_for :users, :path => '', :path_names => {:sign_in => 'login', :sign_out => 'logout'}
-```
-
-The "path" parameter tells Devise not to use namespace (the default value is "users", BTW you CAN NOT give nil instead of ''), Note it affects all routes under scope "users". So if you want to use multiple Devise controllers (like passwords) you should still use the first way.
+The devise_for method has a lot of optional parameters to make things easier. If you just want to remove the "users" namespace before all the routes and rename "sign_in", "sign_out" to "login", "logout". Try this way:if you want to use multiple Devise controllers (like passwords) you should still use the first way.
