@@ -185,6 +185,10 @@ h4. Serbian (ћирилица) (devise.sr.yml)
 
 "https://gist.github.com/2837770":https://gist.github.com/2837770 by "@batamire":https://github.com/batamire (devise >= 2.1)
 
+h4. Serbian (latinica) (devise.sr-Latn.yml)
+
+"https://gist.github.com/3841263":https://gist.github.com/3841263 by "@Maidomax":https://github.com/Maidomax (devise >= 2.1)
+
 h4. Slovak (devise.sk.yml)
 
 "https://gist.github.com/1295185":https://gist.github.com/1295185 by "@marospixel":https://github.com/marospixel
