@@ -155,6 +155,13 @@ h3. Update your views
   +  <p><%= f.label :login %><br />
   +  <%= f.text_field :login %></p>
 ```
+#* confirmations/new.html.erb:
+```diff
+  -  <p><%= f.label :email %><br />
+  -  <%= f.email_field :email %></p>
+  +  <p><%= f.label :login %><br />
+  +  <%= f.text_field :login %></p>
+```
 
 h2. Gmail or me.com Style
 
