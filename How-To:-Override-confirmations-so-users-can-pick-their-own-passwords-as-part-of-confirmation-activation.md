@@ -126,6 +126,18 @@ If not using reconfirmable, update the configuration in `config/intializers/devi
 
 ## For Rails 3 & Devise 1.2x
 
+### Note: If you desire to test this override inheritance using RSpec:
+
+```ruby
+describe ConfirmationsController do
+
+  it "should be a child of Devise::ConfirmationsController" do
+    controller.class.superclass.should eq Devise::ConfirmationsController
+  end
+
+end
+```
+
 ### 1) Override `ConfirmationsController`
 
 ```ruby
