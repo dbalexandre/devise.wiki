@@ -22,7 +22,7 @@ To use Rails 3 and Devise 2.0.0, you must do the same as it was to Devise 1.2.x 
 
 ```ruby
 # app/controllers/confirmations_controller.rb
-class ConfirmationsController < Devise::PasswordsController
+class ConfirmationsController < Devise::ConfirmationsController
   # Remove the first skip_before_filter (:require_no_authentication) if you
   # don't want to enable logged users to access the confirmation page.
   skip_before_filter :require_no_authentication
@@ -130,7 +130,7 @@ If not using reconfirmable, update the configuration in `config/intializers/devi
 
 ```ruby
 # app/controllers/confirmations_controller.rb
-class ConfirmationsController < Devise::PasswordsController
+class ConfirmationsController < Devise::ConfirmationsController
   # Remove the first skip_before_filter (:require_no_authentication) if you
   # don't want to enable logged users to access the confirmation page.
   skip_before_filter :require_no_authentication
