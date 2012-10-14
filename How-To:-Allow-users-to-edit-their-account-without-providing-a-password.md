@@ -17,6 +17,12 @@ In the example above, the user will be able to change any information they want.
 ```ruby
 class RegistrationsController < Devise::RegistrationsController
   def update
+    # required for settings form to submit when password is left blank
+    if params[:user][:password].blank?
+      params[:user].delete("password")
+      params[:user].delete("password_confirmation")
+    end
+
     @user = User.find(current_user.id)
     email_changed = @user.email != params[:user][:email]
     password_changed = !params[:user][:password].empty?
