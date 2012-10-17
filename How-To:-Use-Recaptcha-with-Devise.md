@@ -141,3 +141,5 @@ class SessionsController < Devise::SessionsController
   end
 end
 ```
+
+More info about this: [#2016](https://github.com/plataformatec/devise/issues/2106)
