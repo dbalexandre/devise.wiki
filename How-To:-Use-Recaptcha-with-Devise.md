@@ -105,6 +105,39 @@ end
 The `flash.delete :recaptcha_error` gets rid of the default error from the recaptcha gem, which in my case kept appearing as "incorrect-captcha-sol".
 
 For Devise 2.x change
-```respond_with_navigational(resource) { render_with_scope :new }```
+
+```
+respond_with_navigational(resource) { render_with_scope :new }
+```
+
 into
-```respond_with_navigational(resource) { render :new }```
+
+```
+respond_with_navigational(resource) { render :new }
+```
+
+## Notice! Captcha for Login 
+
+If you want use captcha on your login page, you need to care about a security issue!
+
+By default, Devise has use [`require_no_authentication`](https://github.com/plataformatec/devise/blob/972ac3b5f0d9a0cbc8ff2cbdb0b52044acc5c284/app/controllers/devise_controller.rb#L116) method as before_filter for `Session#new` action.
+
+**That means Devise will auto check login and do login event before you `Session#new` action, so you `verify_recaptcha` check will can't work.**
+
+So you need skip that method like this:
+
+```ruby
+class SessionsController < Devise::SessionsController
+  skip_before_filter :require_no_authentication, :only => [:new]  
+
+  def create
+    if verify_recaptcha
+      super
+    else
+      build_resource
+      flash[:error] = "Captcha has wrong, try a again."
+      respond_with_navigational(resource) { render :new }
+    end    
+  end
+end
+```
