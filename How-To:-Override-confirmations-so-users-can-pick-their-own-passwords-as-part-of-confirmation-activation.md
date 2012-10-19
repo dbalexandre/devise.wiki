@@ -59,6 +59,7 @@ class ConfirmationsController < Devise::ConfirmationsController
       end
     end
     if !@confirmable.errors.empty?
+      self.resource = @confirmable
       render 'devise/confirmations/new' #Change this if you don't have the views on default path 
     end
   end
@@ -179,6 +180,7 @@ class ConfirmationsController < Devise::ConfirmationsController
       end
     end
     if !@confirmable.errors.empty?
+      self.resource = @confirmable
       render_with_scope :new
     end
   end
