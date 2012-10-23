@@ -3,3 +3,5 @@ Devise works mostly out of the box with BackboneJS models.  The only thing that 
 `url: '/users'`
 
 Note: you are setting url not urlRoot.
+
+Update: This will not give you a show route.
