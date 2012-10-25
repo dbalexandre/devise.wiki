@@ -25,7 +25,7 @@ Now all that is left is to override find_for_authentication in your user model
 ```ruby
   # app/models/user.rb
   def self.find_for_authentication(warden_conditions)
-    if subdomain = Subdomain.find_by_subdomain(warden_conditions[:subdomain])
+    if subdomain = Subdomain.find_by_name(warden_conditions[:subdomain])
       subdomain.users.find_by_email(warden_conditions[:email])
     end
   end
