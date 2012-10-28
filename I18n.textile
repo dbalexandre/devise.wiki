@@ -16,7 +16,9 @@ Alternatively use one of the following locale files.
 Place them under config/locales.
 
 h4. Arabic (devise.ar.yml)
+
 "https://gist.github.com/2686633":https://gist.github.com/2686633 by "@tactius":https://github.com/tactius
+"https://gist.github.com/3968291":https://gist.github.com/3968291 by "@TamerShlash":https://github.com/TamerShlash
 
 h4. Brazilian Portuguese (devise.pt-BR.yml)
 
