@@ -16,3 +16,5 @@ You can still use devise views. You basically need to override the methods you m
     end
 
 Remember, it is simply Ruby and Rails after all. Enjoy!
+
+Note that you will need to copy the devise mail views from app/views/devise/mailer to your new mailer folder.  For example, with the MyMailer mailer above, you need to copy the devise mail views to app/views/my_mailer/.  You need to copy over all of the views even if you're only customising one.  For example if you are customising confirmation_instructions.html.erb you also need to copy over reset_password_instructions.html.erb and unlock_instructions.html.erb, or those emails will silently start being sent as blank emails.
