@@ -8,7 +8,6 @@ The first step then is to add OmniAuth OAuth to our application, this can be don
 
 ``` ruby
 gem 'omniauth'
-gem 'oauth2'
 gem 'omniauth-facebook'
 ```
 
