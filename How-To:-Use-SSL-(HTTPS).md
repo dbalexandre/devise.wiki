@@ -1,4 +1,4 @@
-The examples below only show how to make devise views into SSL. Since Rails uses a cookie for it's sessions, it is recommended that the entire website should use SSL for security reasons. 
+The examples below only show how to make devise views into SSL. Since Rails uses a cookie for its sessions, it is recommended that the entire website should use SSL for security reasons. 
 
 Using the [SSL Requirement plugin](https://github.com/retr0h/ssl_requirement):
 
