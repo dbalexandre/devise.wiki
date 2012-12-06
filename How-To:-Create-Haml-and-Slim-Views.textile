@@ -3,20 +3,20 @@ The Haml/Slim view generators were removed from Devise 1.2 . Here is a tutorial 
 h2. Summary
 
 ```sh
-$ gem install haml hpricot ruby_parser slim haml2slim
-$ rails generate devise:views
-$ for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; rm $i ; done
-$ for i in `find app/views/devise -name '*.haml'` ; do haml2slim $i ${i%haml}slim ; done
-$ for i in `find app/views/devise -name '*.haml'` ; do rm $i ; done
+gem install haml hpricot ruby_parser slim haml2slim
+rails generate devise:views
+for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; rm $i ; done
+for i in `find app/views/devise -name '*.haml'` ; do haml2slim $i ${i%haml}slim ; done
+for i in `find app/views/devise -name '*.haml'` ; do rm $i ; done
 ```
 
 h3. On Windows
 
 ```cmd
-> gem install haml ruby_parser
-> rails generate devise:views
-> for /r app\views\devise %I in (*) do html2haml -e %I %~dpnI.haml
-> del /f /s /q app\views\devise\*.erb
+gem install haml ruby_parser
+rails generate devise:views
+for /r app\views\devise %I in (*) do html2haml -e %I %~dpnI.haml
+del /f /s /q app\views\devise\*.erb
 ```
 
 h2. Explanation
@@ -26,39 +26,38 @@ h3. Create Haml views
 The Haml-gem obviously needs to be installed.
 
 ```sh
-$ gem install haml
+gem install haml
 ```
 
 With Haml comes a command line tool called 'html2haml' which will be used. It has some dependencies which are not installed alongside Haml, so you need to install these next.
 
 ```sh
-$ gem install hpricot
-$ gem install ruby_parser
+gem install hpricot ruby_parser
 ```
 
 Next you need run the generator to create the devise views.
 
 ```sh
-$ rails generate devise:views
+rails generate devise:views
 ```
 
 If you have HAML set as default, add the ERB option.
 ```sh
-$ rails generate devise:views -e erb
+rails generate devise:views -e erb
 ```
 
 Now convert the erb-files to Haml with the following command.
 ```sh
-$ for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; done
+for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; done
 ```
 Then, remove erb files from app/views/devise folder.
 ```sh
-$ for i in `find app/views/devise -name '*.erb'` ; do rm $i ; done
+for i in `find app/views/devise -name '*.erb'` ; do rm $i ; done
 ```
 
 Or, in a single step:
 ```sh
-$ for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; rm $i ; done
+for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; rm $i ; done
 ```
 
 h3. Create Slim views
@@ -66,17 +65,17 @@ h3. Create Slim views
 The Slim-gem obviously needs to be installed. We use a gem called 'haml2slim' to create the Slim-views.
 
 ```sh
-$ gem install slim
-$ gem install haml2slim
+gem install slim
+gem install haml2slim
 ```
 
 As we need Haml-views to convert them to Slim-views, you need to follow the steps to create the Haml-views described above. Afterwards the views can be converted with the following command.
 
 ```sh
-$ for i in `find app/views/devise -name '*.haml'` ; do haml2slim $i ${i%haml}slim ; done
+for i in `find app/views/devise -name '*.haml'` ; do haml2slim $i ${i%haml}slim ; done
 ```
 
 Then, remove haml files from app/views/devise folder.
 ```sh
-$ for i in `find app/views/devise -name '*.haml'` ; do rm $i ; done
+for i in `find app/views/devise -name '*.haml'` ; do rm $i ; done
 ```
