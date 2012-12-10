@@ -1,3 +1,7 @@
+**Note**: this setting is now provided by default!
+
+---
+
 In your configuration (devise.rb initializer), set the number of stretches to 1 for your test environment:
 
     config.stretches = Rails.env.test? ? 1 : 10
