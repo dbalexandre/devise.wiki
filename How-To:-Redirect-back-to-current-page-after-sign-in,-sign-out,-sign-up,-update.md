@@ -1,0 +1,30 @@
+## Code
+In ```ApplicationController``` write following:
+
+```
+after_filter :store_location
+def store_location
+  # store last url as long as it isn't a /users path
+  session[:previous_url] = request.fullpath unless request.fullpath =~ /\/users/
+end
+def after_sign_in_path_for(resource)
+  session[:previous_url] || root_path
+end
+```
+
+You may also want to add
+```
+def after_update_path_for(resource)
+  session[:previous_url] || root_path
+end
+```
+or
+```
+def after_sign_out_path_for(resource)
+  session[:previous_url] || root_path
+end
+```
+Be aware, however, that there may be resources available to a signed-in user that would not be available to the anonymous user, so use the ```after_sign_out_path_for``` with caution.
+
+## Explanation
+We only want to keep track of a previous url if it is not a /users url.  This way, it will redirect to the last url that is not involved in the user sign in, sign up, or update process.
