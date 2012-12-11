@@ -60,6 +60,6 @@ Another option is to remove protect_from_forgery from application_controller.rb 
 ```ruby   
 protect_from_forgery :except => :receive_guess
 ```
-
+Last but not least, don't forget to add ```helper_method :current_or_guest_user``` to the controller to make the method accessible in views.
 
     
