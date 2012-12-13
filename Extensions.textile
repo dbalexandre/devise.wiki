@@ -18,6 +18,9 @@ h3. Encryption Support
 *devise_aes_encryptable* - AES-256 Reversible Encryption
 "http://github.com/chicks/devise_aes_encryptable":http://github.com/chicks/devise_aes_encryptable
 
+*devise_account_expireable* - Expire a user account at a specific date / time.
+"https://github.com/j-mcnally/devise_account_expireable":https://github.com/j-mcnally/devise_account_expireable
+
 h3. Mailing List Support
 
 *devise_mailchimp* - MailChimp integration for Devise making it effortless for users to join mailing lists when they register their account.
