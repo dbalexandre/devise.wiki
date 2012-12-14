@@ -23,7 +23,7 @@ You just need to tell Warden that you are providing a custom failure, so it won'
       warden.custom_failure! if performed?
     end</code></pre>
 
-Notice that since Devise 1.2, it won't automatically intercept 401 by default, so you don't need to call warden.custom_failure! as above.
+Notice that since Devise 1.2, Warden won't automatically intercept 401 by default, so you don't need to call warden.custom_failure! as above.
 
 h3. When using Devise + Rails together with HTTP Auth via Nginx or Apache
 
