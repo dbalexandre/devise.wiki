@@ -195,6 +195,11 @@ h4. Slovak (devise.sk.yml)
 
 "https://gist.github.com/1295185":https://gist.github.com/1295185 by "@marospixel":https://github.com/marospixel
 
+h4. Slovenian (devise.sl.yml)
+
+"https://gist.github.com/4337418":https://gist.github.com/4337418 by
+"@samotarnik":https://github.com/samotarnik (Devise 2.1.2)
+
 h4. Spanish (devise.es.yml)
 
 "https://gist.github.com/2125911":https://gist.github.com/2125911 by "@ianmurrays":https://github.com/ianmurrays
