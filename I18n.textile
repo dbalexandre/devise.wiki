@@ -197,8 +197,7 @@ h4. Slovak (devise.sk.yml)
 
 h4. Slovenian (devise.sl.yml)
 
-"https://gist.github.com/4337418":https://gist.github.com/4337418 by
-"@samotarnik":https://github.com/samotarnik (Devise 2.1.2)
+"https://gist.github.com/4337418":https://gist.github.com/4337418 by "@samotarnik":https://github.com/samotarnik (Devise 2.1.2)
 
 h4. Spanish (devise.es.yml)
 
