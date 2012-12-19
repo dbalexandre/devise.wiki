@@ -23,7 +23,7 @@ These Devise examples are accompanied by tutorials.
 
 |_. Author |_. Tutorial and Example App |_. Comments |
 | Fernando Tapia Rico | "Devise, OmniAuth, Mongoid":https://github.com/fertapric/rails3-mongoid-devise-omniauth | Combines Devise and OmniAuth for use with MongoDB |
-| Markus Proske | "Devise and OmniAuth":http://www.communityguides.eu/articles/11 | example and tutorial for OmniAuth and Devise with multiple providers |
+| Markus Proske | "Devise and OmniAuth":http://communityguides.heroku.com/articles/11 | example and tutorial for OmniAuth and Devise with multiple providers |
 
 h2. Other Devise Examples
 
