@@ -73,7 +73,7 @@ Overriding the @find_for_database_authentication@ method allows you to edit data
     if login = conditions.delete(:login).try(:downcase)
       where(conditions).or({ username: login }, { email: login }).first
     else
-      where(conditions)
+      where(conditions).first
     end
   end 
 ```
