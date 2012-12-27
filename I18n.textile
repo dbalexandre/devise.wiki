@@ -107,6 +107,9 @@ h4. German (devise.de.yml)
 "https://gist.github.com/1496869":https://gist.github.com/1496869 (Sie) by "@fschwahn":https://github.com/fschwahn (devise 2.0)
 "https://gist.github.com/1820398":https://gist.github.com/1820398 (Du) by "@ding280":https://github.com/ding280 (devise 2.0)
 
+h4. Greek (devise.gr.yml)
+"https://gist.github.com/4390007":https://gist.github.com/4390007 by "@johndel":https://github.com/johndel
+
 h4. Hungarian (devise.hu.yml)
 
 "https://gist.github.com/716483":https://gist.github.com/716483 by "@czettnersandor":https://github.com/czettnersandor
