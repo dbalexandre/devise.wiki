@@ -135,7 +135,7 @@ change invalid: email or password  to invalid: login or password
 
 h2.  Allow users to recover their password or confirm their account using either username or email address
 
-This section assumes you have run through the steps in _*Allow users to Sign In using their username or password*_. 
+This section assumes you have run through the steps in _*Allow users to Sign In using their username or email*_. 
 
 h3. Configure Devise to use login as reset password or confirmation keys:
 
