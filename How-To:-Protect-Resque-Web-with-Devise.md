@@ -7,7 +7,7 @@ It ships with an extremely simple to use Sinatra app for viewing and managing yo
 ```ruby
 #routes.rb
 ...
-mount Resque::Server.new, :at => ‘/resque’'
+mount Resque::Server.new, :at => '/resque'
 ...
 ```
 
