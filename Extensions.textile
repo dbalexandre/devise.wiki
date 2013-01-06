@@ -50,7 +50,7 @@ h3. Miscellaneous
 *devise_account_expireable* - Expire a user account at a specific date / time.
 "https://github.com/j-mcnally/devise_account_expireable":https://github.com/j-mcnally/devise_account_expireable
 
-*devise_uid* - Add UID stupport to Devise.
+*devise_uid* - Add UID support to Devise. A lot of times, we want a unique ID representing the user model instead of its incremental ID in the database, for example, in API instead of exposing the primary key, we use a random generated unique string to indentify this user.
 "https://github.com/jingweno/devise_uid":https://github.com/jingweno/devise_uid
 
 
