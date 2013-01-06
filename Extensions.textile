@@ -50,6 +50,9 @@ h3. Miscellaneous
 *devise_account_expireable* - Expire a user account at a specific date / time.
 "https://github.com/j-mcnally/devise_account_expireable":https://github.com/j-mcnally/devise_account_expireable
 
+*devise_uid* - Add UID stupport to Devise.
+"https://github.com/jingweno/devise_uid":https://github.com/jingweno/devise_uid
+
 
 h3. External authentication integration
 
