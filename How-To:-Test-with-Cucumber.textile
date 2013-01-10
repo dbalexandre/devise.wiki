@@ -29,8 +29,7 @@ shows the change to the Devise initializer for Cucumber.
 
 Or alternatively, you can simply do a DELETE request to sign out. Example snippet below, where logout url is '/logout'.
 
-<pre><code>
-Given /^I am not signed in$/ do
+<pre><code>Given /^I am not signed in$/ do
   page.driver.submit :delete, "/logout", {}
 end
 </code></pre>
