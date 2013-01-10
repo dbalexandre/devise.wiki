@@ -25,6 +25,16 @@ The example source code here:
 
 shows the change to the Devise initializer for Cucumber.
 
+***
+
+Or alternatively, you can simply do a DELETE request to sign out. Example snippet below, where logout url is '/logout'.
+
+<pre><code>
+Given /^I am not signed in$/ do
+  page.driver.submit :delete, "/logout", {}
+end
+</code></pre>
+
 h3. Authenticating using capybara steps
 
 Cucumber ships with the "capybara":http://github.com/jnicklas/capybara DSL for triggering usual actions a real user would perform. It's a good idea to just sign in as you would do in your browser, for it makes Cucumber steps both solid and straightforward. Examples of such steps, using standard Devise routes and Authenticable, given a route @devise_for :users@, are:
