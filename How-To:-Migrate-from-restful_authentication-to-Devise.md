@@ -1,5 +1,11 @@
 Here is how you have to migrate from restful_authentication to Devise.
 
+You'll need to add two gems in Gemfile:
+```ruby
+  gem 'devise'
+  gem 'devise-encryptable'
+```
+
 In your **model file**, add the below lines
 
 ```ruby
