@@ -73,7 +73,7 @@ And then proceed to implement the view, as below:
 <% end %>
 ```
 
-To use "confirm_password" field to force user to enter old password before updating with the new one: Change @user.update_attributes(params[:user]) to @user.update_with_password(params[:user]) in the controller and add the following to the view code:
+To use "confirm_password" field to force user to enter old password before updating with the new one: Change `@user.update_attributes(params[:user])` to `@user.update_with_password(params[:user])` in the controller and add the following to the view code:
 
 ```ruby
   <div class="field">
