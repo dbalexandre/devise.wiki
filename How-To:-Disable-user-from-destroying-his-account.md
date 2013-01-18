@@ -9,8 +9,8 @@ devise_scope :user do
     path_names: { new: 'sign_up' },
     controller: 'devise/registrations',
     as: :user_registration do
-    get :cancel
-  end
+      get :cancel
+    end
 end
 ```
 
