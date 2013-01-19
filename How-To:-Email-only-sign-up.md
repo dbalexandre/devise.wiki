@@ -1,14 +1,12 @@
 Sometimes, you want a [gradual engagement](http://www.lukew.com/ff/entry.asp?1130) feature where a visitor signs up using only their email address. Or maybe an admin creates user accounts when a client contacts the business. Whatever the logic, the user creates their password after their account is created.
 
-(The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). This page combines Claudio's example code with the code in the comments section of his post and updates everything for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**)
-
 Users will get an email asking them to confirm their email address. A link in the email takes them to a webpage that asks them to set their password. If the user does not set their password, they are not confirmed, they must set their password in order to confirm their account.
 
 You can also keep the default Devise sign up where a new user enters both an email and password. In that case, just skip the first step.
 
 Note: if you use multiple user resource tables (like :clients and :admins) see the example at the bottom.
 
-Note: the following view code uses [formtastic](https://github.com/justinfrench/formtastic) and [haml](https://github.com/haml/haml) gems because they make the code cleaner, with less typing. See [simple_form](https://github.com/plataformatec/simple_form) for another easy way to create forms.
+(This technique was first documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). The following steps combine Claudio's example code with code contributed in the comments section of his post and updates everything for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**. The following view code uses [formtastic](https://github.com/justinfrench/formtastic) and [haml](https://github.com/haml/haml) gems because they make the code cleaner, with less typing. See [simple_form](https://github.com/plataformatec/simple_form) for another easy way to create forms.)
 
 ### 1. Modify the #new view in app/view/users/registrations (optional step)
 
