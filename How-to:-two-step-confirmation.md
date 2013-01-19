@@ -1,5 +1,5 @@
-Sorry, but someone deleted this page that I spent a lot of time creating and maintaining. :(
+There are at least two approaches in the wiki for two-step confirmation:
 
-It was based on [this blog post](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). I'll try to restore it. Meanwhile, enjoy this approach:
+[How To: Email only sign up](https://github.com/plataformatec/devise/wiki/How-To:-Override-confirmations-so-users-can-pick-their-own-passwords-as-part-of-confirmation-activation) -- a simple method allowing users to sign up using only their email. They are sent a confirmation email with a link. Clicking on that link loads a webpage where they must submit a valid password before their account is marked as confirmed.
 
-https://github.com/plataformatec/devise/wiki/How-To:-Override-confirmations-so-users-can-pick-their-own-passwords-as-part-of-confirmation-activation
+[How To: Override confirmations so users can pick their own passwords as part of confirmation activation](https://github.com/plataformatec/devise/wiki/How-To:-Override-confirmations-so-users-can-pick-their-own-passwords-as-part-of-confirmation-activation) -- a slightly more complex method that accomplishes the same thing.
