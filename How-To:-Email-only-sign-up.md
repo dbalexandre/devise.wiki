@@ -1,16 +1,20 @@
-Sometimes, you want a "gradual engagement" feature where a visitor signs up using only their email address. Or maybe a user account is setup when a client contacts the business, an admin creates an account for the client, and an email confirmation is sent to the client. Whatever the logic, the visitor creates their password at a later date.
+Sometimes, you want a [gradual engagement](http://www.lukew.com/ff/entry.asp?1130) feature where a visitor signs up using only their email address. Or maybe an admin creates user accounts when a client contacts the business. Whatever the logic, the user creates their password after their account is created.
 
-The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). This page combines Claudio's example code with the code in the comments section of his post and updates everything for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**
+(The following technique was documented by [Claudio Marai](http://blog.devinterface.com/2011/05/two-step-signup-with-devise/). This page combines Claudio's example code with the code in the comments section of his post and updates everything for Devise 2. **NOTE: This is for Rails 3 and Devise ~> 2.0**)
 
-After performing the following modifications, you will be able to create accounts on behalf of users and a confirmation email will be sent to each user created. When the user clicks the link in the email to confirm their account, they will be asked to set their password. You can also (optionally) have a sign-up process that asks users for only their email, to make sign-up as simple as possible. Again, the user will be sent a confirmation email and during the confirmation process will be asked to set their password. If the user does not set their password, they will not be confirmed; they must set their password before their account can be confirmed.
+Users will get an email asking them to confirm their email address. A link in the email takes them to a webpage that asks them to set their password. If the user does not set their password, they are not confirmed, they must set their password in order to confirm their account.
 
-If you use multiple resources (like :clients and :admins) there is an example at the bottom of this page.
+You can also keep the default Devise sign up where a new user enters both an email and password. In that case, just skip the first step.
 
-### 1. Modify the #new view in app/view/users/registrations (optional)
+Note: if you use multiple user resource tables (like :clients and :admins) see the example at the bottom.
 
-We want to make this easy on the new user, so just ask for their email address and forget about passwords for now. (These examples use the [formtastic](https://github.com/justinfrench/formtastic) and [haml](https://github.com/haml/haml) gems because they're both fantastic, they make the example cleaner, and it's less typing. Also see [simple_form](https://github.com/plataformatec/simple_form) for easier form creation.)
+Note: the following view code uses [formtastic](https://github.com/justinfrench/formtastic) and [haml](https://github.com/haml/haml) gems because they make the code cleaner, with less typing. See [simple_form](https://github.com/plataformatec/simple_form) for another easy way to create forms.
 
-This modification is optional -- if you skip this modification, the user will be asked to create a password when they sign up and everything works as usual. But you'll need to do all the following modifications if you want an admin or the system to create the user, the user is sent a confirmation email, and the user creates their password during the confirmation process.
+### 1. Modify the #new view in app/view/users/registrations (optional step)
+
+This step is optional: This modification allows a user to sign up with only their email address. Skip this step if you're only interested in allowing admins to create users with only an email address.
+
+You want to make it easy for new users to sign up -- just ask for their email address and not worry about passwords for now. That's the "gradual engagement" approach!
 
     %h2 Sign up. All we need is your email address.
     = semantic_form_for(resource, :as => resource_name, :url => user_registration_path(resource)) do |form|
@@ -56,7 +60,7 @@ We need a convenient way to test that :password_confirmation matches :password a
 
 Create a new controller app/controllers/confirmations_controller.rb to overwrite Devise's #show. If the user is already confirmed, they are only confirming a change in email address so call super. And do you remember calling #confirm_path in the #show view? The #confirm method will be called when the user submits the form. But we'll only confirm the user if :password matches :password_confirmation, otherwise re-render the #show view so the user can try again.
 
-Because we call `super` if the user is already confirmed, the first step above is optional and only desired if you want to create a ["gradual engagement"](http://www.lukew.com/ff/entry.asp?1130) type of sign-up.
+Calling `super` if the user is already confirmed makes the first step (above) optional and only needed if you want a ["gradual engagement"](http://www.lukew.com/ff/entry.asp?1130) sign-up.
 
     class ConfirmationsController < Devise::ConfirmationsController
       def show
