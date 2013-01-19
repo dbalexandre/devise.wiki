@@ -9,13 +9,12 @@ gem "devise-async"
 ```
 
 ### For Devise >= 2.1.1
-Include `Devise::Async::Model` to your Devise model
+Add `:async` to the list of modules to include in your model's `devise` call.
 
 ```ruby
 class User < ActiveRecord::Base
-  devise :database_authenticatable, :confirmable # etc ...
+  devise :database_authenticatable, :async, :confirmable # etc ...
 
-  include Devise::Async::Model # should be below call to `devise`
 end
 ```
 
