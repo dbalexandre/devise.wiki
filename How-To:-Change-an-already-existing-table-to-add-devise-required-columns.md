@@ -17,7 +17,7 @@ class AddDeviseColumnsToUser < ActiveRecord::Migration
 end
 ```
 
-Note: If your existing users table already has a column `email`, then Devise's `t.database_authenticatable` will fail, because it tries to add `email` again. `t.database_authenticatable` will add two columns, `email` and `encrypted_password`. If `email` already exists, then just manually add the `encrypted_password`, in lieu of `t.database_authenticatable`:
+Note: If your existing users table already has a column `email`, then Devise's `t.database_authenticatable` will fail, because it tries to add `email` again. `t.database_authenticatable` will add two columns, `email` and `encrypted_password`. If `email` already exists, then just manually add the `encrypted_password`, in line of `t.database_authenticatable`:
 
 ```
   t.string :encrypted_password, :null => false, :default => '', :limit => 128
