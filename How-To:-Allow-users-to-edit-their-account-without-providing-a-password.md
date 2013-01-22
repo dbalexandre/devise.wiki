@@ -25,12 +25,11 @@ In the example above, the user will be able to change any information they want.
 class RegistrationsController < Devise::RegistrationsController
   def update
     @user = User.find(current_user.id)
-    email_changed = @user.email != params[:user][:email]
-    password_changed = !params[:user][:password].empty?
 
-    successfully_updated = if email_changed or password_changed
+    successfully_updated = if needs_password?(@user, params)
       @user.update_with_password(params[:user])
     else
+      params[:user].delete(:current_password)
       @user.update_without_password(params[:user])
     end
 
@@ -42,6 +41,16 @@ class RegistrationsController < Devise::RegistrationsController
     else
       render "edit"
     end
+  end
+
+  private
+
+  # check if we need password to update user data
+  # ie if password or email was changed
+  # extend this as needed
+  def needs_password?(user, params)
+    user.email != params[:user][:email] ||
+      !params[:user][:password].empty?
   end
 end
 ```
