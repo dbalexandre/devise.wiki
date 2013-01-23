@@ -10,7 +10,7 @@ include Warden::Test::Helpers
 Warden.test_mode!
 ```
 
-Then you can make a call to the warden helper `login_as` and specifying the `:scope => :user` to 'log in' a test user.
+Then you can make a call to the warden helper `login_as` with a user resource and specifying the `:scope => :user` to 'log in' a test user.
 
 ```ruby
 user = Factory.create(:user)
