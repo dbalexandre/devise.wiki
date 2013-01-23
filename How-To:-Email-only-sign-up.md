@@ -14,6 +14,7 @@ This step is optional: This modification allows a user to sign up with only thei
 
 You want to make it easy for new users to sign up -- just ask for their email address and not worry about passwords for now. That's the "gradual engagement" approach!
 
+```haml
     %h2 Sign up. All we need is your email address.
     = semantic_form_for(resource, :as => resource_name, :url => user_registration_path(resource)) do |form|
       = devise_error_messages!
@@ -22,11 +23,12 @@ You want to make it easy for new users to sign up -- just ask for their email ad
       = form.actions do
         = form.action :submit, :label => "Sign up"
     = render 'shared/links'
-
+```
 ### 2. Create a #show view in app/view/confirmations
 
 In this view, we ask the new user to create a password and confirm it. We embed the confirmation_token in a hidden input field so that the controller will receive it. (We'll explain the confirm_path in a later step):
 
+```haml
     %h2 You're almost done! Now create a password to securely access your account.
     = semantic_form_for(resource, :as => resource_name, :url => confirm_path) do |form|
       = devise_error_messages!
@@ -36,11 +38,13 @@ In this view, we ask the new user to create a password and confirm it. We embed 
         = form.input :confirmation_token, :as => :hidden
       = form.actions do
         = form.action :submit, :label => 'Confirm Account'
+```
 
 ### 3. Create a #password_match? method and overwrite Devise's #password_required?
 
 We need a convenient way to test that :password_confirmation matches :password and report any errors. We also need to overwrite Devise's #password_required? method so the user can sign up without specifying a password. So in your model, add these public methods:
 
+```ruby
     class User < ActiveRecord::Base
       def password_required?
         super if confirmed?
@@ -53,6 +57,7 @@ We need a convenient way to test that :password_confirmation matches :password a
         password == password_confirmation && !password.blank?
       end
     end
+```
 
 ### 4. Overwrite the Devise confirmations controller's #show
 
@@ -60,6 +65,7 @@ Create a new controller app/controllers/confirmations_controller.rb to overwrite
 
 Calling `super` if the user is already confirmed makes the first step (above) optional and only needed if you want a ["gradual engagement"](http://www.lukew.com/ff/entry.asp?1130) sign-up.
 
+```ruby
     class ConfirmationsController < Devise::ConfirmationsController
       def show
         self.resource = resource_class.find_by_confirmation_token(params[:confirmation_token])
@@ -77,16 +83,19 @@ Calling `super` if the user is already confirmed makes the first step (above) op
         end
       end
     end
+```
 
 ### 5. Tell Devise to use the new controller
 
 Finally, tell Devise about the new controller and its #confirm action. (Notice the pluralized resource name in the #devise_for method call and the singular resource name in the #devise_scope method call):
 
+```ruby
     devise_for :users, :controllers => {:confirmations => 'confirmations'}
 
     devise_scope :user do
       put "/confirm" => "confirmations#confirm"
     end
+```
 
 ## Examples for multiple resources
 
@@ -94,6 +103,7 @@ Here's an example for multiple resources, which is why we use `resource` and `re
 
 First, the routes:
 
+```ruby
     devise_for :clients,     :controllers => {:confirmations => 'confirmations'}
     devise_for :admins,      :controllers => {:confirmations => 'confirmations'}
     devise_for :supervisors, :controllers => {:confirmations => 'confirmations'}
@@ -107,11 +117,13 @@ First, the routes:
     devise_scope :supervisor do
       put "/supervisors/confirm" => "confirmations#confirm", :as => :supervisor_confirm
     end
+```
 
 You have to create app/views/clients/registrations/new.html.haml, app/views/admins/registrations/new.html.haml, and app/views/supervisor/registrations/new.html.haml templates.
 
 Next, the #show view (we just change the confirm_path helper call):
 
+```haml
     %h2 You're almost done! Now create a password to securely access your account.
     = semantic_form_for(resource, :as => resource_name, :url => send(:"#{resource_name}_confirm_path")) do |form|
       = devise_error_messages!
@@ -121,3 +133,4 @@ Next, the #show view (we just change the confirm_path helper call):
         = form.input :confirmation_token, :as => :hidden
       = form.actions do
         = form.action :submit, :label => 'Confirm Account'
+```
