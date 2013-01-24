@@ -48,4 +48,4 @@ Now the trick is defining those helper methods in other controllers. Assuming yo
 
 Another advantage of this method is that you don't need to alter the default devise forms. Just move them into a partial and render them wherever you want.
 
-Source: http://pupeno.com/blog/show-a-devise-log-in-form-in-another-page/
+Source: "http://pupeno.com/blog/show-a-devise-log-in-form-in-another-page/":http://pupeno.com/blog/show-a-devise-log-in-form-in-another-page/
