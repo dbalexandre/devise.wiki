@@ -40,3 +40,21 @@ If not using reconfirmable, update the configuration in `config/intializers/devi
 ```ruby
 config.reconfirmable = false
 ```
+
+### Allowing Unconfirmed Access
+If you want to add a "grace period" where unconfirmed users may still login, use the `allow_unconfirmed_access_for` config option (which defaults to 0):  
+
+```ruby
+# in Devise Initializer
+config.allow_unconfirmed_access_for = 365.days
+```
+
+Alternatively, you may want to skip required confirmation all-together:
+
+```ruby
+# in User.rb
+protected
+def confirmation_required?
+  false
+end
+```
