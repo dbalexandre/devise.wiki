@@ -66,6 +66,7 @@ h4. Croatian (devise.hr.yml)
 
 h4. Czech (devise.cs.yml)
 
+"https://gist.github.com/2864510":https://gist.github.com/2864510 by "@jnv":https://github.com/jnv (Devise 2.2.2)
 "https://gist.github.com/889553":https://gist.github.com/889553 by "@bver":https://github.com/bver
 
 h4. Danish (devise.da.yml)
