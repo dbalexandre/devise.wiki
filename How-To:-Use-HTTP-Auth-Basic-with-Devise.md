@@ -1,5 +1,5 @@
 The following is a sample for a Api Controller that will allow http basic and run it through your exisiting devise configuration.
-
+```ruby
 class Api::ApiController < ApplicationController
 
   before_filter :check_auth
@@ -15,3 +15,4 @@ class Api::ApiController < ApplicationController
   end
 
 end
+```
