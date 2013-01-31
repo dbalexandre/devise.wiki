@@ -40,5 +40,14 @@ user = Factory.create(:user)
 login_as(user, :scope => :user, :run_callbacks => false)
 ```
 
+## If your login works using Capybara/Rack::Test, but not in Capybara/Selenium
+make sure to set transactional fixtures to false in your Rspec spec_helper.rb file
+```ruby
+RSpec.configure do |config|
+    config.use_transactional_fixtures = false
+end
+```
+See answers here for details: http://stackoverflow.com/questions/6154687/rails-integration-test-with-selenium-as-webdriver-cant-sign-in
+
 Good luck and happy testing. 
 [Blog post with more details](http://schneems.com/post/15948562424/speed-up-capybara-tests-with-devise)
