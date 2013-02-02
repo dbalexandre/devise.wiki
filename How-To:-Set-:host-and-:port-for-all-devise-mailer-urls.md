@@ -4,34 +4,34 @@ Create a file in app/concerns called default_url_options.rb. Depending on your v
 
 In this file put something like the following:
 
-`module DefaultUrlOptions
+    module DefaultUrlOptions
+      
+      # Including this file sets the default url options. This is useful for mailers or background jobs
+      
+      def default_url_options
+        {
+          :host => host,
+          :port => port
+        }
+      end
+      
+    private
   
-  # Including this file sets the default url options. This is useful for mailers or background jobs
-  
-  def default_url_options
-    {
-      :host => host,
-      :port => port
-    }
-  end
-  
-private
-  
-  def host
-    # Your logic for figuring out what the hostname should be
-  end
-  
-  def port
-    # Your logic for figuring out what the port should be
-  end
-  
-end`
+      def host
+        # Your logic for figuring out what the hostname should be
+      end
+      
+      def port
+        # Your logic for figuring out what the port should be
+      end
+      
+    end
 
 Next, just include this module in your devise mailer:
 
-`class UserMailer < Devise::Mailer   
-  include DefaultUrlOptions
-
-end`
+    class UserMailer < Devise::Mailer   
+      include DefaultUrlOptions
+    
+    end
 
 It's worthwhile noting that you'll need to be able to figure out the host and port in the above example without having access to any request object as mailers and background jobs run outside the context of the request.
