@@ -1,4 +1,4 @@
-If you find yourself needing to set a :host and :port for your mailer url's (e.g. when sending a reset password link) follow the instructions for overriding the devise mailer here and then follow these steps:
+If you find yourself needing to set a :host and :port for your mailer url's (e.g. when sending a reset password link) [follow the instructions for overriding the devise mailer](https://github.com/plataformatec/devise/wiki/How-To:-Use-custom-mailer) and then follow these steps:
 
 Create a file in app/concerns called default_url_options.rb. Depending on your version of Rails you might need to add a setting to your environment that loads files from this folder automatically.
 
