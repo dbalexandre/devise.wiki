@@ -13,3 +13,5 @@ Here's a convenience method for same:
         user.valid_password?(password) ? user : nil
       end
     end
+
+Addendum: If you use confirmable, and don't want to authenticate the user if she isn't confirmed yet, you also need to call "active_for_authentication?"
