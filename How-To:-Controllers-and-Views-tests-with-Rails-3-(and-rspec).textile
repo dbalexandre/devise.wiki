@@ -92,7 +92,7 @@ h2. Authenticated routes in Rails 3
 
 If you choose to authenticate in routes.rb, you lose the ability to test your routes via assert_routing (which combines assert_recognizes and assert_generates, so you lose them also). It's a limitation in Rails: Rack runs first and checks your routing information but since functional/controller tests run at the controller level, you cannot provide authentication information to Rack which means request.env['warden'] is nil and Devise generates one of the following errors:
 
-```
+```text
 NoMethodError: undefined method 'authenticate!' for nil:NilClass
 NoMethodError: undefined method 'authenticate?' for nil:NilClass
 ```
