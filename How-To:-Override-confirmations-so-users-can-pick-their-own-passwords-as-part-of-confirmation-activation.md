@@ -6,7 +6,7 @@ Here's how to add this functionality to your website, by overriding Devise's `Co
 
 ## As a service preview
 
-The website may provide a few days to confirm the account and, in the mean time, allow the "pending" user to use all of the website features, as a "service preview"; or it could limit the features scope. This could prove useful for SaaS, for instance. If the confirmation is not performed within a certain time range, the account is disabled somehow.
+The website may provide a few ways to confirm the account and, in the mean time, allow the "pending" user to use all of the website features, as a "service preview"; or it could limit the features scope. This could prove useful for SaaS, for instance. If the confirmation is not performed within a certain time range, the account is disabled somehow.
 
 If you do want to allow for a "service preview", in `config/initializer/devise.rb`, set `confirm_within` (Devise < 2.0) or `allow_unconfirmed_access_for` (Devise 2.0+) config key to a value like `2.days` or anything suitable for your requirements.
 
