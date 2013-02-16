@@ -53,6 +53,8 @@ h3. Miscellaneous
 *devise_uid* - Add UID support to Devise. A lot of times, we want a unique ID representing the user model instead of its incremental ID in the database, for example, in API instead of exposing the primary key, we use a random generated unique string to indentify this user.
 "https://github.com/jingweno/devise_uid":https://github.com/jingweno/devise_uid
 
+*devise_session_expirable* - Devise timeoutable's paranoid cousin. Enforces time-limited sessions by rejecting sessions which are not timestamped.
+"https://github.com/teleological/devise_session_expirable":https://github.com/teleological/devise_session_expirable
 
 h3. External authentication integration
 
