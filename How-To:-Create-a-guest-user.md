@@ -24,7 +24,7 @@ class ApplicationController < ActionController::Base
   # find guest_user object associated with the current session,
   # creating one as needed
   def guest_user
-    User.find(session[:guest_user_id] ||= create_guest_user.id)
+    User.find_by_id(session[:guest_user_id] ||= create_guest_user.id)
   end
 
   private
