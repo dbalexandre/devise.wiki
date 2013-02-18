@@ -69,7 +69,7 @@ Calling `super` if the user is already confirmed makes the first step (above) op
     class ConfirmationsController < Devise::ConfirmationsController
       def show
         self.resource = resource_class.find_by_confirmation_token(params[:confirmation_token])
-        super if resource.confirmed? 
+        super if resource.nil? or resource.confirmed?
       end
 
       def confirm
