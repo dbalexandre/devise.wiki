@@ -157,6 +157,7 @@ h4. Norwegian Bokmål (devise.nb.yml)
 
 "https://gist.github.com/902531":https://gist.github.com/902531 by "@bonkowski":https://github.com/bonkowski and "@kjbekkelund":https://github.com/kjbekkelund
 "https://gist.github.com/2492889":https://gist.github.com/2492889 by "@henningjensen":https://github.com/henningjensen (devise 2.0)
+"https://gist.github.com/4978170":https://gist.github.com/4978170 by "@badeball":https://github.com/badeball  (Devise 2.2.3)
 
 h4. Persian (devise.fa.yml)
 
