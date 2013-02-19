@@ -62,6 +62,14 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET",
 
 On Engine Yard Cloud servers, the CA file is located at `/etc/ssl/certs/ca-certificates.crt`.
 
+On OS/X, for development only, it may be easiest just to disable certificate verification because the certificates are stored in the keychain, not the file system:
+
+``` ruby
+require "omniauth-facebook"
+OpenSSL::SSL::VERIFY_PEER = OpenSSL::SSL::VERIFY_NONE if Rails.env.development? 
+config.omniauth :facebook, "APP_ID", "APP_SECRET"
+```
+
 A deeper discussion of this error can be found here: https://github.com/intridea/omniauth/issues/260
 
 After configuring your strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
