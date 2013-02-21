@@ -75,7 +75,7 @@ A deeper discussion of this error can be found here: https://github.com/intridea
 After configuring your strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
 
 ``` ruby
-devise :omniauthable
+devise :omniauthable, :omniauth_providers => [:facebook]
 ```
 
 _Note: If you're running a rails server, you'll need to restart it to recognize the change in the Devise Initializer or adding :omniauthable to your User model will create an error_
@@ -242,7 +242,7 @@ To alter the permissions requested, add the :scope option. See [Using OAuth 2.0 
 After configuring the strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
 
 ``` ruby
-devise :omniauthable
+devise :omniauthable, :omniauth_providers => [:google_oauth2]
 ```
 
 _Note: If you're running a rails server, you'll need to restart it to recognize the change in the Devise Initializer or adding :omniauthable to your User model will create an error_
