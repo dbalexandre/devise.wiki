@@ -13,24 +13,15 @@ Here is the basic information to get started: [Getting Started](https://github.c
 There are many "how-to" articles that have been contributed by the community. Here's a small sample:
 
 * [How To: Upgrade to Devise 2.2](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.2)
-* [How To: Upgrade to Devise 2.1](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.1)
-* [How To: Upgrade to Devise 2.0](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0)
 * [How To: Add an Admin role](https://github.com/plataformatec/devise/wiki/How-To:-Add-an-Admin-role)
 * [How To: Add sign_in, sign_out, and sign_up links to your layout template](https://github.com/plataformatec/devise/wiki/How-To:-Add-sign_in,-sign_out,-and-sign_up-links-to-your-layout-template)
 * [How To: Change overwrite the redirect path after destroying a session (signing out)](https://github.com/plataformatec/devise/wiki/How-To:-Change-the-redirect-path-after-destroying-a-session-i.e.-signing-out)
-* [How To: Allow users to edit their account without providing a password](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-edit-their-account-without-providing-a-password)
-* [How To: Allow users to sign_in using their username or email address](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-sign-in-using-their-username-or-email-address)
 * [How To: Change the default sign_in and sign_out routes](https://github.com/plataformatec/devise/wiki/How-To:-Change-the-default-sign_in-and-sign_out-routes)
-* [How To: Create a custom encryptor](https://github.com/plataformatec/devise/wiki/How-To:-Create-a-custom-encryptor)
+* [How To: Allow users to sign_in using their username or email address](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-sign-in-using-their-username-or-email-address)
 * [How To: Customize the redirect after a user edits their profile](https://github.com/plataformatec/devise/wiki/How-To:-Customize-the-redirect-after-a-user-edits-their-profile)
-* [How To: Display a custom sign_in form anywhere in your app](https://github.com/plataformatec/devise/wiki/How-To:-Display-a-custom-sign_in-form-anywhere-in-your-app)
 * [How To: Redirect to a specific page on successful sign in out](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in-out)
 * [How To: Test with Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
-* [How To: Controllers and Views tests with Rails 3 (and rspec)](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-and-Views-tests-with-Rails-3-(and-rspec\))
-* [How To: Use HTTP Authentication](https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Basic-Authentication)
-* [How To: How to add devise required columns to an existing users table](https://github.com/plataformatec/devise/wiki/How-To:-change-an-already-existing-table-to-add-devise-required-columns)
-* [How To: Email-only sign-up](https://github.com/plataformatec/devise/wiki/How To: Email-only sign-up)
-* ...and LOTS [more](http://github.com/plataformatec/devise/wiki/_pages)...!
+* ...and LOTS [more](http://github.com/plataformatec/devise/wiki/How-Tos)...!
 
 You can view all of the available "how-to" articles here: [[http://github.com/plataformatec/devise/wiki/_pages]]
 
