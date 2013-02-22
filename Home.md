@@ -8,7 +8,7 @@ You can view all of the available wiki pages here: [[http://github.com/plataform
 
 Here is the basic information to get started: [Getting Started](https://github.com/plataformatec/devise#getting-started)
 
-### How To's
+### How Tos
 
 There are many "how-to" articles that have been contributed by the community. Here's a small sample:
 
