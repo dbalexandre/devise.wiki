@@ -10,7 +10,7 @@ Here is the basic information to get started: [Getting Started](https://github.c
 
 ### How Tos
 
-There are many "how-to" articles that have been contributed by the community. Here's a small sample:
+There are many ["how-to" articles](http://github.com/plataformatec/devise/wiki/How-Tos) that have been contributed by the community. Here are some common How-Tos:
 
 * [How To: Upgrade to Devise 2.2](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.2)
 * [How To: Add an Admin role](https://github.com/plataformatec/devise/wiki/How-To:-Add-an-Admin-role)
@@ -21,7 +21,6 @@ There are many "how-to" articles that have been contributed by the community. He
 * [How To: Customize the redirect after a user edits their profile](https://github.com/plataformatec/devise/wiki/How-To:-Customize-the-redirect-after-a-user-edits-their-profile)
 * [How To: Redirect to a specific page on successful sign in out](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in-out)
 * [How To: Test with Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
-* ...and LOTS [more](http://github.com/plataformatec/devise/wiki/How-Tos)...!
 
 You can view all of the available "how-to" articles here: [[http://github.com/plataformatec/devise/wiki/_pages]]
 
