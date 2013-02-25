@@ -32,7 +32,6 @@ class RegistrationsController < Devise::RegistrationsController
       # remove the virtual current_password attribute update_without_password
       # doesn't know how to ignore it
       params[:user].delete(:current_password)
-
       @user.update_without_password(params[:user])
     end
 
