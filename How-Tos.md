@@ -25,7 +25,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Do not redirect to login page after session timeout](https://github.com/plataformatec/devise/wiki/How-To:-Do-not-redirect-to-login-page-after-session-timeout)
 * [Create a guest user](https://github.com/plataformatec/devise/wiki/How-To:-Create-a-guest-user)
 * [Allow users to edit their password](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-edit-their-password)
-
+* [Require authentication for all pages and avoid "You need to sign in..." message when hitting the application root](https://github.com/plataformatec/devise/wiki/How-To:-Require-authentication-for-all-pages)
 
 ## View/Content Customization
 
