@@ -46,7 +46,7 @@ And if you run into an OpenSSL error like this:
 OpenSSL::SSL::SSLError (SSL_connect returned=1 errno=0 state=SSLv3 read server certificate B: certificate verify failed):
 ```
 
-Then you need to explicitly tell omniauth where to locate your ca_certificates file.  This can be done with the following (depending on the OS you are running on):
+Then you need to explicitly tell omniauth where to locate your ca_certificates file. Either use the [certified gem](https://github.com/stevegraham/certified) or this method: (depending on the OS you are running on):
 
 ``` ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET",
