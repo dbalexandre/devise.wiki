@@ -3,7 +3,7 @@ The Haml/Slim view generators were removed from Devise 1.2 . Here is a tutorial 
 h2. Summary
 
 ```sh
-gem install haml hpricot ruby_parser slim haml2slim
+gem install haml html2haml hpricot ruby_parser slim haml2slim
 rails generate devise:views
 for i in `find app/views/devise -name '*.erb'` ; do html2haml -e $i ${i%erb}haml ; rm $i ; done
 for i in `find app/views/devise -name '*.haml'` ; do haml2slim $i ${i%haml}slim ; done
@@ -29,10 +29,10 @@ The Haml-gem obviously needs to be installed.
 gem install haml
 ```
 
-With Haml comes a command line tool called 'html2haml' which will be used. It has some dependencies which are not installed alongside Haml, so you need to install these next.
+We also need a tool called 'html2haml' which was formely a part of the 'haml' gem but now it is a separate one. It has some dependencies which are not installed alongside Haml, so you need to install these next.
 
 ```sh
-gem install hpricot ruby_parser
+gem install html2haml hpricot ruby_parser
 ```
 
 Next you need run the generator to create the devise views.
