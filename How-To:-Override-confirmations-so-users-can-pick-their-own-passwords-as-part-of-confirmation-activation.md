@@ -94,13 +94,15 @@ end
   devise_for :users, :controllers => { :confirmations => "confirmations" }
 ```
 
-### 3) Change `only_if_unconfirmed` method on your model
-
-`Devise::Models:unless_confirmed` method doesn't exist in Devise 2.0.0 anymore. Instead you should use `pending_any_confirmation`.
+### 3) Add these methods to your model
 
 ```ruby
 def only_if_unconfirmed
   pending_any_confirmation {yield}
+end
+
+def has_no_password?
+  self.encrypted_password.blank?
 end
 ```
 
