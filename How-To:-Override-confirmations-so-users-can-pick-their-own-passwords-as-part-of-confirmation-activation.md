@@ -88,7 +88,13 @@ class ConfirmationsController < Devise::ConfirmationsController
 end
 ```
 
-### 2) Change `only_if_unconfirmed` method on your model
+### 2) Update `config/routes.rb`
+
+```ruby
+  devise_for :users, :controllers => { :confirmations => "confirmations" }
+```
+
+### 3) Change `only_if_unconfirmed` method on your model
 
 `Devise::Models:unless_confirmed` method doesn't exist in Devise 2.0.0 anymore. Instead you should use `pending_any_confirmation`.
 
@@ -98,7 +104,7 @@ def only_if_unconfirmed
 end
 ```
 
-### 3) Lists the database fields explicitly for your migrations
+### 4) Lists the database fields explicitly for your migrations
 
 Since Devise 2.0 helper methods for your migrations are no longer included. Instead, it explicitly lists the database fields.
 
@@ -120,7 +126,7 @@ class AddUserConfirmable < ActiveRecord::Migration
 end
 ```
 
-### 4) Update `config/intializers/devise.rb`
+### 5) Update `config/intializers/devise.rb`
 If not using reconfirmable, update the configuration in `config/intializers/devise.rb`
 
     config.reconfirmable = false
