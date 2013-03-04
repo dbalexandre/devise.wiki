@@ -88,34 +88,17 @@ class ConfirmationsController < Devise::ConfirmationsController
 end
 ```
 
-### 2) Update `config/routes.rb`
+### 2) Change `only_if_unconfirmed` method on your model:
+
+`Devise::Models:unless_confirmed` method doesn't exist in Devise 2.0.0 anymore. Instead you should use `pending_any_confirmation`.
 
 ```ruby
-  devise_for :users, :controllers => { :confirmations => "confirmations" }
+def only_if_unconfirmed
+  pending_any_confirmation {yield}
+end
 ```
 
-### 4) Add these methods to your user model:
-
-```ruby
-  # new function to set the password without knowing the current password used in our confirmation controller. 
-  def attempt_set_password(params)
-    p = {}
-    p[:password] = params[:password]
-    p[:password_confirmation] = params[:password_confirmation]
-    update_attributes(p)
-  end
-  # new function to return whether a password has been set
-  def has_no_password?
-    self.encrypted_password.blank?
-  end
-  
-  # new function to provide access to protected method unless_confirmed
-  def only_if_unconfirmed
-    unless_confirmed {yield}
-  end
-```
-
-### 4) Lists the database fields explicitly for your migrations
+### 3) Lists the database fields explicitly for your migrations
 
 Since Devise 2.0 helper methods for your migrations are no longer included. Instead, it explicitly lists the database fields.
 
@@ -137,7 +120,7 @@ class AddUserConfirmable < ActiveRecord::Migration
 end
 ```
 
-### 5) Update `config/intializers/devise.rb`
+### 4) Update `config/intializers/devise.rb`
 If not using reconfirmable, update the configuration in `config/intializers/devise.rb`
 
     config.reconfirmable = false
