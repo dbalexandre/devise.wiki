@@ -1,4 +1,6 @@
-If you would like to specify custom layouts for Devise controllers, you have two main options:
+If you simply want to use a custom layout across every Devise views, you can simply create a layout and name it `devise.html.erb`.
+
+If you would like be more specific about how your custom layouts for Devise, you have two main options:
 
 1. Define layouts in the ApplicationController
 1. Define layouts in config (config/environment.rb for rails 2, config/application.rb in rails 3)
