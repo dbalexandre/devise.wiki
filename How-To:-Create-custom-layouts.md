@@ -12,7 +12,7 @@ By using the `devise_controller?` helper you can determine when a Devise control
 class ApplicationController < ActionController::Base
   layout :layout_by_resource
 
-  protected
+  pros
 
   def layout_by_resource
     if devise_controller?
