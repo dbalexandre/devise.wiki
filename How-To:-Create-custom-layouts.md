@@ -40,6 +40,8 @@ def layout_by_resource
 end
 ```
 
+Note that if you have a `devise.html.erb` layout, it will take precedence over a layout specified in ApplicationController.
+
 ## Define in config
 You can also set the layout for specific Devise controllers using a callback in config/environment.rb (rails 2) or config/application.rb (rails 3). This needs to be done in a `to_prepare` callback because it's executed once in production and before each request in development.
 
