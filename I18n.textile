@@ -188,6 +188,7 @@ h4. Russian (devise.ru.yml)
 [GEM] "https://rubygems.org/gems/devise-russian":https://rubygems.org/gems/devise-russian by "@korobkov":https://github.com/korobkov
 "https://gist.github.com/428668":https://gist.github.com/428668, by "@sergio-fry":https://github.com/sergio-fry
 "https://github.com/kiote/devise-rus":https://github.com/kiote/devise-rus (devise 2.0.1 +)
+"https://gist.github.com/5168083":https://gist.github.com/5168083, by "EvilFaeton":https://github.com/EvilFaeton (devise >= 2.2)
 
 h4. Serbian (ћирилица) (devise.sr.yml)
 
