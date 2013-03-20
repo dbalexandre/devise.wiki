@@ -35,7 +35,7 @@ Next, add `:registerable` and `:confirmable` to the User model:
 devise :registerable, :confirmable
 ```
 
-If not using reconfirmable, update the configuration in `config/intializers/devise.rb`
+If not using reconfirmable, update the configuration in `config/initializers/devise.rb`
 
 ```ruby
 config.reconfirmable = false
