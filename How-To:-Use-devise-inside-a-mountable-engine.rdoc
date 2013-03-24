@@ -1,4 +1,3 @@
-
 = How to use Devise Inside a Mountable Engine
 
 http://github.com/BrucePerens/perens-instant-user/
@@ -20,4 +19,9 @@ Perens::InstantUser::Engine.routes.draw do
     module: :devise
   }
 end
+```
+
+Finally, add the following line to your lib/name_of_engine.rb:
+```ruby
+require 'devise'
 ```
