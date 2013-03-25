@@ -38,3 +38,11 @@ Now when you do a @link_to@ in your Devise mailer template, you can specify a @:
 link_to 'Click here to finish setting up your account on RightBonus',
   confirmation_url(@resource, :confirmation_token => @resource.confirmation_token, :subdomain => @resource.subdomain)
 ```
+
+**for devise-2.2.3
+This seems to be sufficient :
+
+```ruby
+link_to 'Click here to finish setting up your account on RightBonus',
+  confirmation_url(@resource, :confirmation_token => @resource.confirmation_token, :subdomain => "my_subdomain")
+```
