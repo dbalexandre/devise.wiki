@@ -20,7 +20,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Redirect to a specific page on successful sign in and sign out](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in-and-sign-out)
 * [Redirect to a specific page on successful sign in or sign out](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in-or-sign-out)
 * [Redirect to a specific page on successful sign in out](https://github.com/plataformatec/devise/wiki/How-to:-redirect-to-a-specific-page-on-successful-sign-in-out)
-* [Redirect to a specific page on successful sign up (registration)](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-up-(registration)
+* [Redirect to a specific page on successful sign up (registration)](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-up-%28registration%29)
 * [Redirect to a specific page when the user can not be authenticated](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-when-the-user-can-not-be-authenticated)
 * [Do not redirect to login page after session timeout](https://github.com/plataformatec/devise/wiki/How-To:-Do-not-redirect-to-login-page-after-session-timeout)
 * [Create a guest user](https://github.com/plataformatec/devise/wiki/How-To:-Create-a-guest-user)
