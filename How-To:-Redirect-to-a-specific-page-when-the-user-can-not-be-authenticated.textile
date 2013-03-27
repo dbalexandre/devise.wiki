@@ -70,3 +70,5 @@ And add the following in config/initializers/devise.rb:
     manager.failure_app = CustomFailure
   end
 ```
+
+See further explanation at http://stackoverflow.com/questions/4180386/redirecting-issues-when-user-cannot-sign-in-using-devise
