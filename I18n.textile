@@ -128,8 +128,9 @@ h4. Indonesian (devise.id.yml)
 "https://gist.github.com/754652":https://gist.github.com/754652, by "@yulrizka":https://github.com/yulrizka
 
 h4. Italian (devise.it.yml)
+"https://gist.github.com/fuzziness/5262777":https://gist.github.com/fuzziness/5262777, by "@fuzziness":https://github.com/fuzziness (Devise 2.2)
+"https://gist.github.com/fuzziness/5261396":https://gist.github.com/fuzziness/5261396, by "@fuzziness":https://github.com/fuzziness (Devise 2.1)
 "https://gist.github.com/1170644":https://gist.github.com/1170644 by "@mcanato":https://github.com/mcanato
-"https://gist.github.com/2731634":https://gist.github.com/2731634 by "@fuzziness":https://github.com/fuzziness (Devise 2.1.0)
 
 h4. Japanese (devise.ja.yml)
 
