@@ -236,3 +236,4 @@ h4. Vietnamese (device.vi.yml)
 h4. Ukrainian (devise.uk.yml)
 
 "https://gist.github.com/1502781":https://gist.github.com/1502781 by "@kolodiazhnyi":https://github.com/kolodiazhnyi
+"https://gist.github.com/emeraldMaster/5270173":https://gist.github.com/emeraldMaster/5270173 (devise >= 2.2)
