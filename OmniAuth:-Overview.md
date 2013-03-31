@@ -402,8 +402,17 @@ gem 'omniauth-google-apps'
 
 Devise initializer:
 
+Add on top of the file
+
+```ruby
+require 'openid/store/filesystem'
+```
+
 ``` ruby
-config.omniauth :google_apps, :store => OpenID::Store::Filesystem.new('/tmp'), :domain => 'gmail.com'
+Devise.setup do |config|
+ ...
+ config.omniauth :google_apps, :store => OpenID::Store::Filesystem.new('/tmp'), :domain => 'gmail.com'
+ ...
 ```
 
 User Model:
@@ -431,5 +440,5 @@ end
 View:
 
 ``` ruby
-link_to 'GMail', user_omniauth_authorize_path(:google_apps)
+<%= link_to 'GMail', user_omniauth_authorize_path(:google_apps) %>
 ```
