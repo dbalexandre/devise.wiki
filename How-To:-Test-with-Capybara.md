@@ -16,6 +16,13 @@ Then you can make a call to the warden helper `login_as` with a user resource an
 user = Factory.create(:user)
 login_as(user, :scope => :user)
 ```
+If you are using devise's confirmable module, you will need to also ensure that the newly created user also has the 'confirmed_at' field filled in: 
+
+```ruby
+user = Factory.create(:user)
+user.confirmed_at = Time.now
+user.save
+```
 
 To make sure this works correctly you will need to reset warden after each test you can do this by calling
 
