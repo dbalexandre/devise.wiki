@@ -345,7 +345,7 @@ config.omniauth :open_id, :store => OpenID::Store::Filesystem.new('/tmp'), :name
 Add the following definition in models/user.rb
 
 ``` ruby
-devise :omniauthable #followed by anything else you need
+devise :omniauthable, :omniauth_providers => [:google_apps]
 
 def self.find_for_open_id(access_token, signed_in_resource=nil)
   data = access_token.info
