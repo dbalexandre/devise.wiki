@@ -4,7 +4,7 @@ Overwrite the `active_for_authentication?` method in your model (User) and add y
 
 ```ruby
       def active_for_authentication?
-        # Comment out the below debug statement to view the properties of the returned self model values.
+        # Uncomment the below debug statement to view the properties of the returned self model values.
         # logger.debug self.to_yaml
         	
         super && account_active?
