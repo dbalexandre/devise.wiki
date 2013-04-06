@@ -189,6 +189,19 @@ And that is all you need! After you get your integration working, it's time to w
 
 [https://github.com/intridea/omniauth/wiki/Integration-Testing](https://github.com/intridea/omniauth/wiki/Integration-Testing)
 
+# Facebook "Invalid Credentials" Error
+
+Facebook made a recent age (March/April 2013) that causes Devise to break.  This is not Devise specific, but results in a rather non-helpful "Invalid Credentials" message.
+
+Some debug output (if you force it) will result in:
+```
+{"error":{"message":"The request is invalid because the app is configured as a desktop app","type":"OAuthException","code":1}}
+```
+
+The solution is simply to configure your app as a Web Page App by going to:
+Go into your Facebook Developers app settings, to advanced settings, header 'Authentication' , and set App Type = Web
+
+
 # Using OmniAuth without other authentications
 
 If you are using ONLY omniauth authentication, you need to define a route named new_user_session (if not defined, root will be used). Below is an example of such routes (you don't need to include it if you are also using database or other authentication with omniauth):
