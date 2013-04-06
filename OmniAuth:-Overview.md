@@ -191,7 +191,7 @@ And that is all you need! After you get your integration working, it's time to w
 
 # Facebook "Invalid Credentials" Error
 
-Facebook made a recent change (March/April 2013) that causes Devise to break.  This is not Devise specific, but results in a rather non-helpful "Invalid Credentials" message.
+Facebook made a recent change (March/April 2013) that causes Devise to break.  This is not Devise specific, but results in a rather unhelpful "Invalid Credentials" message.
 
 Some debug output (if you force it) will result in:
 ```
