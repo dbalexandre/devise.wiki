@@ -46,3 +46,12 @@ This seems to be sufficient :
 link_to 'Click here to finish setting up your account on RightBonus',
   confirmation_url(@resource, :confirmation_token => @resource.confirmation_token, :subdomain => "my_subdomain")
 ```
+
+**NOTE** You must configure the default_url_options[:host] value in your environment configs for this solution to work properly.
+
+```ruby
+# config/environments/development.rb
+config.action_mailer.default_url_options = { :host => 'localhost' }
+```
+
+Configure each environment accordingly and things should work as expected.
