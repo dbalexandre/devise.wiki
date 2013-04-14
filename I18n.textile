@@ -149,6 +149,7 @@ h4. Latvian (devise.lv.yml)
 h4. Lithuanian (devise.lt.yml)
 
 "https://gist.github.com/432788":https://gist.github.com/432788 by "@pacifists":https://github.com/pacifists
+"https://gist.github.com/jpalumickas/5382166":https://gist.github.com/jpalumickas/5382166 by "@jpalumickas":https://github.com/jpalumickas (Devise 2.2)
 
 h4. Malaysian (devise.my.yml)
 
