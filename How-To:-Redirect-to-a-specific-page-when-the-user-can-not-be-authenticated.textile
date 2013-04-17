@@ -5,21 +5,23 @@ For this example we want to use the entire URL with a particular sub-domain. Dev
 h2. Rails 3
 
 ```ruby
-  class CustomFailure < Devise::FailureApp
-    def redirect_url
-      #return super unless [:worker, :employer, :user].include?(scope) #make it specific to a scope
-       new_user_session_url(:subdomain => 'secure')
-    end
-
-    # You need to override respond to eliminate recall
-    def respond
-      if http_auth?
-        http_auth
-      else
-        redirect
-      end
+class CustomFailure < Devise::FailureApp
+  def redirect_url
+    if warden_options[:scope] == :user
+      new_user_registration_path
+    else
+      new_user_registration_path
     end
   end
+  def respond
+    if http_auth?
+      http_auth
+    else
+      redirect
+    end
+  end
+end
+
 ```
 And add the following in config/initializers/devise.rb:
 
