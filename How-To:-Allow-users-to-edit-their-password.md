@@ -7,7 +7,7 @@ Here we are going to provide a few solutions on how to allow users to change the
 Just make such link in your view:
 
 ```ruby
-= link_to "Change your password", edit_user_registration_path
+<%= link_to "Change your password", edit_user_registration_path %>
 ```
 
 Notice: This'll work if you didn't do any modification in your **routes.rb** file such as 
