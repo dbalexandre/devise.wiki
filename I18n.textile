@@ -31,6 +31,7 @@ h4. Brazilian Portuguese (devise.pt-BR.yml)
 
 h4. Bulgarian (devise.bg.yml)
 
+"https://gist.github.com/5487275":https://gist.github.com/5487275 for Devise 2.2.3 by "@mitio":https://github.com/mitio
 "https://gist.github.com/2021786":https://gist.github.com/2021786 by "@bbatsov":https://github.com/bbatsov
 
 h4. Catalan (devise.ca.yml)
