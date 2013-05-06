@@ -65,7 +65,7 @@ Feel free to add your own how-to and categorize it in this list.
 ## Testing
 
 * [Capybara](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Capybara)
-* [Controllers and View tests with Rails 3 (and rspec)](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-and-Views-tests-with-Rails-3-(and-rspec\))
+* [Controllers tests with Rails 3 (and rspec)](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-tests-with-Rails-3-(and-rspec\))
 * [Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
 * [OmniAuth: Testing](https://github.com/plataformatec/devise/wiki/OmniAuth:--Testing)
 * [Rspec with devise and machinist](https://github.com/plataformatec/devise/wiki/How-To:-Rspec-with-devise-and-machinist)
