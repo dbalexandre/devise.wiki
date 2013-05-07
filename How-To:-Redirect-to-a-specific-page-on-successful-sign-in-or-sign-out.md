@@ -17,11 +17,14 @@ If what you really want is to change the way `/` redirects for logged-in vs. una
 
 ```ruby
   authenticated :user do
-    root to: 'welcome#index'
+    root to: 'welcome#index', as: :authenticated_root
   end
 
   root to: 'landing#index'
 ```
+
+#### Route Naming Note
+As of Rails 4+, two routes with the same **name** will raise an exception at app load time. In the above example, it is important to note that the two routes respond to the same URL but they have two different route names (`authenticated_root_path` and `root_path`).
 
 ### After signing out
 
