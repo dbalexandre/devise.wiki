@@ -2,7 +2,10 @@ In case your app requires users to be authenticated for all pages and to avoid t
 
 ```ruby
 authenticated :user do
-  root :to => 'home#index'
+  root :to => 'home#index', :as => :authenticated_root
 end
 root :to => redirect('/users/sign_in')
 ```
+
+#### Route Naming Note
+As of Rails 4+, two routes with the same **name** will raise an exception at app load time. In the above example, it is important to note that the two routes respond to the same URL but they have two different route names (`authenticated_root_path` and `root_path`).
