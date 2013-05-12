@@ -38,7 +38,7 @@ Next come the sign_up links.  Again, these can be substituted with something els
 <% end %>
 ```
 
-Then use these templates in your `layouts/application.html.erb`, like this:
+Then use these templates in your <code>layouts/application.html.erb</code>, like this:
 
 ```erb
 # layouts/application.html.erb
@@ -49,7 +49,7 @@ Then use these templates in your `layouts/application.html.erb`, like this:
 <%= yield %>
 ```
 
-Add some menu styling to the css (here for a horizontal menu):
+Add some menu styling to the CSS (here for a horizontal menu):
 
 ```css
 ul.hmenu {
@@ -62,5 +62,3 @@ ul.hmenu li {
   display: inline;  
 }
 ```
-
-Enjoy!!!
