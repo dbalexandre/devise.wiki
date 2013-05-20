@@ -148,7 +148,7 @@ def self.find_for_facebook_oauth(auth, signed_in_resource=nil)
 end
 ```
 
-The method above simply tries to find an existing user by e-mail or create one with a random password otherwise. Note that this is simply an example. Your application must take precautions if using `User.find_by_email` to link an existing User with a Facebook account.
+The method above simply tries to find an existing user by uid or create one with a random password otherwise.
  
 Notice that Devise RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
 
