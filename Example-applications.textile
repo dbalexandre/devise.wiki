@@ -33,6 +33,7 @@ Starter apps that use Devise.
 | Andi Altendorfer | "Community Base Application (CBA)":http://github.com/iboard/CBA | Devise, OmniAuth, Mongoid, CanCan, Paperclip, etc. |
 | W.R. de Vos | "rails_template":https://github.com/foxycoder/rails_template | Devise, Oauth with Facebook and Google login, Mongoid, Cancan, Carrierwave, Rspec, Cucumber |
 | Rendered Text | "BaseApp":https://github.com/renderedtext/base-app | PostgreSQL, jQuery, RSpec, Cucumber, Devise, FB login, admin system |
+| Michael Lang | "Lazy Registration":https://github.com/mwlang/lazy_registration_demos | Rails 4, Ruby 2, Devise 3.0 |
 
 h2. Older Examples
 
