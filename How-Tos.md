@@ -33,6 +33,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Custom mailer](https://github.com/plataformatec/devise/wiki/How-To:-Use-custom-mailer)
 * [I18n](https://github.com/plataformatec/devise/wiki/I18n)
 * [Set :host and :port for all devise mailer urls](https://github.com/plataformatec/devise/wiki/How-To:-Set-:host-and-:port-for-all-devise-mailer-urls)
+* [Override devise_error_messages! for use in views](https://github.com/plataformatec/devise/wiki/Override-devise_error_messages!-for-views)
 
 
 ## Custom Authentication Methods
