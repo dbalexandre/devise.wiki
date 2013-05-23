@@ -2,29 +2,31 @@ The `devise_error_messages!` method is overridden by adding a `devise_helper.rb`
 
 The standard implementation (below) can be cut and paste in then tweaked to your requirements.  It can also be helpful to define a convenience method to check for their presence in your views:
 
-    module DeviseHelper
-      def devise_error_messages!
-        return "" if resource.errors.empty?
-    
-        messages = resource.errors.full_messages.map { |msg| content_tag(:li, msg) }.join
-        sentence = I18n.t("errors.messages.not_saved",
-                          :count => resource.errors.count,
-                          :resource => resource.class.model_name.human.downcase)
+```ruby
+module DeviseHelper
+  def devise_error_messages!
+    return "" if resource.errors.empty?
 
-        html = <<-HTML
-        <div id="error_explanation">
-          <h2>#{sentence}</h2>
-          <ul>#{messages}</ul>
-        </div>
-        HTML
-    
-        html.html_safe
-      end
+    messages = resource.errors.full_messages.map { |msg| content_tag(:li, msg) }.join
+    sentence = I18n.t("errors.messages.not_saved",
+                      :count => resource.errors.count,
+                      :resource => resource.class.model_name.human.downcase)
 
-      def devise_error_messages?
-        resource.errors.empty? ? false : true
-      end
+    html = <<-HTML
+    <div id="error_explanation">
+      <h2>#{sentence}</h2>
+      <ul>#{messages}</ul>
+    </div>
+    HTML
 
-    end
+    html.html_safe
+  end
+
+  def devise_error_messages?
+    resource.errors.empty? ? false : true
+  end
+
+end
+```
 
 More information at [this StackOverflow thread](http://stackoverflow.com/questions/4101641/rails-devise-handling-devise-error-messages).
