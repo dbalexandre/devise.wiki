@@ -12,7 +12,7 @@ One approach to a non-regex email validation is documented at
 N.B. If your goal is to replace, not supplement, Devise's email validator, the same blog also outlines how to here:
 "http://my.rails-royce.org/2010/10/20/rails-how-to-skip-or-remove-validations-in-a-model/":http://my.rails-royce.org/2010/10/20/rails-how-to-skip-or-remove-validations-in-a-model/
 
-If you goal is to supplement, but not replace, the Devise email validation, the approach is simpler:
+If your goal is to supplement, but not replace, the Devise email validation, the approach is simpler:
 
 1) Add to your User model:
 
