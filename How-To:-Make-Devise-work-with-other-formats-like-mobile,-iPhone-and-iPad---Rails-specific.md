@@ -27,7 +27,7 @@ end
 ```
 This code has to correspond to your format (ie: :to_ios, :to_ipad, :to_mobile)
 
-5.Add your format to config/initilaizers/mime_types.rb
+5.Add your format to config/initializers/mime_types.rb
 
 ```ruby
 Mime::Type.register_alias "text/html", :ios
