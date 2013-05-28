@@ -16,14 +16,14 @@ As of 1.0.0, Omniauth doesn't contain providers strategies anymore. So you shoul
 Add columns "provider" and "uid" to your User model. 
 
 ``` rails
-rails g migration AddColumnsToUsers provider:string uid:string
+rails g migration AddColumnsToUsers provider uid name
 rake db:migrate
 ```
 
 Then, if you are using "attr_accessible" in your User Model, remember to add :provider and :uid.
 
 ``` ruby
-attr_accessible :provider, :uid
+attr_accessible :provider, :uid, :name
 ```
 
 Next, you need to declare the provider in your config/initializers/devise.rb and require it (if it wasn't required automatically by bundler yet):
