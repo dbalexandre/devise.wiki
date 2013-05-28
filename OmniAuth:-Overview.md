@@ -13,7 +13,7 @@ gem 'omniauth-facebook'
 
 As of 1.0.0, Omniauth doesn't contain providers strategies anymore. So you should add the strategies as gems on your Gemfile. Generally, the gem name is "omniauth-#{provider}" where provider can be `:facebook`, `:twitter` or any other provider. For a full list, please check [Omniauth wiki](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
 
-Add columns "provider" and "uid" to your User model. 
+Add columns "provider", "uid" and "name" to your User model. 
 
 ``` rails
 rails g migration AddColumnsToUsers provider uid name
