@@ -104,6 +104,7 @@ h4. French (devise.fr.yml)
 
 h4. German (devise.de.yml)
 
+"https://gist.github.com/tigg/5706626":https://gist.github.com/tigg/5706626 (Sie) by "@tigg":https://github.com/tigg (Devise 2.2)
 "https://gist.github.com/520859":https://gist.github.com/520859 (Sie) by "@chrugail":https://github.com/chrugail
 "https://gist.github.com/624775":https://gist.github.com/624775 (Du) by "@mrjfk10":https://github.com/mrjfk10
 "https://gist.github.com/960718":https://gist.github.com/960718 (Du auch) by "@punkrats":https://github.com/punkrats
