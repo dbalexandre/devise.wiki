@@ -29,3 +29,14 @@ You can see the list of columns generated automatically by Devise here:
 https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0-migration-schema-style
 
 Note: it is sometimes easier to just delete the table and re-create it using Devise instead of trying to retrofit Devise into your table. 
+
+### Adding devise to existing model in the 2.0+ migration schema
+You will still have errors in your migration with the 2.0 schema, if you have existing fields such as email.
+
+To eliminate migration errors on duplicate fields, use `t.change` as shown below.
+
+```
+t.change :email, :string,     :null => false, :default => "" 
+```
+
+Notice that for `t.change` to work, you have to specify the type for the field being changed. In the case of the email migration above, the email field was of type string.
