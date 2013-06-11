@@ -234,8 +234,9 @@ h4. Turkish (device.tr.yml)
 
 "https://gist.github.com/1564962":https://gist.github.com/1564962 by "@cihad":https://github.com/cihad
 
-h4. Vietnamese (device.vi.yml)
+h4. Vietnamese (devise.vi.yml)
 
+"https://gist.github.com/anhkind/5744189":https://gist.github.com/anhkind/5744189 by "@anhkind":https://github.com/anhkind
 "https://gist.github.com/1802699":https://gist.github.com/1802699 by "@stnguyen":https://github.com/stnguyen
 
 h4. Ukrainian (devise.uk.yml)
