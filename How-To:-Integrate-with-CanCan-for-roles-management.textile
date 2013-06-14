@@ -4,4 +4,4 @@ Here is a detailed guide about how to implement Devise with CanCan:
 
 You might also want to do it the easy way :
 
-[[How To: Use CanCan + Devise, The easy way.]]
+[[How to: Use cancan devise, the easy way.]]
