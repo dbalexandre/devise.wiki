@@ -11,8 +11,8 @@ You may now use your `MyMailer` in the same way as any other mailer. In case you
 You can still use devise views. You basically need to override the methods you mentioned and call `super` after:
 
     def confirmation_instructions(record, opts={})
-      headers["Custom-header"] = "Bar"
       super
+      headers["Custom-header"] = "Bar"
     end
 
 You will also need to copy the devise mail views from `app/views/devise/mailer` to your new mailer folder. 
