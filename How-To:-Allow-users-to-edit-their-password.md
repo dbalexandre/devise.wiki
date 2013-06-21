@@ -44,13 +44,29 @@ class UsersController < ApplicationController
 
   def update_password
     @user = User.find(current_user.id)
-    if @user.update_attributes(params[:user])
+    if @user.update_attributes(user_params)
       # Sign in the user by passing validation in case his password changed
       sign_in @user, :bypass => true
       redirect_to root_path
     else
       render "edit"
     end
+  end
+
+  private
+
+  def user_params
+    params.required(:user).permit(:password, :password_confirmation)
+  end
+end
+```
+
+The route should be the following:
+
+```ruby
+resource :user, only: [:show] do
+  collection do
+    patch 'update_password'
   end
 end
 ```
@@ -73,7 +89,7 @@ And then proceed to implement the view, as below:
 <% end %>
 ```
 
-To use "confirm_password" field to force user to enter old password before updating with the new one: Change `@user.update_attributes(params[:user])` to `@user.update_with_password(params[:user])` in the controller and add the following to the view code:
+To use "confirm_password" field to force user to enter old password before updating with the new one: Change `@user.update_attributes(params[:user])` to `@user.update_with_password(params[:user])` in the controller along with adding `:current_password` to the permitted parameters, then and add the following to the view code:
 
 ```ruby
   <div class="field">
