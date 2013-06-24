@@ -53,3 +53,4 @@ Devise comes with OmniAuth support out of the box since version 1.2.rc. You can 
 ### More!
 
 You can view all of the available wiki pages here: [[http://github.com/plataformatec/devise/wiki/_pages]]  
+[Devise on HackerNotes](http://www.thehackernotes.com/plataformatec/devise)
