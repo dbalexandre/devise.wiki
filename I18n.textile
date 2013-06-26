@@ -206,7 +206,7 @@ h4. Serbian (latinica) (devise.sr-Latn.yml)
 h4. Slovak (devise.sk.yml)
 
 "https://gist.github.com/1295185":https://gist.github.com/1295185 by "@marospixel":https://github.com/marospixel
-"https://gist.github.com/istana/5867221":https://gist.github.com/istana/5867221 by "@istana":https://github.com/istana/
+"https://gist.github.com/istana/5867221":https://gist.github.com/istana/5867221 by "@istana":https://github.com/istana/ (for Devise 2.2, 3.0)
 
 h4. Slovenian (devise.sl.yml)
 
