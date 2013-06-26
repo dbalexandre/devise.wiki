@@ -224,7 +224,7 @@ h4. Spanish (devise.es.yml)
 "https://gist.github.com/1330093":https://gist.github.com/1330093 (Mexico - Usted) by "@albertopadilla":https://github.com/albertopadilla
 "https://gist.github.com/1330091":https://gist.github.com/1330091 (Mexico - Tú) by "@albertopadilla":https://github.com/albertopadilla
 "https://gist.github.com/2231938":https://gist.github.com/2231938 (Guatemala - Tu - devise 2.0.4) by "@sartip":https://github.com/sartip
-"https://gist.github.com/5711132":https://gist.github.com/5711132 (Usted) (for devise 2.2.4) by "@apat":https://github.com/apat
+"https://gist.github.com/5864124":https://gist.github.com/5864124 (Neutral Spanish [tú] for devise 3.0.0) by "@pzin":https://github.com/pzin
 
 h4. Swedish (devise.sv.yml)
 
