@@ -1,3 +1,5 @@
+**NOTE**: HTTP Basic authentication is implemented by Devise so no code is required, only configuration.  See https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Basic-Authentication for instructions.
+
 The following is a sample for a Api Controller that will allow http basic and run it through your exisiting devise configuration.
 ```ruby
 class Api::ApiController < ApplicationController
