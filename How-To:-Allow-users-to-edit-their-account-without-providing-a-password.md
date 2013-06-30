@@ -65,6 +65,34 @@ Note that you need to tell Devise to route registrations to your new controller 
 
 Remember, Devise models are like any model in your application. If you want to provide custom behavior, just implement new actions and new controllers. Don't try to bend Devise.
 
+#### Strong Parameters with Rails 4
+
+With the induction of Strong Parameters, you will need to specify permitted parameters in your overridden controllers. For example:
+
+```ruby
+class ApplicationController < ActionController::Base
+  before_filter :configure_permitted_parameters, if: :devise_controller?
+
+  protected
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.for(:sign_up) do |u|
+      u.permit(:first_name, :last_name, :username, :email, :password, :password_confirmation)
+    end
+    devise_parameter_sanitizer.for(:account_update) do |u|
+      u.permit(:first_name, :last_name, :username, :email, :password, :password_confirmation)
+    end
+  end
+end
+```
+And then change update calls, like so: 
+
+```ruby
+@user.update_with_password(devise_parameter_sanitizer.for(:account_update))
+```
+
+Refer to Devise [README](https://github.com/plataformatec/devise#strong-parameters) for lazy and non-lazy ways implementations of accomplishing this.
+
 ### Using with Apotomo
 
 Add the following line in your [Apotomo](https://github.com/apotonick/apotomo) widget class:
