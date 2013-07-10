@@ -24,7 +24,7 @@ class AddConfirmableToUsers < ActiveRecord::Migration
   end
 
   def down
-    remove_column :users, :unconfirmed_email, :confirmation_token, :confirmed_at, :confirmation_sent_at
+    remove_column :users, :confirmation_token, :confirmed_at, :confirmation_sent_at
     # remove_column :users, :unconfirmed_email # Only if using reconfirmable
   end
 end
