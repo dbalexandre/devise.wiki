@@ -2,7 +2,11 @@ Devise will by default redirect to the root_path. However, if you defined a `use
 
 ```ruby
 match '/welcome' => "welcome#index", as: :user_root
+
+Using  Rails 4
+get '/welcome' => "welcome#index", as: :user_root
 ```
+
 
 If you want more fine grained control, you can simply override `after_sign_in_path_for`:
 
