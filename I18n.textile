@@ -17,8 +17,8 @@ Place them under config/locales.
 
 h4. Arabic (devise.ar.yml)
 
+"https://gist.github.com/TamerShlash/3968291":https://gist.github.com/3968291 (for devise v2.2.4) by "@TamerShlash":https://github.com/TamerShlash
 "https://gist.github.com/2686633":https://gist.github.com/2686633 by "@tactius":https://github.com/tactius
-"https://gist.github.com/3968291":https://gist.github.com/3968291 (for devise v2.0.4) by "@TamerShlash":https://github.com/TamerShlash
 
 h4. Brazilian Portuguese (devise.pt-BR.yml)
 
