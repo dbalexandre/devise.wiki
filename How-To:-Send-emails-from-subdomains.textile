@@ -22,11 +22,11 @@ module SubdomainHelper
 end
 ```
 
-The next step is crucial. Make sure that Devise mixes in your new subdomain helper in @config/application.rb@
+The next step is crucial. Make sure that Devise mixes in your new subdomain helper in @config/initializers/devise.rb@
 
 ```ruby
-    config.to_prepare do
-      Devise::Mailer.class_eval do 
+    Devise.setup do |config|
+      config.mailer.class_eval do 
         helper :subdomain 
       end
     end
