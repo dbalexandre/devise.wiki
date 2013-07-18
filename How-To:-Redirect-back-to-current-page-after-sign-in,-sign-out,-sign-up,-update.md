@@ -5,8 +5,12 @@ In ```ApplicationController``` write following:
 after_filter :store_location
 
 def store_location
-  # store last url as long as it isn't a /users path
-  session[:previous_url] = request.fullpath unless request.fullpath =~ /\/users/
+ # store last url - this is needed for post-login redirect to whatever the user last visited.
+    if (request.fullpath != "/login" && \
+       (request.fullpath != "/logout" && \
+        request.headers['HTTP_X_REQUESTED_WITH'] != "XMLHttpRequest") # don't store ajax calls
+      session[:previous_url] = request.fullpath 
+    end
 end
 
 def after_sign_in_path_for(resource)
