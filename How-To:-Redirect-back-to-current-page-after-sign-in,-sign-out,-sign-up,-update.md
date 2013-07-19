@@ -8,7 +8,7 @@ def store_location
  # store last url - this is needed for post-login redirect to whatever the user last visited.
     if (request.fullpath != "/login" && \
        (request.fullpath != "/logout" && \
-        request.headers['HTTP_X_REQUESTED_WITH'] != "XMLHttpRequest") # don't store ajax calls
+        request.xhr?) # don't store ajax calls
       session[:previous_url] = request.fullpath 
     end
 end
