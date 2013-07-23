@@ -15,3 +15,12 @@ def after_sign_out_path_for(resource_or_scope)
   URI.parse(request.referer).path if request.referer
 end
 ```
+
+## after sign up
+You need to overwrite this method in your own RegistrationsController
+
+```ruby
+def after_sign_up_path_for(resource)
+    after_sign_in_path_for(resource)
+  end
+```
