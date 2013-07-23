@@ -16,7 +16,7 @@ def after_sign_out_path_for(resource_or_scope)
 end
 ```
 
-## after sign up
+## After sign up
 You need to overwrite this method in your own RegistrationsController
 
 ```ruby
