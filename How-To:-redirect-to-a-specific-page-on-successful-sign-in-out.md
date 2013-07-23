@@ -17,7 +17,7 @@ end
 ```
 
 ## After sign up
-You need to overwrite this method in your own RegistrationsController
+You need to overwrite this method in your own **RegistrationsController**
 
 ```ruby
 def after_sign_up_path_for(resource)
