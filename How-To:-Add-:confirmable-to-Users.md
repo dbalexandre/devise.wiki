@@ -9,7 +9,7 @@ First, make sure that you've created a migration to add the proper columns:
 ```ruby
 class AddConfirmableToUsers < ActiveRecord::Migration
   # Note: You can't use change, as User.update_all with fail in the down migration
-  def up
+  def self.up
     add_column :users, :confirmation_token, :string
     add_column :users, :confirmed_at, :datetime
     add_column :users, :confirmation_sent_at, :datetime
@@ -22,7 +22,7 @@ class AddConfirmableToUsers < ActiveRecord::Migration
     # All existing user accounts should be able to log in after this.
   end
 
-  def down
+  def self.down
     remove_column :users, :confirmation_token, :confirmed_at, :confirmation_sent_at
     # remove_column :users, :unconfirmed_email # Only if using reconfirmable
   end
