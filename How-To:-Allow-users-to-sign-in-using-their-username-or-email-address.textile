@@ -67,6 +67,21 @@ Overriding the @find_for_database_authentication@ method allows you to edit data
 ### def self.find_for_database_authentication(warden_conditions)
 ### end 
 ```
+Be sure to add case **insensitivity** to your validations on @:username@:
+```ruby
+# app/models/user.rb
+
+validates :username,
+  :uniqueness => {
+    :case_sensitive => false
+  },
+  :format => { ... } # etc.
+```
+Alternatively, change the find conditions like so:
+```ruby
+  # when allowing distinct User records with, e.g., "username" and "UserName"...
+  where(conditions).where(["username = :value OR lower(email) = lower(:value)", { :value => login }]).first
+```
 * *For Mongoid:*
 Note: This code for Mongoid does some small things differently than the ActiveRecord code above.  Would be great if someone could port the complete functionality of the ActiveRecord code over to Mongoid [basically you need to port the 'where(conditions)'].  It is not required but will allow greater flexibility.
 ```ruby
