@@ -3,7 +3,7 @@ A list of example Rails applications that demonstrate how to use Devise. When ad
 h2. Base Example
 
 |_. Author |_. Project |
-| Jay Sheperd | "Devise 3 example for Rails 4":https://github.com/jayshepherd/devise_example |
+| Jay Shepherd | "Devise 3 example for Rails 4":https://github.com/jayshepherd/devise_example |
 
 h2. Devise Examples with Tutorials and Templates
 
