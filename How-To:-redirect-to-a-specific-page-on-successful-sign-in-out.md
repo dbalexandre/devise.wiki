@@ -21,6 +21,14 @@ You need to overwrite this method in your own **RegistrationsController**
 
 ```ruby
 def after_sign_up_path_for(resource)
-    after_sign_in_path_for(resource)
-  end
+  after_sign_in_path_for(resource)
+end
+```
+
+In case **Confirmed** module is enabled the method `after_inactive_sign_up_path_for` should be redefined:
+
+```ruby
+def after_inactive_sign_up_path_for(resource)
+  welcome_index_path
+end
 ```
