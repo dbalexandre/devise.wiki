@@ -1,11 +1,9 @@
-h1. Devise Example Applications
+A list of example Rails applications that demonstrate how to use Devise. When adding your own examples, please add both Rails and Devise versions to your descriptions.
 
-A list of example Rails applications that demonstrate how to use Devise.xxx
-
-h2. Plataformatec Devise Example
+h2. Devise Example
 
 |_. Author |_. Project |
-| Plataformatec | "Devise Example for Rails 3":https://github.com/plataformatec/devise_example |
+| Jay Sheperd | "Devise 3 example for Rails 4":https://github.com/jayshepherd/devise_example |
 
 h2. Devise Examples with Tutorials and Templates
 
@@ -35,10 +33,3 @@ Starter apps that use Devise.
 | Rendered Text | "BaseApp":https://github.com/renderedtext/base-app | PostgreSQL, jQuery, RSpec, Cucumber, Devise, FB login, admin system |
 | Michael Lang | "Lazy Registration":https://github.com/mwlang/lazy_registration_demos | Rails 4, Ruby 2, Devise 3.0 |
 
-h2. Older Examples
-
-These example apps have not been updated to the newest versions of Rails or Devise.
-
-|_. Author |_. Project |_. Comments |
-| Holden Thomas | "Rails 3.0 Omniauth Devise":http://github.com/holden/devise-omniauth-example | Rails 3.0 and Devise 1.2 |
-| Shenouda Bertel | "devise_couch_example":http://github.com/shenoudab/devise_couch_example | Rails 3.0 with Devise and CouchDB |
