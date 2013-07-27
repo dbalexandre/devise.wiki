@@ -13,7 +13,7 @@ show do |user|
       end
       #This is where we add a new column
       row :login_as do
-        link_to "#{user.name}", login_as_admin_user_path(user)
+        link_to "#{user.name}", login_as_admin_user_path(user), :target => '_blank'
       end
     end
   end
