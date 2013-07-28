@@ -1,6 +1,6 @@
 Resque is an excellent plugin for creating background jobs on multiple queues and processing them later. 
 
-[defunkt/resque](https://github.com/defunkt/resque) 
+[resque/resque](https://github.com/resque/resque) 
 
 It ships with an extremely simple to use Sinatra app for viewing and managing your worker queues. However, this Sinatra app (called resque-web) gets mounted unprotected by Devise initially. 
 
