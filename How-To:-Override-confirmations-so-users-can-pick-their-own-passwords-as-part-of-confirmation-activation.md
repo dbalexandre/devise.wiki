@@ -1,5 +1,3 @@
-# How To: Override confirmations so users can pick their own passwords as part of confirmation activation
-
 Some websites allow to create an account providing only a username/email, dropping the password out. The sign up step is thus reduced to the bare minimum. At sign up time, an activation/confirmation link is sent by e-mail to the newly registered user. Following the link leads to a page where the new user must pick a password to confirm the account.
 
 Here's how to add this functionality to your website, by overriding Devise's `ConfirmationsController`.
