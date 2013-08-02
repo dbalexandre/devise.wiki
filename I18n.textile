@@ -99,7 +99,8 @@ h4. Finnish (devise.fi.yml)
 
 h4. French (devise.fr.yml)
 
-"https://gist.github.com/2427349":https://gist.github.com/2427349 by "@simonc":https://github.com/simonc (Devise >= 2.0.0)
+"https://gist.github.com/6140323":https://gist.github.com/6140323 by "@simonc":https://github.com/simonc (Devise 3.0)
+"https://gist.github.com/2427349":https://gist.github.com/2427349 by "@simonc":https://github.com/simonc (Devise 2.0)
 "https://gist.github.com/1153706":https://gist.github.com/1153706 by "@bbenezech":https://github.com/bbenezech
 "https://gist.github.com/379988":https://gist.github.com/379988 by "@tadatoshi":https://github.com/tadatoshi
 "https://gist.github.com/871074":https://gist.github.com/871074 by "@jujudellago":https://github.com/jujudellago (update for translated-views devise-1.1.2)
