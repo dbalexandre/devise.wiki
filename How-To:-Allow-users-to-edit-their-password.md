@@ -32,6 +32,8 @@ And then you can make such link in your view:
 = link_to "Change your password", edit_user_registration_path
 ```
 
+Notice: you will need to update default devise views accordingly, i.e. in `app/views/devise/registrations/edit.html.erb` change `registration_path(resource_name)` to `user_registration_path(resource_name)`
+
 **Solution 3.**
 
 But sometimes, developers want to provide their custom actions that change the password. In such cases, the best option is for you to create manually a controller:
