@@ -85,11 +85,14 @@ class ApplicationController < ActionController::Base
   end
 end
 ```
-And then change update calls, like so: 
+And then change update calls using the appropriate method below: 
 
 ```ruby
 @user.update_with_password(devise_parameter_sanitizer.for(:account_update))
+
+@user.update_without_password(devise_parameter_sanitizer.for(:account_update))
 ```
+
 
 Refer to Devise [README](https://github.com/plataformatec/devise#strong-parameters) for lazy and non-lazy ways implementations of accomplishing this.
 
