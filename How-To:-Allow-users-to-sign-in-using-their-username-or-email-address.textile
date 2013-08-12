@@ -2,11 +2,11 @@ h2. Allow users to Sign In using their username or email address
 
 For this example, we will assume your model is called @User@
 
-h3. Create a username field in the @users@ table
+h3. Create a username field and in the @users@ table
 
 # Create a migration:
 ```ruby
-   rails generate migration add_username_to_users username:string
+   rails generate migration add_username_to_users username:string:uniq
 ```
 # Run the migration:
 ```ruby
