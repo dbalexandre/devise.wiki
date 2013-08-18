@@ -147,7 +147,7 @@ h3. Manipulate the :login label that Rails will display
 
 * *Rails 3* (config/locales/devise.en.yml)
 
-change `invalid: email or password`  to `invalid: login or password`
+change **invalid: email or password**  to **invalid: login or password**
 
 
 h2.  Allow users to recover their password or confirm their account using either username or email address
