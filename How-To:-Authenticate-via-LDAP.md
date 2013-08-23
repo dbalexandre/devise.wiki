@@ -1,6 +1,6 @@
 In `config/initializers/` add a new file `ldap_authenticatable.rb`.
 
-```
+```ruby
 require 'net/ldap'
 require 'devise/strategies/authenticatable'
 
@@ -43,7 +43,7 @@ Warden::Strategies.add(:ldap_authenticatable, Devise::Strategies::LdapAuthentica
 
 Add a configuration option in `config/devise.rb`
 
-```
+```ruby
 Devise.setup do |config|
   config.warden do |manager|
     manager.default_strategies(:scope => :user).unshift :ldap_authenticatable
