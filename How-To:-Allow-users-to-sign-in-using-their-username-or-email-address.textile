@@ -36,21 +36,16 @@ h3. Tell Devise to use :login in the authentication_keys
 ```ruby
    config.authentication_keys = [ :login ]
 ```
-
-* *If you are using multiple models with Devise, it is best to set the authentication_keys on the model itself if the keys may differ:*
+If you are using multiple models with Devise, it is best to set the authentication_keys on the model itself if the keys may differ:
 ```ruby
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, 
          :validatable, :authentication_keys => [:login]
 ```
- 
-### Overwrite Devise's find_for_database_authentication method in @User@ model
-
-Because we want to change the behavior of the login action, we have to overwrite the @find_for_database_authentication@ method. The methods' stack works like this : @find_for_database_authentication@ calls @find_for_authentication@ which calls @find_first_by_auth_conditions@. 
-
-Overriding the @find_for_database_authentication@ method allows you to edit database authentication ; overriding @find_for_authentication@ allows you to redefine authentication at a specific point (such as token, LDAP or database). Finally, if you override the @find_first_by_auth_conditions@ method, you can customize finder methods (such as authentication, account unlocking or password recovery).
-  
-* *For ActiveRecord:*
+# Overwrite Devise's find_for_database_authentication method in @User@ model
+#* Because we want to change the behavior of the login action, we have to overwrite the @find_for_database_authentication@ method. The methods' stack works like this : @find_for_database_authentication@ calls @find_for_authentication@ which calls @find_first_by_auth_conditions@. 
+#* Overriding the @find_for_database_authentication@ method allows you to edit database authentication ; overriding @find_for_authentication@ allows you to redefine authentication at a specific point (such as token, LDAP or database). Finally, if you override the @find_first_by_auth_conditions@ method, you can customize finder methods (such as authentication, account unlocking or password recovery).
+#* *For ActiveRecord:*
 ```ruby
 # app/models/user.rb
 
@@ -82,7 +77,7 @@ Alternatively, change the find conditions like so:
   # when allowing distinct User records with, e.g., "username" and "UserName"...
   where(conditions).where(["username = :value OR lower(email) = lower(:value)", { :value => login }]).first
 ```
-* *For Mongoid:*
+#* *For Mongoid:*
 Note: This code for Mongoid does some small things differently than the ActiveRecord code above.  Would be great if someone could port the complete functionality of the ActiveRecord code over to Mongoid [basically you need to port the 'where(conditions)'].  It is not required but will allow greater flexibility.
 ```ruby
   field :email
