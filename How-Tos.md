@@ -53,7 +53,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Sign in using either a username or email address](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-sign-in-using-their-username-or-email-address)
 * [Simple Token Authentication Example](https://github.com/plataformatec/devise/wiki/How-To:-Simple-Token-Authentication-Example)
 * [Use case insensitive emails](https://github.com/plataformatec/devise/wiki/How-To:-Use-case-insensitive-emails)
-* [Use SSL (HTTPS)](https://github.com/plataformatec/devise/wiki/How-To:-Use-SSL-(HTTPS)
+* [Use SSL (HTTPS)](https://github.com/plataformatec/devise/wiki/How-To:-Use-SSL-(HTTPS))
 * [Use subdomains](https://github.com/plataformatec/devise/wiki/How-To:-Use-subdomains)
 
 ### OmniAuth
