@@ -143,3 +143,13 @@ end
 ```
 
 More info about this: [#2016](https://github.com/plataformatec/devise/issues/2106)
+
+## Captcha with Devise 2.x
+If the above method doesn't work then try
+```ruby
+  before_filter :check_user_validation, :only=>:create
+
+  def check_user_validation
+     #validate user or redirect with this method
+  end
+```
