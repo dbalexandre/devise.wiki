@@ -64,7 +64,7 @@ skip_before_filter :verify_authenticity_token, :only => [:name_of_your_action]
 Another option is to remove protect_from_forgery from application_controller.rb and put in each of your controllers and use :except on the ajax ones:
 
 ```ruby   
-protect_from_forgery :except => :receive_guess
+protect_from_forgery :except => :receive_guest
 ```
 Last but not least, don't forget to add ```helper_method :current_or_guest_user``` to the controller to make the method accessible in views.
 
