@@ -18,11 +18,11 @@ for file in app/views/devise/**/*.erb; do erb2slim $file ${file%erb}slim && rm $
 rails generate devise:views
 
 gem install html2haml
-for /r app\views\devise %I in (*) do html2haml -e %I %~dpnI.haml
+for /r app\views\devise %I in (*) do html2haml -e "%I" "%~dpnI.haml"
 del /f /s /q app\views\devise\*.erb
 
 gem install html2slim
-for /r app\views\devise %I in (*) do erb2slim %I %~dpnI.slim
+for /r app\views\devise %I in (*) do erb2slim "%I" "%~dpnI.slim"
 del /f /s /q app\views\devise\*.erb
 ```
 
