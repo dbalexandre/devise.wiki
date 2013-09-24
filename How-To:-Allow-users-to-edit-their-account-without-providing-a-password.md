@@ -88,9 +88,9 @@ end
 And then change update calls using the appropriate method below: 
 
 ```ruby
-@user.update_with_password(devise_parameter_sanitizer.for(:account_update))
+@user.update_with_password(devise_parameter_sanitizer.sanitize(:account_update))
 
-@user.update_without_password(devise_parameter_sanitizer.for(:account_update))
+@user.update_without_password(devise_parameter_sanitizer.sanitize(:account_update))
 ```
 
 
