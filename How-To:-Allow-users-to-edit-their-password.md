@@ -22,7 +22,7 @@ Lets suppose that you don't want to allow to sign up but you want to allow to ch
 devise_for :users, :skip => [:registrations]                                          
     as :user do
       get 'users/edit' => 'devise/registrations#edit', :as => 'edit_user_registration'    
-      put 'users' => 'devise/registrations#update', :as => 'user_registration'            
+      patch 'users/:id' => 'devise/registrations#update', :as => 'user_registration'            
     end
 ```
 
@@ -32,7 +32,7 @@ And then you can make such link in your view:
 = link_to "Change your password", edit_user_registration_path
 ```
 
-Notice: you will need to update default devise views accordingly, i.e. in `app/views/devise/registrations/edit.html.erb` change `registration_path(resource_name)` to `user_registration_path(resource_name)`
+Notice: you will need to update default devise views accordingly, i.e. in `app/views/devise/registrations/edit.html.erb` change `registration_path(resource_name)` to `user_registration_path(resource)`
 
 **Solution 3.**
 
