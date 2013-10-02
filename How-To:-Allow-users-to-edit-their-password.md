@@ -22,7 +22,7 @@ Lets suppose that you don't want to allow to sign up but you want to allow to ch
 devise_for :users, :skip => [:registrations]                                          
     as :user do
       get 'users/edit' => 'devise/registrations#edit', :as => 'edit_user_registration'    
-      patch 'users/:id' => 'devise/registrations#update', :as => 'user_registration'            
+      put 'users/:id' => 'devise/registrations#update', :as => 'user_registration'            
     end
 ```
 
@@ -33,6 +33,8 @@ And then you can make such link in your view:
 ```
 
 Notice: you will need to update default devise views accordingly, i.e. in `app/views/devise/registrations/edit.html.erb` change `registration_path(resource_name)` to `user_registration_path(resource)`
+
+_Notice: If you are using rails 4.0+ you should be using patch instead of put for updates. You should change the method in the form_tag residing in `app/views/devise/registrations/edit.html.erb` and the `routes.rb` file._
 
 **Solution 3.**
 
