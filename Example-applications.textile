@@ -2,26 +2,26 @@ A list of example Rails applications that demonstrate how to use Devise. When ad
 
 h2. Base Example
 
-|_. Author |_. Project |
-| Jay Shepherd | "Devise 3 example for Rails 4":https://github.com/jayshepherd/devise_example |
+|_. Author |_. Project |_. Comments |
+| Jay Shepherd | "Devise 3 example for Rails 4":https://github.com/jayshepherd/devise_example | Rails 4, Devise 3.0.0rc |
 
 h2. Devise Examples with Tutorials and Templates
 
 These Devise examples provide an example Rails app with a detailed tutorial plus an application template that can be used to create a starter app. The application template offers options to install Devise Confirmable and Invitable modules for a starter app.
 
 |_. Author |_. Example App |_. Tutorial |_. App Template |_. Comments |
-| Daniel Kehoe | "Devise, RSpec, Cucumber":https://github.com/railsapps/rails3-devise-rspec-cucumber | "Tutorial":http://railsapps.github.com/tutorial-rails-devise-rspec-cucumber.html | "App Template":https://github.com/RailsApps/rails3-application-templates  | Rails 3.2, Uses ActiveRecord and SQLite |
-| Daniel Kehoe | "Twitter Bootstrap, Devise, CanCan":https://github.com/RailsApps/rails3-bootstrap-devise-cancan | "Tutorial":http://railsapps.github.com/tutorial-rails-bootstrap-devise-cancan.html | "App Template":https://github.com/RailsApps/rails3-application-templates  | Rails 3.2, CanCan for authorization, plus Twitter Bootstrap |
-| Daniel Kehoe | "Devise, Mongoid":https://github.com/railsapps/rails3-mongoid-devise | "Tutorial":http://github.com/railsapps/rails3-mongoid-devise/wiki/Tutorial | "App Template":https://github.com/RailsApps/rails3-application-templates  |  Rails 3.2, Combines Devise with MongoDB |
-| Daniel Kehoe | "Subdomains, Devise, Mongoid":https://github.com/RailsApps/rails3-subdomains | "Tutorial":https://github.com/RailsApps/rails3-subdomains/wiki/Tutorial | "App Template":https://github.com/RailsApps/rails3-application-templates  |  Rails 3.2, Basecamp-style subdomains with Devise and MongoDB |
+| Daniel Kehoe | "Devise, RSpec, Cucumber":https://github.com/railsapps/rails3-devise-rspec-cucumber | "Tutorial":http://railsapps.github.com/tutorial-rails-devise-rspec-cucumber.html | "App Template":https://github.com/RailsApps/rails3-application-templates  | Rails 3.2, Devise 3.0.3, Uses ActiveRecord and SQLite |
+| Daniel Kehoe | "Twitter Bootstrap, Devise, CanCan":https://github.com/RailsApps/rails3-bootstrap-devise-cancan | "Tutorial":http://railsapps.github.com/tutorial-rails-bootstrap-devise-cancan.html | "App Template":https://github.com/RailsApps/rails3-application-templates  | Rails 3.2, Devise 3.0.3, CanCan for authorization, plus Twitter Bootstrap |
+| Daniel Kehoe | "Devise, Mongoid":https://github.com/railsapps/rails3-mongoid-devise | "Tutorial":http://github.com/railsapps/rails3-mongoid-devise/wiki/Tutorial | "App Template":https://github.com/RailsApps/rails3-application-templates  |  Rails 3.2, Combines Devise 3.0.3 with MongoDB |
+| Daniel Kehoe | "Subdomains, Devise, Mongoid":https://github.com/RailsApps/rails3-subdomains | "Tutorial":https://github.com/RailsApps/rails3-subdomains/wiki/Tutorial | "App Template":https://github.com/RailsApps/rails3-application-templates  |  Rails 3.2, Basecamp-style subdomains with Devise 2.2.3 and MongoDB |
 
 h2. Devise Examples with Tutorials
 
 These Devise examples are accompanied by tutorials.
 
 |_. Author |_. Tutorial and Example App |_. Comments |
-| Fernando Tapia Rico | "Devise, OmniAuth, Mongoid":https://github.com/fertapric/rails3-mongoid-devise-omniauth | Combines Devise and OmniAuth for use with MongoDB |
-| Markus Proske | "Devise and OmniAuth":http://communityguides.heroku.com/articles/11 | example and tutorial for OmniAuth and Devise with multiple providers |
+| Fernando Tapia Rico | "Devise, OmniAuth, Mongoid":https://github.com/fertapric/rails3-mongoid-devise-omniauth | Combines Devise 1.3.0dev and OmniAuth 0.2.0 for use with MongoDB |
+| Markus Proske | "Devise and OmniAuth":http://communityguides.heroku.com/articles/11 | example and tutorial for OmniAuth 0.1.6 and Devise 1.1.7 with multiple providers |
 | Ritesh Kumar | "Devise, Mongoid, MySQL":https://github.com/Ritesh-Kumar/rails4_mysql_mongo | Base Application of Rails 4.0 using both MySQL and Mongo, Devise 3, CanCan, OmniAuth and Twitter Bootstrap |
 
 
@@ -30,8 +30,8 @@ h2. Other Devise Examples
 Starter apps that use Devise.
 
 |_. Author |_. Project |_. Comments |
-| Andi Altendorfer | "Community Base Application (CBA)":http://github.com/iboard/CBA | Devise, OmniAuth, Mongoid, CanCan, Paperclip, etc. |
-| W.R. de Vos | "rails_template":https://github.com/foxycoder/rails_template | Devise, Oauth with Facebook and Google login, Mongoid, Cancan, Carrierwave, Rspec, Cucumber |
-| Rendered Text | "BaseApp":https://github.com/renderedtext/base-app | PostgreSQL, jQuery, RSpec, Cucumber, Devise, FB login, admin system |
+| Andi Altendorfer | "Community Base Application (CBA)":http://github.com/iboard/CBA | Rails 3.2, Devise 1.4.2, OmniAuth 1.0.2, Mongoid, CanCan, Paperclip, etc. |
+| W.R. de Vos | "rails_template":https://github.com/foxycoder/rails_template | Rails 3.2, Devise 2.1.2, Oauth with Facebook and Google login (OmniAuth 1.1.1), Mongoid, Cancan, Carrierwave, Rspec, Cucumber |
+| Rendered Text | "BaseApp":https://github.com/renderedtext/base-app | Rails 3.2, PostgreSQL, jQuery, RSpec, Cucumber, Devise 2.1.2, FB login (OmniAuth 1.1.1), admin system |
 | Michael Lang | "Lazy Registration":https://github.com/mwlang/lazy_registration_demos | Rails 4, Ruby 2, Devise 3.0 |
 | Abhilash M A | "Token based authentication for API":https://github.com/abhidsm/devise-token-api | Rails 4, Ruby 2, Devise 3.0 |
