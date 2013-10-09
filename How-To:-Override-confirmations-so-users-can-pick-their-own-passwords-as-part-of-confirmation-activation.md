@@ -65,7 +65,9 @@ class ConfirmationsController < Devise::ConfirmationsController
   protected
 
   def with_unconfirmed_confirmable
-    @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, params[:confirmation_token])
+    original_token = params[:confirmation_token]
+    confirmation_token = Devise.token_generator.digest(User, :confirmation_token, original_token)
+    @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, confirmation_token)
     if !@confirmable.new_record?
       @confirmable.only_if_unconfirmed {yield}
     end
