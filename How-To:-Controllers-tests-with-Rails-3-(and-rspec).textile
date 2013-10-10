@@ -14,6 +14,16 @@ class SomeControllerTest < ActionController::TestCase
   end
 end
 ```
+Note: If your admin factory is nested on your user factory, you'll need to call `sign_in` like this:
+```ruby
+  def login_admin
+    before do
+      @request.env["devise.mapping"] = Devise.mappings[:admin]
+      admin = FactoryGirl.create(:admin)
+      sign_in :user, admin # sign_in(scope, resource)
+    end
+  end
+```
 Note: If you are using the confirmable module, you should set a @confirmed_at@ date inside the Factory or call
 @confirm!@ before @sign_in@
 
