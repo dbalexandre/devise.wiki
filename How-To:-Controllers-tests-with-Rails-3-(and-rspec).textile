@@ -55,7 +55,7 @@ end
 Note: If your admin factory is nested on your user factory, you'll need to call `sign_in` like this:
 ```ruby
   def login_admin
-    before do
+    before(:each) do
       @request.env["devise.mapping"] = Devise.mappings[:admin]
       admin = FactoryGirl.create(:admin)
       sign_in :user, admin # sign_in(scope, resource)
