@@ -14,6 +14,7 @@ class SomeControllerTest < ActionController::TestCase
   end
 end
 ```
+
 Note: If your admin factory is nested on your user factory, you'll need to call `sign_in` like this:
 ```ruby
   def login_admin
@@ -24,6 +25,7 @@ Note: If your admin factory is nested on your user factory, you'll need to call 
     end
   end
 ```
+
 Note: If you are using the confirmable module, you should set a @confirmed_at@ date inside the Factory or call
 @confirm!@ before @sign_in@
 
