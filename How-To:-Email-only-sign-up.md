@@ -85,6 +85,11 @@ Calling `super` if the user is already confirmed makes the first step (above) op
     end
 ```
 
+*For Rails 4/Devise 3*: Strong attributes will require `permit`, so be sure to include the passed parameters on the `update_attributes`. For example,
+
+```if resource.update_attributes(params[resource_name].except(:confirmation_token).permit(:YOURCUSTOMATTRIBUTE, :password, :password_confirmation) && resource.password_match?
+```
+
 ### 5. Tell Devise to use the new controller
 
 Finally, tell Devise about the new controller and its #confirm action. (Notice the pluralized resource name in the #devise_for method call and the singular resource name in the #devise_scope method call):
@@ -96,6 +101,8 @@ Finally, tell Devise about the new controller and its #confirm action. (Notice t
       put "/confirm" => "confirmations#confirm"
     end
 ```
+
+*For Rails 4 with Devise 3* use `patch "/confirm" => "confirmations#confirm"`.
 
 ## Examples for multiple resources
 
