@@ -30,7 +30,7 @@ h4. Brazilian Portuguese (devise.pt-BR.yml)
 "https://gist.github.com/1007304":https://gist.github.com/1007304 for Devise 2.1.2 by "@lucascaton":https://github.com/lucascaton
 "https://gist.github.com/rimenes/6032190":https://gist.github.com/rimenes/6032190 for Devise 3.0.0 by "@rimenes":https://github.com/rimenes
 "https://gist.github.com/cerdiogenes/6503790":https://gist.github.com/cerdiogenes/6503790 for Devise 3.0.0 by "@cerdiogenes":https://github.com/cerdiogenes
-
+"https://gist.github.com/mateusdelbianco/7129195":https://gist.github.com/mateusdelbianco/7129195 for Devise 3.1.x by "@mateusdelbianco":https://github.com/mateusdelbianco
 
 h4. Bulgarian (devise.bg.yml)
 
