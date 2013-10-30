@@ -108,6 +108,7 @@ h4. French (devise.fr.yml)
 h4. German (devise.de.yml)
 
 "https://gist.github.com/thomasklemm/6821669":https://gist.github.com/thomasklemm/6821669 (Du) by "@thomasklemm":https://github.com/thomasklemm (Devise 3.1)
+"https://gist.github.com/zumbrunnen/7231822":https://gist.github.com/zumbrunnen/7231822 (Sie) by "@zumbrunnen":https://github.com/zumbrunnen (Devise 3.1)
 "https://gist.github.com/corny/6175434":https://gist.github.com/corny/6175434 (Du) by "@corny":https://github.com/corny (Devise 3.0)
 "https://gist.github.com/tigg/5706626":https://gist.github.com/tigg/5706626 (Sie) by "@tigg":https://github.com/tigg (Devise 2.2)
 "https://gist.github.com/520859":https://gist.github.com/520859 (Sie) by "@chrugail":https://github.com/chrugail
