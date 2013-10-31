@@ -69,7 +69,7 @@ end
 The route should be the following:
 
 ```ruby
-resource :user, only: [:show] do
+resource :user, only: [:edit] do
   collection do
     patch 'update_password'
   end
@@ -94,7 +94,7 @@ And then proceed to implement the view, as below:
 <% end %>
 ```
 
-To use "confirm_password" field to force user to enter old password before updating with the new one: Change `@user.update_attributes(params[:user])` to `@user.update_with_password(params[:user])` in the controller along with adding `:current_password` to the permitted parameters, then and add the following to the view code:
+To use "confirm_password" field to force user to enter old password before updating with the new one: Change `@user.update_attributes(user_params)` to `@user.update_with_password(user_params)` in the controller along with adding `:current_password` to the permitted parameters, then and add the following to the view code:
 
 ```ruby
   <div class="field">
