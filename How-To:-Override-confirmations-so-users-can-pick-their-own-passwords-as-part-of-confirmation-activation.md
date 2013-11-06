@@ -10,9 +10,9 @@ If you do want to allow for a "service preview", in `config/initializer/devise.r
 
 If you do **not** want to allow for a "service preview", make sure that `confirm_within` or `allow_unconfirmed_access_for` is set to 0 in `config/initializer/devise.rb`. This is to prevent people from signing in. If you manage several scopes with Devise, you may set `confirm_within` or `allow_unconfirmed_access_for` *per model*, as an option to the `devise` instruction. Thus you could require admins to confirm their account, but allows `2.days` free-sign up for users.
 
-## For Rails 3 & Devise 2.0.0
+## For Rails 3/4 & Devise 2.0.0
 
-To use Rails 3 and Devise 2.0.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
+To use Rails 3/4 and Devise 2.0.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
 
 ### 1) Change `render_with_scope` method to render on `ConfirmationsController`
 
@@ -229,11 +229,22 @@ end
   </fieldset>
 <% end %>
 ```
+Rails 4 change put to patch
+```
+<%= form_for resource, :as => resource_name, :url => update_user_confirmation_path, :html => {:method => 'patch'}, :id => 'activation-form' do |f| %>
+```
 ### 3) Update `config/routes.rb`
 
 ```ruby
   as :user do
       match '/user/confirmation' => 'confirmations#update', :via => :put, :as => :update_user_confirmation
+  end
+  devise_for :users, :controllers => { :confirmations => "confirmations" }
+```
+Rails 4 change put to patch
+```ruby
+  as :user do
+      patch '/user/confirmation' => 'confirmations#update', :via => :patch, :as => :update_user_confirmation
   end
   devise_for :users, :controllers => { :confirmations => "confirmations" }
 ```
