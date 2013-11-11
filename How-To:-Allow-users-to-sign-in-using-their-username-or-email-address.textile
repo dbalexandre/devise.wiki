@@ -157,7 +157,7 @@ h3. Update your views
 
 h3. Manipulate the :login label that Rails will display
 
-* *Rails 3* (config/locales/devise.en.yml)
+* *Rails 3 & 4* (config/locales/devise.en.yml)
 
 change **invalid: email or password**  to **invalid: login or password**
 
