@@ -42,7 +42,7 @@ h3. Create a login virtual attribute in the @User@ model
   # This is in addition to a real persisted field like 'username'
   attr_accessor :login
 ```
-# Add login to attr_accessible
+# *Rails 3 ONLY:* Add login to attr_accessible
 ```ruby
   attr_accessible :login
 ```
