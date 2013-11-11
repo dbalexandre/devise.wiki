@@ -12,10 +12,27 @@ h3. Create a username field and in the @users@ table
 ```ruby
    rake db:migrate
 ```
-# Modify the @User@ model and add username, email, password, password confirmation and remember me to attr_accessible
+# *Rails 3:*
+Modify the @User@ model and add username, email, password, password confirmation and remember me to attr_accessible
 ```ruby
    attr_accessible :username, :email, :password, :password_confirmation, :remember_me
 ```
+*Rails 4:*
+Modify @application_controller.rb@ and add username, email, password, password confirmation and remember me to configure_permitted_parameters
+```ruby
+class ApplicationController < ActionController::Base
+  before_filter :configure_permitted_parameters, if: :devise_controller?
+
+  protected
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.for(:sign_up) { |u|
+      u.permit(:username, :email, :password, :password_confirmation)
+    }
+  end
+end
+```
+see also "strong parameters":https://github.com/plataformatec/devise#strong-parameters
 
 h3. Create a login virtual attribute in the @User@ model
 
