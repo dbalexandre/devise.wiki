@@ -26,9 +26,8 @@ class ApplicationController < ActionController::Base
   protected
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.for(:sign_up) { |u|
-      u.permit(:username, :email, :password, :password_confirmation, :remember_me)
-    }
+    devise_parameter_sanitizer.for(:sign_up) { |u| u.permit(:username, :email, :password, :password_confirmation, :remember_me) }
+    devise_parameter_sanitizer.for(:sign_in) { |u| u.permit(:username, :email, :password, :remember_me) }
   end
 end
 ```
@@ -46,6 +45,8 @@ h3. Create a login virtual attribute in the @User@ model
 ```ruby
   attr_accessible :login
 ```
+
+(needs to be updated for rails 4, I'm not sure how to do this - @morenoh149)
 
 h3. Tell Devise to use :login in the authentication_keys
 
