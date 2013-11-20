@@ -14,6 +14,20 @@ Notice: This'll work if you didn't do any modification in your **routes.rb** fil
 
 `devise_for :users, :skip => [:registrations]`
 
+Notice 2: If you use the latest Devise with Strong Parameters, you should add this line to your ApplicationController.rb :
+```ruby
+class ApplicationController < ActionController::Base
+  before_filter :configure_permitted_parameters, if: :devise_controller?
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.for(:account_update) { |u| 
+u.permit(:password, :password_confirmation, :current_password) 
+}
+  end
+end
+
+```
+ 
 **Solution 2.**
 
 Lets suppose that you don't want to allow to sign up but you want to allow to change password for registered users. Just paste this code in **routes.rb**:
