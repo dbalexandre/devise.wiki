@@ -13,6 +13,6 @@ You may also notice that rememberable doesn't work because we don't send the rem
 remember_me(@user)
 ```
 
-You should also include module `Devise::Controllers::Rememberable` on your controller to use it.
+You should include module `Devise::Controllers::Rememberable` on your controller to use it and ensure a password is always set or have a remember_token column in your model or implement your own rememberable_value in the model with custom logic.
 
 This way, the logged in status will persist between sessions. We don't recommend doing this if you don't have a `sign_out` action (because people will not be able to log out, even if they close the browser).
