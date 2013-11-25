@@ -9,7 +9,7 @@ returns the timeout value.
       devise (...), :timeoutable
 
       def timeout_in
-        if user.admin? # should this not be 'self.admin?' ?
+        if self.admin? 
           1.year
         else
           2.days
