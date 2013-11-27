@@ -6,7 +6,7 @@ Since version 1.5, Devise supports OmniAuth 1.0 forward which will be the versio
 
 The first step then is to add OmniAuth OAuth to our application, this can be done in our Gemfile:
 
-``` ruby
+```ruby
 gem 'omniauth'
 gem 'omniauth-facebook'
 ```
@@ -15,20 +15,20 @@ As of 1.0.0, Omniauth doesn't contain providers strategies anymore. So you shoul
 
 Add columns "provider", "uid" and "name" to your User model. 
 
-``` rails
+```rails
 rails g migration AddColumnsToUsers provider uid name
 rake db:migrate
 ```
 
 Then, if you are using "attr_accessible" in your User Model, remember to add :provider and :uid.
 
-``` ruby
+```ruby
 attr_accessible :provider, :uid, :name
 ```
 
 Next, you need to declare the provider in your config/initializers/devise.rb and require it (if it wasn't required automatically by bundler yet):
 
-``` ruby
+```ruby
 require "omniauth-facebook"
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
 ```
@@ -42,20 +42,20 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET", :strategy_class => OmniAuth::
 ```
 And if you run into an OpenSSL error like this: 
 
-``` ruby
+```ruby
 OpenSSL::SSL::SSLError (SSL_connect returned=1 errno=0 state=SSLv3 read server certificate B: certificate verify failed):
 ```
 
 Then you need to explicitly tell omniauth where to locate your ca_certificates file. Either use the [certified gem](https://github.com/stevegraham/certified) or this method: (depending on the OS you are running on):
 
-``` ruby
+```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET",
       :client_options => {:ssl => {:ca_path => '/etc/ssl/certs'}}
 ```
 
 If your app is running on Heroku (and you have been pulling your hair out for hours), the config section needs to look like this:
 
-``` ruby
+```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET",
       {:scope => 'email, offline_access', :client_options => {:ssl => {:ca_file => '/usr/lib/ssl/certs/ca-certificates.crt'}}} 
 ```
@@ -64,7 +64,7 @@ On Engine Yard Cloud servers, the CA file is located at `/etc/ssl/certs/ca-certi
 
 On OS/X, for development only, it may be easiest just to disable certificate verification because the certificates are stored in the keychain, not the file system:
 
-``` ruby
+```ruby
 require "omniauth-facebook"
 OpenSSL::SSL::VERIFY_PEER = OpenSSL::SSL::VERIFY_NONE if Rails.env.development? 
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
@@ -74,7 +74,7 @@ A deeper discussion of this error can be found here: https://github.com/intridea
 
 After configuring your strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
 
-``` ruby
+```ruby
 devise :omniauthable, :omniauth_providers => [:facebook]
 ```
 
@@ -87,26 +87,26 @@ Currently, Devise only allows you to make one model omniauthable. After making a
 
 Note that devise does not create *_url method. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authorization:
 
-``` ruby
+```ruby
 <%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
 ```
 
 By clicking on the above link, the user will be redirected to Facebook. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
 
-``` ruby
+```ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
 ```
 
 Now we just add the file "app/controllers/users/omniauth_callbacks_controller.rb":
 
-``` ruby
+```ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
 end
 ```
 
 The callback should be implemented as an action with the same name as the provider. Here is an example action for our facebook provider that we could add to our controller:
 
-``` ruby
+```ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def facebook
     # You need to implement the method below in your model (e.g. app/models/user.rb)
@@ -133,7 +133,7 @@ This action has a few aspects worth describing:
 
 After the controller is defined, we need to implement the `find_for_facebook_oauth` method in our model (e.g. app/models/user.rb):
 
-``` ruby
+```ruby
 def self.find_for_facebook_oauth(auth, signed_in_resource=nil)
   user = User.where(:provider => auth.provider, :uid => auth.uid).first
   unless user
@@ -152,7 +152,7 @@ The method above simply tries to find an existing user by uid or create one with
  
 Notice that Devise RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
 
-``` ruby
+```ruby
 class User < ActiveRecord::Base
   def self.new_with_session(params, session)
     super.tap do |user|
@@ -187,7 +187,7 @@ Go into your Facebook Developers app settings, to advanced settings, header 'Aut
 
 If you are using ONLY omniauth authentication, you need to define a route named new_user_session (if not defined, root will be used). Below is an example of such routes (you don't need to include it if you are also using database or other authentication with omniauth):
 
-``` ruby
+```ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
 
 devise_scope :user do
@@ -216,7 +216,7 @@ _Note: This address can be different from your development machine. Don't forget
 
 The next step is to add Google OAuth2 gem to the application. This can be done in the Gemfile.
 
-``` ruby
+```ruby
 gem 'omniauth-google-oauth2'
 ```
 
@@ -224,7 +224,7 @@ Don't forget to run `bundle install`.
 
 Next, you need to declare the provider in your config/initializers/devise.rb and require it:
 
-``` ruby
+```ruby
 require "omniauth-google-oauth2"
 config.omniauth :google_oauth2, "APP_ID", "APP_SECRET", { access_type: "offline", approval_prompt: "" }
 ```
@@ -235,7 +235,7 @@ To alter the permissions requested, add the :scope option. See [Using OAuth 2.0 
 
 After configuring the strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
 
-``` ruby
+```ruby
 devise :omniauthable, :omniauth_providers => [:google_oauth2]
 ```
 
@@ -243,54 +243,54 @@ _Note: If you're running a rails server, you'll need to restart it to recognize 
 
 Now you can add the helper to your views. 
 
-``` ruby
+```ruby
 <%= link_to "Sign in with Google", user_omniauth_authorize_path(:google_oauth2) %>
 ```
 
 By clicking on the above link, the user will be redirected to Google. (If this link doesn't exist, try restarting the server.) After inserting their credentials and approving the permission requested, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
 
-``` ruby
+```ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
 ```
 
 Now we just add the file "app/controllers/users/omniauth_callbacks_controller.rb":
 
-``` ruby
+```ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
 end
 ```
 
 The callback should be implemented as an action with the same name as the provider. Here is an example action for our Google OAuth2 provider that we could add to our controller:
 
-``` ruby
+```ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
-	def google_oauth2
-	    # You need to implement the method below in your model (e.g. app/models/user.rb)
-	    @user = User.find_for_google_oauth2(request.env["omniauth.auth"], current_user)
+  def google_oauth2
+      # You need to implement the method below in your model (e.g. app/models/user.rb)
+      @user = User.find_for_google_oauth2(request.env["omniauth.auth"], current_user)
 
-	    if @user.persisted?
-	      flash[:notice] = I18n.t "devise.omniauth_callbacks.success", :kind => "Google"
-	      sign_in_and_redirect @user, :event => :authentication
-	    else
-	      session["devise.google_data"] = request.env["omniauth.auth"]
-	      redirect_to new_user_registration_url
-	    end
-	end
+      if @user.persisted?
+        flash[:notice] = I18n.t "devise.omniauth_callbacks.success", :kind => "Google"
+        sign_in_and_redirect @user, :event => :authentication
+      else
+        session["devise.google_data"] = request.env["omniauth.auth"]
+        redirect_to new_user_registration_url
+      end
+  end
 end
 ```
 
 After the controller is defined, we need to implement the `find_for_google_oauth2` method in our model (e.g. app/models/user.rb):
 
-``` ruby
+```ruby
 def self.find_for_google_oauth2(access_token, signed_in_resource=nil)
     data = access_token.info
     user = User.where(:email => data["email"]).first
 
     unless user
         user = User.create(name: data["name"],
-	    		   email: data["email"],
-	    		   password: Devise.friendly_token[0,20]
-	    		  )
+             email: data["email"],
+             password: Devise.friendly_token[0,20]
+            )
     end
     user
 end
@@ -304,13 +304,13 @@ And that is all you need!
 
 Add OmniAuth OpenID to your Gemfile:
 
-``` ruby
+```ruby
 gem 'omniauth-openid'
 ```
 
 In order to use following features, you have to require openid store in Devise initializer. For example:
 
-``` ruby
+```ruby
 require 'openid/store/filesystem'
 ```
 
@@ -318,13 +318,13 @@ require 'openid/store/filesystem'
 
 Add following code to Devise initializer
 
-``` ruby
+```ruby
 config.omniauth :open_id, :store => OpenID::Store::Filesystem.new('/tmp'), :require => 'omniauth-openid'
 ```
 
 Use this in your view:
 
-``` ruby
+```ruby
 link_to "sign in with yahoo", user_omniauth_authorize_path(:open_id, :openid_url => "http://yahoo.com")
 
 ```
@@ -332,13 +332,13 @@ link_to "sign in with yahoo", user_omniauth_authorize_path(:open_id, :openid_url
 
 Add following code to Devise initializer
 
-``` ruby
+```ruby
 config.omniauth :open_id, :store => OpenID::Store::Filesystem.new('/tmp'), :name => 'google', :identifier => 'https://www.google.com/accounts/o8/id', :require => 'omniauth-openid'
 ```
 
 Add the following definition in models/user.rb
 
-``` ruby
+```ruby
 devise :omniauthable, :omniauth_providers => [:google_apps]
 
 def self.find_for_open_id(access_token, signed_in_resource=nil)
@@ -353,7 +353,7 @@ end
 
 Next create a file in app/controllers/users/omniauth_callbacks_controller.rb and give it the following content:
 
-``` ruby
+```ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   skip_before_filter :verify_authenticity_token, :only => [:google]
 
@@ -375,12 +375,12 @@ Skip :verify_authenticity_token to make sure your session doesn't get reset when
 
 You'll also need to change the routing in routes.rb to:
 
-``` ruby
+```ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
 ```
 Finally use this in your view:
 
-``` ruby
+```ruby
 link_to "sign in with google", user_omniauth_authorize_path(:google)
 ```
 
@@ -390,7 +390,7 @@ This code allows all users of Google Mail and Google Apps (i.e. with a domain na
 
 Add OmniAuth Google Apps to your Gemfile:
 
-``` ruby
+```ruby
 gem 'omniauth-google-apps'
 ```
 
@@ -419,7 +419,7 @@ Add on top of the file
 require 'openid/store/filesystem'
 ```
 
-``` ruby
+```ruby
 Devise.setup do |config|
  ...
  config.omniauth :google_apps, :store => OpenID::Store::Filesystem.new('/tmp'), :domain => 'gmail.com'
@@ -428,7 +428,7 @@ Devise.setup do |config|
 
 User Model:
 
-``` ruby
+```ruby
 def self.find_for_googleapps_oauth(access_token, signed_in_resource=nil)
   data = access_token['info']
   
@@ -450,6 +450,6 @@ end
 
 View:
 
-``` ruby
+```ruby
 <%= link_to 'GMail', user_omniauth_authorize_path(:google_apps) %>
 ```
