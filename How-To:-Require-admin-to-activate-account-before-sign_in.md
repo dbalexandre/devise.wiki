@@ -22,7 +22,7 @@ class AddApprovedToUser < ActiveRecord::Migration
 end
 ```
 
-Note: You may want to add approved to your 'attr_accessible' in your user model so that you can do bulk assignment when creating new users.
+~~Note: You may want to add approved to your 'attr_accessible' in your user model so that you can do bulk assignment when creating new users.~~ This is deprecated, and incorrect for Rails 4. Use [Strong Parameters](http://edgeapi.rubyonrails.org/classes/ActionController/StrongParameters.html) instead.
 
 
 Then, override the following methods in your model (User.rb):
