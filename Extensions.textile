@@ -56,6 +56,9 @@ h3. Miscellaneous
 *devise_session_expirable* - Devise timeoutable's paranoid cousin. Enforces time-limited sessions by rejecting sessions which are not timestamped.
 "https://github.com/teleological/devise_session_expirable":https://github.com/teleological/devise_session_expirable
 
+*devise_zxcvbn* - Reject weak passwords using zxcvbn.
+"https://github.com/bitzesty/devise_zxcvbn":https://github.com/bitzesty/devise_zxcvbn
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
