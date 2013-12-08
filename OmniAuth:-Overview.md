@@ -166,6 +166,16 @@ end
 
 Finally, if you want to allow your users to cancel sign up with Facebook, you can redirect them to "cancel_user_registration_path". This will remove all session data starting with "devise." and the `new_with_session` hook above will no longer be called.
 
+### Logout links
+
+config/routes.rb
+```ruby
+devise_scope :user do
+   get 'sign_out', :to => 'devise/sessions#destroy', :as => :destroy_user_session
+end
+```
+
+
 And that is all you need! After you get your integration working, it's time to write some tests:
 
 [https://github.com/intridea/omniauth/wiki/Integration-Testing](https://github.com/intridea/omniauth/wiki/Integration-Testing)
