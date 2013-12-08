@@ -2,7 +2,7 @@ By default, Devise doesn't add a `sign_out` route when using Omniauthable. As yo
 
 ```ruby
 devise_scope :user do
-  delete "/users/sign_out" => "devise/sessions#destroy"
+   get 'sign_out', :to => 'devise/sessions#destroy', :as => :destroy_user_session
 end
 ```
 However, as we're only using session, closing the browser will be enough to sign out.
