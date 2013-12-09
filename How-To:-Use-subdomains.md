@@ -6,7 +6,7 @@ Processing by Users::DashboardController#home as HTML
 Completed 401 Unauthorized in 1ms
 ```
 
-You need to configure `config/initializers/session_store.rb` to share accross subdomains, for example:
+You need to configure `config/initializers/session_store.rb` to share across subdomains, for example:
 
 ```ruby
 MyApp::Application.config.session_store :cookie_store, key: '_my_app_session', domain: '.example.com'
