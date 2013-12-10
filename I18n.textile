@@ -123,7 +123,7 @@ h4. Greek (devise.gr.yml)
 
 h4. Haitian Creole (devise.ht.yml)
 
-"https://gist.github.com/natesholland/7884335":https://gist.github.com/natesholland/7884335 by "@natesholland"::https://github.com/natesholland
+"https://gist.github.com/natesholland/7884335":https://gist.github.com/natesholland/7884335 by "@natesholland":https://github.com/natesholland
 
 h4. Hungarian (devise.hu.yml)
 
