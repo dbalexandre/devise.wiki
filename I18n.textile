@@ -121,6 +121,11 @@ h4. Greek (devise.gr.yml)
 
 "https://gist.github.com/4390007":https://gist.github.com/4390007 by "@johndel":https://github.com/johndel
 
+h4. Haitian Creole (devise.ht.yml)
+
+"https://gist.github.com/natesholland/7884335":https://gist.github.com/natesholland/7884335 by 
+"@natesholland"::https://github.com/natesholland
+
 h4. Hungarian (devise.hu.yml)
 
 "https://gist.github.com/716483":https://gist.github.com/716483 by "@czettnersandor":https://github.com/czettnersandor
