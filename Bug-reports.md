@@ -6,7 +6,7 @@ First off: if you have questions about Devise, please search the Wiki and Google
 
 * Ensure you are using latest devise version. If you are using Devise from git repository with bundler, be sure to run `bundle update`. Maybe your error was already fixed.
 * Search the existing GitHub Issues to make sure your issue hasn't already been reported. If not, proceed.
-* If you found a security bug, do *NOT* use the GitHub Issue tracker. Please send a private GitHub message or email to the maintainers listed in the bottom of the README.
+* If you found a security bug, do *NOT* use the GitHub Issue tracker. Please send an email to opensource@plataformatec.com.br.
 
 2) When submitting a bug report:
 
