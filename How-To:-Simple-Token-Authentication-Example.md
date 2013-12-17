@@ -5,4 +5,4 @@ And here is another blog post with a detailed example: http://matteomelani.wordp
 Other example:
 https://gist.github.com/danielgatis/5666941
 
-*Note:* these examples are out of date, [TokenAuthenticatable has been removed from Devise](https://github.com/plataformatec/devise/issues/2739).
+*Note:* these examples are out of date, [TokenAuthenticatable has been removed from Devise](https://github.com/plataformatec/devise/issues/2739). See [this gist](https://gist.github.com/josevalim/fb706b1e933ef01e4fb6) for alternatives.
