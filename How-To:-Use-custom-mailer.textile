@@ -3,7 +3,7 @@ To use a custom mailer, create a class that extends @Devise::Mailer@, like this:
 ```ruby
 class MyMailer < Devise::Mailer   
   helper :application # gives access to all helpers defined within `application_helper`.
-  include Devise::Controllers::UrlHelpers # eg. `confirmation_url`
+  include Devise::Controllers::UrlHelpers # Optional. eg. `confirmation_url`
 end
 ```
 
