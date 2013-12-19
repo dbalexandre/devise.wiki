@@ -90,7 +90,7 @@ Calling `super` if the user is already confirmed makes the first step (above) op
 **For Rails 4/Devise 3**: Strong attributes will require `permit`, so be sure to include the passed parameters on the `update_attributes`.
 
 ```ruby
-    if resource.update_attributes(params[resource_name].except(:confirmation_token).permit(:YOURCUSTOMATTRIBUTE, :password, :password_confirmation) && resource.password_match?
+    if resource.update_attributes(params[resource_name].except(:confirmation_token).permit(:YOURCUSTOMATTRIBUTE, :password, :password_confirmation)) && resource.password_match?
 ```
 
 ### 5. Tell Devise to use the new controller
