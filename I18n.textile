@@ -152,6 +152,8 @@ h4. Italian (devise.it.yml)
 
 h4. Japanese (devise.ja.yml)
 
+See "devise-i18n":https://github.com/tigrish/devise-i18n
+
 (>= 2.2) "https://gist.github.com/4729292":https://gist.github.com/4729292 by "@kawamoto":https://github.com/kawamoto
 (>= 2.1.2) "https://gist.github.com/3104030":https://gist.github.com/3104030 by "@orzccc":https://github.com/orzccc
 (>= 1.1.2) "https://gist.github.com/606476":https://gist.github.com/606476 by "@yhara":https://github.com/yhara
