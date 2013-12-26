@@ -20,7 +20,7 @@ rails g migration AddColumnsToUsers provider uid name
 rake db:migrate
 ```
 
-Then, if you are using "attr_accessible" in your User Model, remember to add :provider and :uid.
+Then, if you are using "attr_accessible" in your User Model, remember to add :provider, :uid and :name.
 
 ```ruby
 attr_accessible :provider, :uid, :name
