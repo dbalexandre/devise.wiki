@@ -2,8 +2,6 @@
 
 The Devise Wiki has lots of additional information about Devise including many "how-to" articles and answers to the most frequently asked questions.
 
-You can view all of the available wiki pages here: [[http://github.com/plataformatec/devise/wiki/_pages]]
-
 ### Getting started...
 
 Here is the basic information to get started: [Getting Started](https://github.com/plataformatec/devise#getting-started)
@@ -21,10 +19,6 @@ There are many ["how-to" articles](http://github.com/plataformatec/devise/wiki/H
 * [How To: Customize the redirect after a user edits their profile](https://github.com/plataformatec/devise/wiki/How-To:-Customize-the-redirect-after-a-user-edits-their-profile)
 * [How To: Redirect to a specific page on successful sign in out](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in-and-sign-out)
 * [How To: Test with Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
-
-You can view all of the available "how-to" articles here: [[http://github.com/plataformatec/devise/wiki/_pages]]
-
-Please feel free to add your own! 
 
 ### Reporting bugs and contributing to Devise
 
@@ -48,8 +42,4 @@ You may be interested in one of the many translations that are available on our 
 
 Devise comes with OmniAuth support out of the box since version 1.2.rc. You can read more about it here:
 
-[[OmniAuth: Overview]]
-
-### More!
-
-You can view all of the available wiki pages here: [[http://github.com/plataformatec/devise/wiki/_pages]]  
+[[OmniAuth: Overview]] 
