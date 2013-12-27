@@ -56,5 +56,7 @@ end
 ```
 See answers here for details: http://stackoverflow.com/questions/6154687/rails-integration-test-with-selenium-as-webdriver-cant-sign-in
 
+See also: http://stackoverflow.com/a/12330557/3137294
+
 Good luck and happy testing. 
 [Blog post with more details](http://schneems.com/post/15948562424/speed-up-capybara-tests-with-devise)
