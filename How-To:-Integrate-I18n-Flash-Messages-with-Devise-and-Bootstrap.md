@@ -1,4 +1,4 @@
-This tutorial was made using Rails 4 and Devise 3 and Bootstrap 3
+This tutorial was made using Rails 4 and Devise 3 and Bootstrap 2.3
 
 This tutorial is made to show you how to integrate devise flash messages with twitter bootstrap. I wanted to show a way to make devise flash messages look the same as the rest of the site. This will handle normal flash messages and devise flash messages.
 
