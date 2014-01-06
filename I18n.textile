@@ -247,6 +247,7 @@ h4. Spanish (devise.es.yml)
 "https://gist.github.com/5864124":https://gist.github.com/5864124 (Neutral Spanish [tú] for devise 3.0.0) by "@pzin":https://github.com/pzin
 "https://gist.github.com/6847936":https://gist.github.com/6847936  (Neutral Spanish [tú] for devise 3.1.1) by "@willywg":https://github.com/willywg, forked from "5864124":https://gist.github.com/5864124
 "https://gist.github.com/8278002":https://gist.github.com/8278002 (Neutral Spanish [tú] for devise 3.2.2) by "@Theby":https://github.com/Theby, forked from "6847936":https://gist.github.com/6847936
+"https://gist.github.com/8278358":https://gist.github.com/8278358 (Neutral Spanish [usted] for devise 3.2.2) by "@Theby":https://github.com/Theby
 
 h4. Swedish (devise.sv.yml)
 
