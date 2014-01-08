@@ -239,7 +239,7 @@ require "omniauth-google-oauth2"
 config.omniauth :google_oauth2, "APP_ID", "APP_SECRET", { access_type: "offline", authorize_params: { approval_prompt: ""} }
 ```
 
-_Note: If you want to be prompted for permission every time, set `approval_prompt: "force"`, otherwise remove  authorize_params entirely. Make sure to save the refresh token to make full use of offline access. If you do not save it the first time a user logs in, you will need to prompt them again to receive the refresh token. The refresh token will only be present in the credentials hash that google returns when the user first logs in (giving the app permission) or when approval_prompt = force. The credentials hash is present in the self.find_for_google_oauth2 method mentioned down below in the access_token hash.
+_Note: If you want to be prompted for permission every time, set `approval_prompt: "force"`, otherwise remove  `authorize_params` entirely. Make sure to save the refresh token to make full use of offline access. If you do not save it the first time a user logs in, you will need to prompt them again to receive the refresh token. The refresh token will only be present in the credentials hash that google returns when the user first logs in (giving the app permission) or when approval_prompt = force. The credentials hash is present in the self.find_for_google_oauth2 method mentioned down below in the access_token hash.
 
 To alter the permissions requested, add the :scope option. See [Using OAuth 2.0 for Login](https://developers.google.com/accounts/docs/OAuth2Login).
 
