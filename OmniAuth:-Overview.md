@@ -4,29 +4,20 @@ Since version 1.5, Devise supports OmniAuth 1.0 forward which will be the versio
 
 # Facebook example
 
-The first step then is to add OmniAuth OAuth to our application, this can be done in our Gemfile:
+The first step then is to add an OmniAuth gem to your application. This can be done in our Gemfile:
 
 ```ruby
-gem 'omniauth'
 gem 'omniauth-facebook'
 ```
 
-As of 1.0.0, Omniauth doesn't contain providers strategies anymore. So you should add the strategies as gems on your Gemfile. Generally, the gem name is "omniauth-#{provider}" where provider can be `:facebook`, `:google`, `:twitter` or any other provider. For a full list of these providers, please check [Omniauth wiki](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
+Here we'll use Facebook as an example, but you are free to use whatever and as many OmniAuth gems as you'd like. Generally, the gem name is "omniauth-provider" where provider can be "facebook" or "twitter", for example. For a full list of these providers, please check [OmniAuth's list of strategies](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
 
-Add columns "provider", "uid" to your User model. 
+Next up, you should add the columns "provider" and "uid" to your User model. 
 
 ```rails
 rails g migration AddColumnsToUsers provider uid
 rake db:migrate
 ```
-
-Then, if you are using "attr_accessible" in your User Model, you may need to add :provider, :uid.
-
-```ruby
-attr_accessible :provider, :uid, :name
-```
-
-Be aware of the security implications of doing so!
 
 Next, you need to declare the provider in your config/initializers/devise.rb and require it (if it wasn't required automatically by bundler yet):
 
@@ -83,12 +74,12 @@ devise :omniauthable, :omniauth_providers => [:facebook]
 
 _Note: If you're running a rails server, you'll need to restart it to recognize the change in the Devise Initializer or adding :omniauthable to your User model will create an error._
 
-Currently, Devise only allows you to make one model omniauthable. After making a model named `User` omniauthable and if "devise_for :users" was already added to your config/routes.rb, Devise will create the following url methods:
+Currently, Devise only allows you to make one model omniauthable. After making a model named `User` omniauthable and if `devise_for :users` was already added to your config/routes.rb, Devise will create the following url methods:
 
 * user_omniauth_authorize_path(provider)
 * user_omniauth_callback_path(provider)
 
-Note that devise does not create *_url method. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authorization:
+Note that devise does not create *_url methods. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authentication:
 
 ```ruby
 <%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
@@ -130,7 +121,7 @@ end
 
 This action has a few aspects worth describing:
 
-1. All information retrieved from Facebook by OmniAuth is available as a hash at `request.env["omniauth.auth"]`. Check the [OmniAuth docs](https://github.com/intridea/omniauth/wiki/Auth-Hash-Schema) and each omniauth-* gem's README to know which information is bein returned.
+1. All information retrieved from Facebook by OmniAuth is available as a hash at `request.env["omniauth.auth"]`. Check the [OmniAuth docs](https://github.com/intridea/omniauth/wiki/Auth-Hash-Schema) and each omniauth-* gem's README to know which information is being returned.
 
 2. In case a valid user is given from our model, we should sign it in. Notice we set a flash message using one of Devise's default messages, but that is up to you. Next, we sign the user in and redirect it. We pass the :event => :authentication to the sign_in_and_redirect method to force all authentication callbacks to be called.
 
