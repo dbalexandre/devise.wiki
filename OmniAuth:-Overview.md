@@ -13,18 +13,20 @@ gem 'omniauth-facebook'
 
 As of 1.0.0, Omniauth doesn't contain providers strategies anymore. So you should add the strategies as gems on your Gemfile. Generally, the gem name is "omniauth-#{provider}" where provider can be `:facebook`, `:google`, `:twitter` or any other provider. For a full list of these providers, please check [Omniauth wiki](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
 
-Add columns "provider", "uid" and "name" to your User model. 
+Add columns "provider", "uid" to your User model. 
 
 ```rails
-rails g migration AddColumnsToUsers provider uid name
+rails g migration AddColumnsToUsers provider uid
 rake db:migrate
 ```
 
-Then, if you are using "attr_accessible" in your User Model, remember to add :provider, :uid and :name.
+Then, if you are using "attr_accessible" in your User Model, you may need to add :provider, :uid.
 
 ```ruby
 attr_accessible :provider, :uid, :name
 ```
+
+Be aware of the security implications of doing so!
 
 Next, you need to declare the provider in your config/initializers/devise.rb and require it (if it wasn't required automatically by bundler yet):
 
@@ -33,13 +35,14 @@ require "omniauth-facebook"
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
 ```
 
-to alter the permissions requested, check that omniauth-* gem's README.
+To alter the permissions requested, check that omniauth-* gem's README.
 
 If for some reason Devise cannot load your strategy class, you can set it explicitly with the `:strategy_class` option:
 
 ```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET", :strategy_class => OmniAuth::Strategies::Facebook
 ```
+
 And if you run into an OpenSSL error like this: 
 
 ```ruby
@@ -91,7 +94,7 @@ Note that devise does not create *_url method. While you will never use the call
 <%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
 ```
 
-_Note: The symbol passed to the *_omniauth_authorize_path method matches the symbol of the provider passed to Devise's config block. Please check that omniauth-* gem's README to know which symbol you should pass._
+_Note: The symbol passed to the user\_omniauth\_authorize\_path method matches the symbol of the provider passed to Devise's config block. Please check that omniauth-* gem's README to know which symbol you should pass._
 
 By clicking on the above link, the user will be redirected to Facebook. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
 
@@ -112,7 +115,7 @@ The callback should be implemented as an action with the same name as the provid
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def facebook
     # You need to implement the method below in your model (e.g. app/models/user.rb)
-    @user = User.find_for_facebook_oauth(request.env["omniauth.auth"], current_user)
+    @user = User.find_for_facebook_oauth(request.env["omniauth.auth"])
 
     if @user.persisted?
       sign_in_and_redirect @user, :event => :authentication #this will throw if @user is not activated
@@ -127,7 +130,7 @@ end
 
 This action has a few aspects worth describing:
 
-1. All information retrieved from Facebook by OmniAuth is available as a hash at request.env["omniauth.auth"]. Check the [OmniAuth docs](https://github.com/intridea/omniauth/wiki/Auth-Hash-Schema) and each omniauth-* gem's README to know which information is bein returned.
+1. All information retrieved from Facebook by OmniAuth is available as a hash at `request.env["omniauth.auth"]`. Check the [OmniAuth docs](https://github.com/intridea/omniauth/wiki/Auth-Hash-Schema) and each omniauth-* gem's README to know which information is bein returned.
 
 2. In case a valid user is given from our model, we should sign it in. Notice we set a flash message using one of Devise's default messages, but that is up to you. Next, we sign the user in and redirect it. We pass the :event => :authentication to the sign_in_and_redirect method to force all authentication callbacks to be called.
 
@@ -136,23 +139,22 @@ This action has a few aspects worth describing:
 After the controller is defined, we need to implement the `find_for_facebook_oauth` method in our model (e.g. app/models/user.rb):
 
 ```ruby
-def self.find_for_facebook_oauth(auth, signed_in_resource=nil)
-  user = User.where(:provider => auth.provider, :uid => auth.uid).first
-  unless user
-    user = User.create(name:auth.extra.raw_info.name,
-                         provider:auth.provider,
-                         uid:auth.uid,
-                         email:auth.info.email,
-                         password:Devise.friendly_token[0,20]
-                         )
+def self.find_for_facebook_oauth(auth)
+  where(auth.slice(:provider, :uid)).first_or_initialize.tap do |user|
+    user.provider = auth.provider
+    user.uid = auth.uid
+    user.email = auth.info.email
+    user.password = Devise.friendly_token[0,20]
+    user.name = auth.info.name   # assuming the user model has a name
+    user.image = auth.info.image # assuming the user model has an image
+    user.save!
   end
-  user
 end
 ```
 
 The method above simply tries to find an existing user by `provider` and `uid` or create one with a random password otherwise.
  
-Notice that Devise RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
+Notice that Devise's RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
 
 ```ruby
 class User < ActiveRecord::Base
