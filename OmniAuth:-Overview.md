@@ -85,7 +85,7 @@ Note that devise does not create *_url methods. While you will never use the cal
 <%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
 ```
 
-_Note: The symbol passed to the user\_omniauth\_authorize\_path method matches the symbol of the provider passed to Devise's config block. Please check that omniauth-* gem's README to know which symbol you should pass._
+_Note: The symbol passed to the user_omniauth_authorize_path method matches the symbol of the provider passed to Devise's config block. Please check that omniauth-* gem's README to know which symbol you should pass._
 
 By clicking on the above link, the user will be redirected to Facebook. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
 
