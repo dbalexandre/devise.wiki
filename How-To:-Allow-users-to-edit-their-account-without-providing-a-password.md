@@ -72,7 +72,7 @@ Remember, Devise models are like any model in your application. If you want to p
 
 #### Strong Parameters with Rails 4
 
-With the induction of Strong Parameters, you will need to specify permitted parameters in your overridden controllers. For example:
+With the introduction of Strong Parameters, you will need to specify permitted parameters in your overridden controllers. For example:
 
 ```ruby
 class ApplicationController < ActionController::Base
