@@ -30,6 +30,7 @@ https://github.com/plataformatec/devise/blob/master/app/controllers/devise/regis
 
 ## 2. Modify config/routes.rb to use the new controller
 
+Modify your devise_for line in routes.rb to look like this.
 ```ruby
 devise_for :users, :controllers => { :registrations => "registrations" }
 ```
