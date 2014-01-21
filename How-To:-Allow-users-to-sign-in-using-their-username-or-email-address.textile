@@ -57,15 +57,7 @@ or if you will use this variable some where else in the code:
   end
 
   def login
-    unless @login
-      if self.username
-        self.username
-      else
-        self.email
-      end
-    else
-      @login
-    end
+    @login || self.username || self.email
   end
 ```
 
