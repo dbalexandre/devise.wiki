@@ -1,6 +1,6 @@
 First, be sure to "speed up your tests":https://github.com/plataformatec/devise/wiki/Speed-up-your-unit-tests!
 
-h2. Controller tests (Test::Unit)
+## Controller tests (Test::Unit)
 
 To sign up as admin for a given test case, just do:
 
@@ -18,7 +18,7 @@ end
 Note: If you are using the confirmable module, you should set a @confirmed_at@ date inside the Factory or call
 @confirm!@ before @sign_in@
 
-h2. Controller specs
+## Controller specs
 
 Controller specs won't work out of the box if you're using any of devise's utility methods.
 
@@ -92,7 +92,7 @@ describe MyController do
 end
 ```
 
-h2. Mappings
+## Mappings
 
 Every time you want to unit test a devise controller, you need to tell Devise which mapping to use. We need that because ActionController::TestCase and spec/controllers bypass the router and it is the router that tells Devise which resource is currently being accessed, you can do that with:
 
@@ -100,7 +100,7 @@ Every time you want to unit test a devise controller, you need to tell Devise wh
 @request.env["devise.mapping"] = Devise.mappings[:admin]
 ```
 
-h2. Authenticated routes in Rails 3
+## Authenticated routes in Rails 3
 
 If you choose to authenticate in routes.rb, you lose the ability to test your routes via assert_routing (which combines assert_recognizes and assert_generates, so you lose them also). It's a limitation in Rails: Rack runs first and checks your routing information but since functional/controller tests run at the controller level, you cannot provide authentication information to Rack which means request.env['warden'] is nil and Devise generates one of the following errors:
 
@@ -111,7 +111,7 @@ NoMethodError: undefined method 'authenticate?' for nil:NilClass
 
 The solution is to test your routes via integration tests. Authenticating your routes has its advantages, this is one of the disadvantages.
 
-h2. Rails 3 Rspec scaffolds
+## Rails 3 Rspec scaffolds
 
 If you're using the default Rspec scaffold generator, the generated controller specs pass along session parameters:
 
