@@ -53,7 +53,7 @@ Note that if you are making use of the @:sign_out_via@ configuration option, the
   end
 ```
 
-h2. Another simple way to do the same thing
+## Another simple way to do the same thing
 
 The @devise_for@ method has a lot of optional parameters to make things easier. If you just want to remove the "users" namespace before all the routes and rename "sign_in", "sign_out" to "login", "logout". Try this way:
 
