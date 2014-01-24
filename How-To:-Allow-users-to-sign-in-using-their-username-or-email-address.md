@@ -1,24 +1,33 @@
-h2. Allow users to Sign In using their username or email address
+### Allow users to Sign In using their username or email address
 
-For this example, we will assume your model is called @User@
+For this example, we will assume your model is called `User`
 
-h3. Create a username field and in the @users@ table
+### Create a username field and in the `users` table
 
-# Create a migration:
+#### Create a migration:
+
 ```ruby
    rails generate migration add_username_to_users username:string:uniq
 ```
-# Run the migration:
+
+#### Run the migration:
+
 ```ruby
    rake db:migrate
 ```
-# *Rails 3:*
-Modify the @User@ model and add username, email, password, password confirmation and remember me to attr_accessible
+
+#### *Rails 3:*
+
+Modify the `User` model and add username, email, password, password confirmation and remember me to attr_accessible
+
 ```ruby
    attr_accessible :username, :email, :password, :password_confirmation, :remember_me
 ```
-*Rails 4:*
-Modify @application_controller.rb@ and add username, email, password, password confirmation and remember me to configure_permitted_parameters
+
+#### *Rails 4:*
+
+Modify `application_controller.rb` and add username, email, password, password confirmation and remember me to configure_permitted_parameters
+
 ```ruby
 class ApplicationController < ActionController::Base
   before_filter :configure_permitted_parameters, if: :devise_controller?
@@ -32,25 +41,33 @@ class ApplicationController < ActionController::Base
   end
 end
 ```
-see also "strong parameters":https://github.com/plataformatec/devise#strong-parameters
 
-h3. Create a login virtual attribute in the @User@ model
+**see also "strong parameters":https://github.com/plataformatec/devise#strong-parameters**
 
-# Add login as an attr_accessor
+### Create a login virtual attribute in the `User` model
+
+#### Add login as an attr_accessor
+
 ```ruby
   # Virtual attribute for authenticating by either username or email
   # This is in addition to a real persisted field like 'username'
   attr_accessor :login
 ```
-# *Rails 3:* Also add login to attr_accessible
+
+#### *Rails 3:* Also add login to attr_accessible
+
 ```ruby
   attr_accessible :login
 ```
-# *Rails 4:* same as the first one
+
+#### *Rails 4:* same as the first one
+
 ```ruby
   attr_accessor :login
 ```
+
 or if you will use this variable some where else in the code:
+
 ```ruby
   def login=(login)
     @login = login
@@ -61,22 +78,28 @@ or if you will use this variable some where else in the code:
   end
 ```
 
-h3. Tell Devise to use :login in the authentication_keys
+### Tell Devise to use :login in the authentication_keys
 
-# Modify config/initializers/devise.rb to have:
+#### Modify config/initializers/devise.rb to have:
+
 ```ruby
    config.authentication_keys = [ :login ]
 ```
+
 If you are using multiple models with Devise, it is best to set the authentication_keys on the model itself if the keys may differ:
+
 ```ruby
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, 
          :validatable, :authentication_keys => [:login]
 ```
-# Overwrite Devise's find_for_database_authentication method in @User@ model
-#* Because we want to change the behavior of the login action, we have to overwrite the @find_for_database_authentication@ method. The methods' stack works like this : @find_for_database_authentication@ calls @find_for_authentication@ which calls @find_first_by_auth_conditions@. 
-#* Overriding the @find_for_database_authentication@ method allows you to edit database authentication ; overriding @find_for_authentication@ allows you to redefine authentication at a specific point (such as token, LDAP or database). Finally, if you override the @find_first_by_auth_conditions@ method, you can customize finder methods (such as authentication, account unlocking or password recovery).
-#* *For ActiveRecord:*
+
+### Overwrite Devise's find_for_database_authentication method in `User` model
+
+Because we want to change the behavior of the login action, we have to overwrite the `find_for_database_authentication` method. The methods' stack works like this : `find_for_database_authentication` calls `find_for_authentication` which calls `find_first_by_auth_conditions`.  Overriding the `find_for_database_authentication` method allows you to edit database authentication ; overriding `find_for_authentication` allows you to redefine authentication at a specific point (such as token, LDAP or database). Finally, if you override the `find_first_by_auth_conditions` method, you can customize finder methods (such as authentication, account unlocking or password recovery).
+
+#### For ActiveRecord:
+
 ```ruby
 # app/models/user.rb
 
@@ -89,11 +112,13 @@ If you are using multiple models with Devise, it is best to set the authenticati
       end
     end
 
-### This is the correct method you override with the code above
-### def self.find_for_database_authentication(warden_conditions)
-### end 
+#### This is the correct method you override with the code above
+#### def self.find_for_database_authentication(warden_conditions)
+#### end
 ```
-Be sure to add case **insensitivity** to your validations on @:username@:
+
+Be sure to add case **insensitivity** to your validations on `:username`:
+
 ```ruby
 # app/models/user.rb
 
@@ -103,13 +128,18 @@ validates :username,
   },
   :format => { ... } # etc.
 ```
+
 Alternatively, change the find conditions like so:
+
 ```ruby
   # when allowing distinct User records with, e.g., "username" and "UserName"...
   where(conditions).where(["username = :value OR lower(email) = lower(:value)", { :value => login }]).first
 ```
-#* *For Mongoid:*
+
+#### For Mongoid:
+
 Note: This code for Mongoid does some small things differently than the ActiveRecord code above.  Would be great if someone could port the complete functionality of the ActiveRecord code over to Mongoid [basically you need to port the 'where(conditions)'].  It is not required but will allow greater flexibility.
+
 ```ruby
   field :email
 
@@ -122,7 +152,9 @@ Note: This code for Mongoid does some small things differently than the ActiveRe
     end
   end
 ```
+
 The code below also supports Mongoid but uses the where method and the OR operator to choose between username and email.
+
 ```ruby
   # function to handle user's login via email or username
   def self.find_for_database_authentication(warden_conditions)
@@ -135,33 +167,44 @@ The code below also supports Mongoid but uses the where method and the OR operat
   end 
 ```
 
-h3. Update your views
+### Update your views
 
-# Make sure you have the Devise views in your project so that you can customize them
-*Rails 3:*
+Make sure you have the Devise views in your project so that you can customize them
+
+#### *Rails 3:*
+
 ```ruby
    rails g devise:views
 ```
-*Rails 2:*
+
+#### *Rails 2:*
+
 ```ruby
    script/generate devise_views
 ```
-# Modify the views
-#* sessions/new.html.erb:
+
+### Modify the views
+
+sessions/new.html.erb:
+
 ```diff
   -  <p><%= f.label :email %><br />
   -  <%= f.email_field :email %></p>
   +  <p><%= f.label :login %><br />
   +  <%= f.text_field :login %></p>
 ```
-#* registrations/new.html.erb
+
+registrations/new.html.erb:
+
 ```diff
   +  <p><%= f.label :username %><br />
   +  <%= f.text_field :username %></p>
      <p><%= f.label :email %><br />
      <%= f.email_field :email %></p>
 ```
-#* registrations/edit.html.erb
+
+registrations/edit.html.erb
+
 ```diff
   +  <p><%= f.label :username %><br />
   +  <%= f.text_field :username %></p>
@@ -169,28 +212,31 @@ h3. Update your views
      <%= f.email_field :email %></p>
 ```
 
-h3. Manipulate the :login label that Rails will display
+### Manipulate the :login label that Rails will display
 
-* *Rails 3 & 4* (config/locales/devise.en.yml)
+#### *Rails 3 & 4* (config/locales/devise.en.yml)
 
-change 
+change
+
 ```yaml
      invalid: "Invalid email or password."
      ...
      not_found_in_database: "Invalid email or password."
 ```
-to 
+
+to
+
 ```yaml
      invalid: "Invalid login or password."
      ...
      not_found_in_database: "Invalid login or password."
 ```
 
-h2.  Allow users to recover their password or confirm their account using either username or email address
+###  Allow users to recover their password or confirm their account using either username or email address
 
-This section assumes you have run through the steps in _*Allow users to Sign In using their username or email*_. 
+This section assumes you have run through the steps in *Allow users to Sign In using their username or email*.
 
-h3. Configure Devise to use login as reset password or confirmation keys:
+#### Configure Devise to use login as reset password or confirmation keys:
 
 # Simply modify config/initializers/devise.rb to have:
 ```ruby
@@ -198,17 +244,10 @@ h3. Configure Devise to use login as reset password or confirmation keys:
    config.confirmation_keys = [ :login ]
 ```
 
-h3. Update your views
+### Update your views
 
-# Modify the views
-#* passwords/new.html.erb:
-```diff
-  -  <p><%= f.label :email %><br />
-  -  <%= f.email_field :email %></p>
-  +  <p><%= f.label :login %><br />
-  +  <%= f.text_field :login %></p>
-```
-#* confirmations/new.html.erb:
+passwords/new.html.erb:
+
 ```diff
   -  <p><%= f.label :email %><br />
   -  <%= f.email_field :email %></p>
@@ -216,14 +255,23 @@ h3. Update your views
   +  <%= f.text_field :login %></p>
 ```
 
-h2. Gmail or me.com Style
+confirmations/new.html.erb:
+
+```diff
+  -  <p><%= f.label :email %><br />
+  -  <%= f.email_field :email %></p>
+  +  <p><%= f.label :login %><br />
+  +  <%= f.text_field :login %></p>
+```
+
+#### Gmail or me.com Style
 
 Another way to do this is me.com and gmail style. You allow an email or the username of the email. For public facing accounts, this has more security. Rather than allow some hacker to enter a username and then just guess the password, they would have no clue what the user's email is. Just to make it easier on the user for logging in, allow a short form of their email to be used e.g "someone@domain.com" or just "someone" for short.
 
 ```ruby
 before_create :create_login
 
-  def create_login             
+  def create_login
     email = self.email.split(/@/)
     login_taken = User.where( :login => email[0]).first
     unless login_taken
