@@ -4,7 +4,7 @@ For this example we want to use the entire URL with a particular sub-domain. Dev
 
 h2. Rails 3
 
-````ruby
+```ruby
   class CustomFailure < Devise::FailureApp
     def redirect_url
       #return super unless [:worker, :employer, :user].include?(scope) #make it specific to a scope
