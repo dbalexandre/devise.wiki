@@ -4,8 +4,7 @@ For this example we want to use the entire URL with a particular sub-domain. Dev
 
 h2. Rails 3
 
-```ruby
-  class CustomFailure < Devise::FailureApp
+<pre><code>  class CustomFailure < Devise::FailureApp
     def redirect_url
       #return super unless [:worker, :employer, :user].include?(scope) #make it specific to a scope
        new_user_session_url(:subdomain => 'secure')
@@ -20,26 +19,23 @@ h2. Rails 3
       end
     end
   end
-```
+</code></pre>
 And add the following in config/initializers/devise.rb:
 
-```ruby
-  config.warden do |manager|
+<pre><code>  config.warden do |manager|
     manager.failure_app = CustomFailure
   end
-```
+</code></pre>
 
 If you're getting an uninitialized constant CustomFailure error, and you've put the CustomFailure class under your /lib directory, make sure to autoload your lib files in your application.rb file, like below
 
-```
-config.autoload_paths += %W(#{config.root}/lib)
-```
+<pre><code>  config.autoload_paths += %W(#{config.root}/lib)
+</code></pre>
 
 
 h2. Rails 2.3.x
 
-```ruby
-  class CustomFailure < Devise::FailureApp
+<pre><code>  class CustomFailure < Devise::FailureApp
     include ActionController::UrlWriter
     def respond!
       options = @env['warden.options']
@@ -61,14 +57,13 @@ h2. Rails 2.3.x
       [302, headers, ["You are being redirected to #{redirect_path}"]]
     end
   end
-```
+</code></pre>
 
 And add the following in config/initializers/devise.rb:
 
-```ruby
-  config.warden do |manager|
+<pre><code>  config.warden do |manager|
     manager.failure_app = CustomFailure
   end
-```
+</code></pre>
 
 See further explanation at "Stackoverflow":http://stackoverflow.com/questions/4180386/redirecting-issues-when-user-cannot-sign-in-using-devise
