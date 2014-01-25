@@ -46,7 +46,7 @@ And then you can make such link in your view:
 = link_to "Change your password", edit_user_registration_path
 ```
 
-Notice: you will need to update default devise views accordingly, i.e. in `app/views/devise/registrations/edit.html.erb` change `registration_path(resource_name)` to `user_registration_path(resource)`
+Notice: you will need to update default devise views accordingly, i.e. in `app/views/devise/registrations/edit.html.erb` change `registration_path(resource_name)` to `user_registration_path(resource)` (If using shared views for multiple models, you can use `send("#{resource_name}_registration_path", resource)`)
 
 _Notice: If you are using rails 4.0+ you should be using patch instead of put for updates. You should change the method in the form_tag residing in `app/views/devise/registrations/edit.html.erb` and the `routes.rb` file._
 
