@@ -5,6 +5,7 @@ This method is used for example by slashdot.org:
 ```ruby
 generated_password = Devise.friendly_token.first(8)
 user = User.create!(:email => email, :password => generated_password)
+
 RegistrationMailer.welcome(user, generated_password).deliver
 ```
 
