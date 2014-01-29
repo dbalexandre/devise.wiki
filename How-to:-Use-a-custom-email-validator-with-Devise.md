@@ -2,15 +2,16 @@ Note: This approach has been used with Devise 1.5.4 under Rails 3.2.12, YMMV.
 
 Email validation in a production apps is challenging because the RFC is complex, and in the real world different email sub-systems differ in their adherence to the RFC spec. It is not uncommon for a "valid" email to be rejected by a system that may validate email addresses with a too-narrow subset of rules.   
 
-The Devise email validator is intentionally relaxed to reduce the likelihood of rejecting a valid email, but, as a result, may permit users to register with an email address that is not deliverable. One specific example is "someone@example.co,". Whether or not that address is valid according to the RFC, it clearly cannot be delivered. (And since the comma key is next to the "m" key on most keyboards, it's not that hard for a user to type ".co," instead of ".com")
+The Devise email validator is intentionally relaxed to reduce the likelihood of rejecting a valid email, but, as a result, may permit users to register with an email address that is not deliverable. One specific example is `someone@example.co,`. Whether or not that address is valid according to the RFC, it clearly cannot be delivered. (And since the comma key is next to the "m" key on most keyboards, it's not that hard for a user to type ".co," instead of ".com")
 
 Rails permits custom validators, so it is quite simple to add your own custom email validator, and no change to Devise is necessary (as long as you want Devise's built-in validator to also be applied). You'll get the union of the two validators, eg, an email has to pass both validators. If your custom validator is "more strict" than Devise's validator (as in this example), your app will have the benefit of the stricter validation automatically.
 
 One approach to a non-regex email validation is documented at 
-"http://my.rails-royce.org/2010/07/21/email-validation-in-ruby-on-rails-without-regexp/":http://my.rails-royce.org/2010/07/21/email-validation-in-ruby-on-rails-without-regexp/
+http://my.rails-royce.org/2010/07/21/email-validation-in-ruby-on-rails-without-regexp/
 
 N.B. If your goal is to replace, not supplement, Devise's email validator, the same blog also outlines how to here:
-"http://my.rails-royce.org/2010/10/20/rails-how-to-skip-or-remove-validations-in-a-model/":http://my.rails-royce.org/2010/10/20/rails-how-to-skip-or-remove-validations-in-a-model/
+
+http://my.rails-royce.org/2010/10/20/rails-how-to-skip-or-remove-validations-in-a-model/
 
 If your goal is to supplement, but not replace, the Devise email validation, the approach is simpler:
 
