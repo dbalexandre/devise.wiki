@@ -1,4 +1,4 @@
-First, be sure to "speed up your tests":https://github.com/plataformatec/devise/wiki/Speed-up-your-unit-tests!
+First, be sure to [speed up your tests](https://github.com/plataformatec/devise/wiki/Speed-up-your-unit-tests)!
 
 ## Controller tests (Test::Unit)
 
@@ -123,4 +123,4 @@ These are overwriting the session variables that Devise's helpers set to sign in
 
 Alternatively, you could set the Warden session information in them manually, instead of using Devise's helpers.
 
-credit: "Ian Terrell's":http://stackoverflow.com/users/9269/ian-terrell "answer on stackoverflow":http://stackoverflow.com/a/9658682/151899
+credit: [Ian Terrell's answer on stackoverflow](http://stackoverflow.com/a/9658682/151899)
