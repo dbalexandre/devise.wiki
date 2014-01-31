@@ -55,3 +55,19 @@ config.action_mailer.default_url_options = { :host => 'localhost' }
 ```
 
 Configure each environment accordingly and things should work as expected.
+
+***
+
+If this is not working for you and the subdomain doesn't get added to the url consider the following:
+
+When using @edit_password_url@
+The url_for helper receives a @String@ with a url as options instead of a @Hash@, so the  @:subdomain@  never gets added.
+```ruby
+link_to 'here', edit_password_url(@user, reset_password_token: @user.token, subdomain: @user.subdomain )
+```
+
+Using @edit_user_password_url@ (replace *user* with your own resource name).
+The helper method gets called twice. First with the options @Hash@, adding the @:subdomain@. Then with a @String@ now containing the right url *with* subdomain.
+```ruby
+link_to 'here', edit_user_password_url(reset_password_token: @user.token, subdomain: @user.subdomain )
+```
