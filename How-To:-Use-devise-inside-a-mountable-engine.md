@@ -1,9 +1,9 @@
-= How to use Devise Inside a Mountable Engine
+# How to use Devise Inside a Mountable Engine #
 
 Installing Devise in a mountable engine is nearly identical to installing Devise in an application. However, there are a few additional configuration options that need to be adjusted.
 
-== Installation
-Installing Devise in an engine follows the same steps as the {general installation instructions}[https://github.com/plataformatec/devise#getting-started], but we'll be running the commands from our engine's directory and benefiting from the namespaced `rails` helper there.
+## Installation ##
+Installing Devise in an engine follows the same steps as the [general installation instructions](https://github.com/plataformatec/devise#getting-started), but we'll be running the commands from our engine's directory and benefiting from the namespaced `rails` helper there.
 
 Add Devise to the engine's dependencies in your gemspec:
 ```ruby
@@ -24,7 +24,7 @@ And generate a model if you need to:
 rails generate devise MODEL
 ```
 
-== Configuration
+## Configuration ##
 
 You'll need to direct Devise to use your engine's router. To do this, set `Devise.router_name` in `config/initializers/devise.rb`. It should be a symbol containing the name of the mountable engine's named-route set. For example, if your engine is namespaced as `MyEngine`:
 ```ruby
@@ -62,7 +62,7 @@ require 'devise'
 
 NOTE: If you need to override the standard devise views (i.e. app/views/devise/sessions/new) you will want to require 'devise' before you require your engine. This way the view order will get configured appropriately and you can manage the overrides within your engine rather than the main app.
 
-== Example
+## Example ##
 
 http://github.com/BrucePerens/perens-instant-user/
 is an example Rails Engine that adds Devise to the application while keeping most of the complexity of using Devise in the engine rather than your application.
