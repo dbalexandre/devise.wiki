@@ -1,29 +1,48 @@
 = How to use Devise Inside a Mountable Engine
 
-http://github.com/BrucePerens/perens-instant-user/
-is an example Rails Engine that adds Devise to the application while keeping most of the complexity of using Devise in the engine rather than your application.
+Installing Devise in a mountable engine is nearly identical to installing Devise in an application. However, there are a few additional configuration options that need to be adjusted.
 
-It contains pre-defined mountable routes for Devise, and a pre-defined User model. Its installation steps are easier than those of stand-alone Devise. Unlike stand-alone Devise, you aren't advised to become a Ruby Wizard before installing it :-)
+== Configuration
 
-Building it was almost identical to installing Devise in an application. However, I had to tell Devise that the routes it should use are in the engine rather than the main application. To do this, define <tt>Devise.router_name</tt> to be a symbol containing the name of the mountable engine's named-route set. In my engine, I created <tt>config/initializers/devise.rb</tt> with these contents:
+You'll need to direct Devise to use your engine's router. To do this, set `Devise.router_name` in `config/initializers/devise.rb`. It should be a symbol containing the name of the mountable engine's named-route set. For example, if your engine is namespaced as `MyEngine`:
 ```ruby
 Devise.setup do |config|
-  config.router_name = :perens_instant_user
-end
-```
-If your engine uses <tt>isolate_namespace</tt>, Devise will assume that all of its controllers reside in your engine rather than Devise. To correct this, include <tt>:module => :devise</tt> in the parameters of <tt>devise_for</tt>. Here's my routes file:
-```ruby
-Perens::InstantUser::Engine.routes.draw do
-  devise_for :users, {
-    class_name: 'Perens::InstantUser::User',
-    module: :devise
-  }
+  config.router_name = :my_engine
 end
 ```
 
-Finally, add the following line to your lib/name_of_engine.rb:
+Your user class is probably namespaced, so you'll need to pass that to the Devise helper in `routes.rb`:
+```ruby
+MyEngine::Engine.routes.draw do
+  devise_for :users, class_name: "MyEngine::User"
+end
+```
+
+If your engine uses `isolate_namespace`, Devise will assume that all of its controllers reside in your engine rather than Devise. To correct this, add `:module => :devise` to the routes helper:
+```ruby
+MyEngine::Engine.routes.draw do
+  devise_for :users, class_name: "MyEngine::User", module: :devise
+end
+```
+
+You probably want Devise's controllers to inherit from your engine's controller and not the main controller. Set this in `config/initializers/devise.rb`:
+```ruby
+Devise.setup do |config|
+  config.parent_controller = 'VgerAuth::ApplicationController'
+end
+```
+
+Finally, you'll need to require Devise in your engine. Add the following line to `lib/my_engine.rb`:
+
 ```ruby
 require 'devise'
 ```
 
 NOTE: If you need to override the standard devise views (i.e. app/views/devise/sessions/new) you will want to require 'devise' before you require your engine. This way the view order will get configured appropriately and you can manage the overrides within your engine rather than the main app.
+
+== Example
+
+http://github.com/BrucePerens/perens-instant-user/
+is an example Rails Engine that adds Devise to the application while keeping most of the complexity of using Devise in the engine rather than your application.
+
+It contains pre-defined mountable routes for Devise, and a pre-defined User model. Its installation steps are easier than those of stand-alone Devise. Unlike stand-alone Devise, you aren't advised to become a Ruby Wizard before installing it :-)
