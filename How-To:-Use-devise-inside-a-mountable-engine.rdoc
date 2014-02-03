@@ -3,7 +3,7 @@
 Installing Devise in a mountable engine is nearly identical to installing Devise in an application. However, there are a few additional configuration options that need to be adjusted.
 
 == Installation
-Installing Devise in an engine follows the same steps as the [general installation instructions](https://github.com/plataformatec/devise#getting-started), but we'll be running the commands from our engine's directory and benefiting from the namespaced `rails` helper there.
+Installing Devise in an engine follows the same steps as the {general installation instructions}[https://github.com/plataformatec/devise#getting-started], but we'll be running the commands from our engine's directory and benefiting from the namespaced `rails` helper there.
 
 Add Devise to the engine's dependencies in your gemspec:
 ```ruby
@@ -50,7 +50,7 @@ end
 You probably want Devise's controllers to inherit from your engine's controller and not the main controller. Set this in `config/initializers/devise.rb`:
 ```ruby
 Devise.setup do |config|
-  config.parent_controller = 'VgerAuth::ApplicationController'
+  config.parent_controller = 'MyEngine::ApplicationController'
 end
 ```
 
