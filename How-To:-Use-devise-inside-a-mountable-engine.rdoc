@@ -2,6 +2,28 @@
 
 Installing Devise in a mountable engine is nearly identical to installing Devise in an application. However, there are a few additional configuration options that need to be adjusted.
 
+== Installation
+Installing Devise in an engine follows the same steps as the [general installation instructions](https://github.com/plataformatec/devise#getting-started), but we'll be running the commands from our engine's directory and benefiting from the namespaced `rails` helper there.
+
+Add Devise to the engine's dependencies in your gemspec:
+```ruby
+Gem::Specification.new do |s|
+  s.add_dependency "devise"
+end
+```
+
+Generate the config files:
+
+```bash
+rails generate devise:install
+```
+
+And generate a model if you need to:
+
+```bash
+rails generate devise MODEL
+```
+
 == Configuration
 
 You'll need to direct Devise to use your engine's router. To do this, set `Devise.router_name` in `config/initializers/devise.rb`. It should be a symbol containing the name of the mountable engine's named-route set. For example, if your engine is namespaced as `MyEngine`:
