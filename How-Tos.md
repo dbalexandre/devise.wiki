@@ -67,7 +67,7 @@ Feel free to add your own how-to and categorize it in this list.
 ## Testing
 
 * [Capybara](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Capybara)
-* [Controllers tests with Rails 3 (and rspec)](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-tests-with-Rails-3-(and-rspec\))
+* [Controllers tests with Rails 3 (and rspec)](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-tests-with-Rails-3-(and-rspec))
 * [Cucumber](https://github.com/plataformatec/devise/wiki/How-To:-Test-with-Cucumber)
 * [OmniAuth: Testing](https://github.com/plataformatec/devise/wiki/OmniAuth:--Testing)
 * [Rspec with devise and machinist](https://github.com/plataformatec/devise/wiki/How-To:-Rspec-with-devise-and-machinist)
@@ -81,7 +81,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Add a default role to a User](https://github.com/plataformatec/devise/wiki/How-To:-Add-a-default-role-to-a-User)
 * [Create a guest user](https://github.com/plataformatec/devise/wiki/How-To:-Create-a-guest-user)
 * [Integrate with CanCan for roles management](https://github.com/plataformatec/devise/wiki/How-To:-Integrate-with-CanCan-for-roles-management)
-* [Manage Users with an Admin Role (CanCan method)](https://github.com/plataformatec/devise/wiki/How-To:-Manage-Users-with-an-Admin-Role-(CanCan-method\))
+* [Manage Users with an Admin Role (CanCan method)](https://github.com/plataformatec/devise/wiki/How-To:-Manage-Users-with-an-Admin-Role-(CanCan-method))
 * [Require admin to activate account before sign_in](https://github.com/plataformatec/devise/wiki/How-To:-Require-admin-to-activate-account-before-sign_in)
 * [Sign in as another user if you are an admin](https://github.com/plataformatec/devise/wiki/How-To:-Sign-in-as-another-user-if-you-are-an-admin)
 * [Turn off trackable for admin users](https://github.com/plataformatec/devise/wiki/How-To:-Turn-off-trackable-for-admin-users)
