@@ -41,7 +41,7 @@ end
 Warden::Strategies.add(:ldap_authenticatable, Devise::Strategies::LdapAuthenticatable)
 ```
 
-Add a configuration option in `config/devise.rb`
+Add a configuration option in `config/initializers/devise.rb`
 
 ```ruby
 Devise.setup do |config|
