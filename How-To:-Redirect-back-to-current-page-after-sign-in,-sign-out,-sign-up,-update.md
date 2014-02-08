@@ -56,7 +56,7 @@ We only want to keep track of a previous url if it is not a /users url.  This wa
 There is a change at least in Devise 3.03 and Rails 4. If you user should confirm the mail as well along with this system you will get problems where he will log in on confirmation but he will redirected to the resend confirmation instructions page. So,modifying the code to be like this will solve the problem
 
     def store_location
-     if (!request.fullpath.match("/users/") &&
+     if (!request.fullpath.match("/users") &&
       !request.xhr?) # don't store ajax calls
       session[:previous_url] = request.fullpath
      end
