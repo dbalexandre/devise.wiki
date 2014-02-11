@@ -23,6 +23,9 @@ The above are both route-aspected ways to restrict access to particular resource
     before_filter :authenticate_user!, :except => [:show, :index]
 
 
+Testing route-aspected authentication can be a bit tricky. Another page on this wiki has a good solution:
+[How-To: Controllers tests with Rails 3 and rspec](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-tests-with-Rails-3-%28and-rspec%29#wiki-authenticated-routes-in-rails-3)
+
 Relevant to the sort of thing that this wiki article is about:
 At the time of writing, [Devise (Un)Authenticated Routes Are Broken in Rails](https://github.com/plataformatec/devise/issues/2393) because
 [Rails 4 router doesn't support identically named routes with conditional logic](https://github.com/plataformatec/devise/issues/2393).
