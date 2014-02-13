@@ -8,27 +8,31 @@ First we will make a rendered view to make the code concise. Within **"app/views
 
 My file looks like:
 
-    <body>
-      <%= render 'layouts/header' %>
-      <div class="container">
-        <%= render 'layouts/messages' %>
-        <%= yield %>
-        <%= render 'layouts/footer' %>
-      </div>
-    </body>
+```
+<body>
+  <%= render 'layouts/header' %>
+  <div class="container">
+    <%= render 'layouts/messages' %>
+    <%= yield %>
+    <%= render 'layouts/footer' %>
+  </div>
+</body>
+```
 
 Next we have to make the messages file. Make a new file in **"app/views/layouts/_messages.html.erb"** and add:
 
-    <% flash.each do |key, value| %>
-      <div class="alert alert-<%= key %>">
-        <a href="#" data-dismiss="alert" class="close">×</a>
-          <ul>
-            <li>
-              <%= value %>
-            </li>
-          </ul>
-      </div>
-    <% end %>
+```erb
+<% flash.each do |key, value| %>
+  <div class="alert alert-<%= key %>">
+    <a href="#" data-dismiss="alert" class="close">×</a>
+      <ul>
+        <li>
+          <%= value %>
+        </li>
+      </ul>
+  </div>
+<% end %>
+```
 
 This will give us flash messages for the entire site.
 
@@ -38,21 +42,23 @@ For devise you need to override the way devise handles flash messages. Create a 
 
 Inside the file you have to create a method called devise_error_messages!, which is the name of the file that tells devise how to handle flash messages. 
 
-    module DeviseHelper
-      def devise_error_messages!
-        return '' if resource.errors.empty?
+```ruby
+module DeviseHelper
+  def devise_error_messages!
+    return '' if resource.errors.empty?
 
-        messages = resource.errors.full_messages.map { |msg| content_tag(:li, msg) }.join
-        html = <<-HTML
-        <div class="alert alert-error alert-block"> <button type="button"
-        class="close" data-dismiss="alert">x</button>
-          #{messages}
-        </div>
-        HTML
+    messages = resource.errors.full_messages.map { |msg| content_tag(:li, msg) }.join
+    html = <<-HTML
+    <div class="alert alert-error alert-block"> <button type="button"
+    class="close" data-dismiss="alert">x</button>
+      #{messages}
+    </div>
+    HTML
 
-        html.html_safe
-      end
-    end
+    html.html_safe
+  end
+end
+```
 
 Next in your devise views you will have to define where you want the error messages to appear. You will need to enter `<%= devise_error_messages! %>` within the devise pages. An example is entering this within **"app/views/devise/registrations/.new.html.erb"** (The sign up page)
 
@@ -64,31 +70,33 @@ If you do not want to use the odd blue and yellow alerts that come default, I ha
 
 Within my **"app/assets/stylesheets/custom.css.scss"** I have:
 
-    /*flash*/
-    .alert-error {
-        background-color: #f2dede;
-        border-color: #eed3d7;
-        color: #b94a48;
-        text-align: left;
-     }
+```scss
+/*flash*/
+.alert-error {
+    background-color: #f2dede;
+    border-color: #eed3d7;
+    color: #b94a48;
+    text-align: left;
+ }
 
-    .alert-alert {
-        background-color: #f2dede;
-        border-color: #eed3d7;
-        color: #b94a48;
-        text-align: left;
-     }
+.alert-alert {
+    background-color: #f2dede;
+    border-color: #eed3d7;
+    color: #b94a48;
+    text-align: left;
+ }
 
-    .alert-success {
-        background-color: #dff0d8;
-        border-color: #d6e9c6;
-        color: #468847;
-        text-align: left;
-     }
+.alert-success {
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+    color: #468847;
+    text-align: left;
+ }
 
-    .alert-notice {
-        background-color: #dff0d8;
-        border-color: #d6e9c6;
-        color: #468847;
-        text-align: left;
-     }
+.alert-notice {
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+    color: #468847;
+    text-align: left;
+ }
+```
