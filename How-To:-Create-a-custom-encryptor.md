@@ -69,6 +69,8 @@ See also: http://www.markrichman.com/2010/11/22/rails-devise-datamapper-authenti
 
 Additionally, I had to add the following to my user model in order to be able to log in. Supposedly there is a more elegant way, but I did not get `devise_for … :encryptor => :md5` to work, nor `devise :encryptor => :md5`. Maybe this is because I do not have a password salt.
 
+Try adding :encryptable to your devise statement as well. `devise :encryptable, :encryptor => :md5`.
+
 ```ruby
 # app/models/user.rb 
 # debt: we should not need to do this, but seems like setting :encryptor => :md5 on the devise or devise_for
