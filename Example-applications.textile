@@ -3,7 +3,7 @@ A list of example Rails applications that demonstrate how to use Devise. When ad
 h2. Rails 4.1 Examples
 
 |_. Author |_. Project |_. Comments |
-| Daniel Kehoe | "Devise and Rails 4.1":https://github.com/RailsApps/rails-devise | Rails 4.1, Devise 3.2, plus Bootstrap or Foundation front-end |
+| Daniel Kehoe | "Devise and Rails":https://github.com/RailsApps/rails-devise | Rails 4.1, Devise 3.2, plus Bootstrap or Foundation front-end |
 
 h2. Rails 4.0 Examples
 
