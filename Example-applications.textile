@@ -5,13 +5,6 @@ h2. Base Example
 |_. Author |_. Project |_. Comments |
 | Jay Shepherd | "Devise 3 example for Rails 4":https://github.com/jayshepherd/devise_example | Rails 4, Devise 3.0.0rc |
 
-h2. Devise Examples with Tutorials and Templates
-
-These Devise examples provide an example Rails app with a detailed tutorial plus an application template that can be used to create a starter app. The application template offers options to install Devise Confirmable and Invitable modules for a starter app.
-
-|_. Author |_. Example App |_. Tutorial |_. App Template |_. Comments |
-| Mohit Jain | "Devise, Facebook, Twitter, Google, Github, Linkedin":https://github.com/mohitjain/social-login-in-rails " Check Demo here":http://social-login-in-rails.herokuapp.com/ | "Tutorial":http://www.codebeerstartups.com/2013/10/social-login-integration-with-all-the-popular-social-networks-in-ruby-on-rails/ | "App Template":https://github.com/mohitjain/social-login-in-rails  |  Rails 3.2, Devise, zurb-Foundation, TurboLinks, carrierwave, MySql, Active Record |
-
 h2. Devise Examples with Tutorials
 
 These Devise examples are accompanied by tutorials.
@@ -20,7 +13,7 @@ These Devise examples are accompanied by tutorials.
 | Fernando Tapia Rico | "Devise, OmniAuth, Mongoid":https://github.com/fertapric/rails3-mongoid-devise-omniauth | Combines Devise 1.3.0dev and OmniAuth 0.2.0 for use with MongoDB |
 | Markus Proske | "Devise and OmniAuth":http://communityguides.heroku.com/articles/11 | example and tutorial for OmniAuth 0.1.6 and Devise 1.1.7 with multiple providers |
 | Ritesh Kumar | "Devise, Mongoid, MySQL":https://github.com/Ritesh-Kumar/rails4_mysql_mongo | Base Application of Rails 4.0 using both MySQL and Mongo, Devise 3, CanCan, OmniAuth and Twitter Bootstrap |
-
+| Mohit Jain | "Devise, Facebook, Twitter, Google, Github, Linkedin":https://github.com/mohitjain/social-login-in-rails " | "Tutorial":http://www.codebeerstartups.com/2013/10/social-login-integration-with-all-the-popular-social-networks-in-ruby-on-rails/ | Rails 3.2, Devise, zurb-Foundation, TurboLinks, carrierwave, MySql, Active Record "Demo here":http://social-login-in-rails.herokuapp.com/ |
 
 h2. Other Devise Examples
 
