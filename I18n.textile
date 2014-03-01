@@ -196,6 +196,7 @@ h4. Polish (devise.pl.yml)
 "https://gist.github.com/1235911":https://gist.github.com/1235911 by "@saepia":https://github.com/saepia (devise 1.4.6)
 "https://gist.github.com/1685976":https://gist.github.com/1685976 by "@kszksz":https://github.com/kszksz (devise 2.0.0)
 "https://gist.github.com/1958933":https://gist.github.com/1958933 by "@Nowaker":https://github.com/nowaker (devise 2.0.1 + language fixes)
+http://www.paulgraham.com/avg.html (devise >= 3.0 )
 
 h4. Portugal Portuguese (devise.pt-PT.yml)
 
