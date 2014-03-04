@@ -38,7 +38,7 @@ class ConfirmationsController < Devise::ConfirmationsController
           @confirmable.errors.clear #so that we wont render :new
         end
       else
-        self.class.add_error_on(self, :email, :password_allready_set)
+        self.class.add_error_on(self, :email, :password_already_set)
       end
     end
 
@@ -161,7 +161,7 @@ class ConfirmationsController < Devise::ConfirmationsController
           @confirmable.errors.clear #so that we wont render :new
         end
       else
-        self.class.add_error_on(self, :email, :password_allready_set)
+        self.class.add_error_on(self, :email, :password_already_set)
       end
     end
 
@@ -342,7 +342,7 @@ class ConfirmationsController < ApplicationController
           @confirmable.errors.clear #so that we wont render :new
         end
       else
-        self.class.add_error_on(self, :email, :password_allready_set)
+        self.class.add_error_on(self, :email, :password_already_set)
       end
     end
 
