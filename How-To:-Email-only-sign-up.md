@@ -42,6 +42,20 @@ In this view, we ask the new user to create a password and confirm it. We embed 
         = form.action :submit, :label => 'Confirm Account'
 ```
 
+**For Rails 4/Devise 3**:
+```haml
+    %h2 You're almost done! Now create a password to securely access your account.
+    = semantic_form_for(resource, :as => resource_name, :url => confirm_path) do |form|
+      = devise_error_messages!
+      = form.inputs do
+        = form.input :password, :input_html => {:autofocus => true}
+        = form.input :password_confirmation
+        = form.input :confirmation_token, :as => :hidden, :value => @original_token
+      = form.actions do
+        = form.action :submit, :label => 'Confirm Account'
+```
+
+
 ### 3. Create a #password_match? method and overwrite Devise's #password_required?
 
 We need a convenient way to test that :password_confirmation matches :password and report any errors. We also need to overwrite Devise's #password_required? method so the user can sign up without specifying a password. So in your model, add these public methods:
@@ -90,7 +104,34 @@ Calling `super` if the user is already confirmed makes the first step (above) op
 **For Rails 4/Devise 3**: Strong attributes will require `permit`, so be sure to include the passed parameters on the `update_attributes`.
 
 ```ruby
-    if resource.update_attributes(params[resource_name].except(:confirmation_token).permit(:YOURCUSTOMATTRIBUTE, :password, :password_confirmation)) && resource.password_match?
+    class ConfirmationsController < Devise::ConfirmationsController
+
+      def show
+        @original_token = params[:confirmation_token]
+        digested_token = Devise.token_generator.digest(self, :confirmation_token,params[:confirmation_token])
+
+        self.resource = resource_class.find_by_confirmation_token(digested_token) if params[:confirmation_token].present?
+        super if resource.nil? or resource.confirmed?
+
+      end
+
+
+      def confirm
+
+        digested_token = Devise.token_generator.digest(self, :confirmation_token, params[resource_name][:confirmation_token])
+        self.resource = resource_class.find_by_confirmation_token(digested_token) if params[resource_name][:confirmation_token].present?
+        if resource.update_attributes(params[resource_name].except(:confirmation_token).permit(:email, :password, :password_confirmation)) && resource.password_match?
+          self.resource = resource_class.confirm_by_token(params[resource_name][:confirmation_token])
+          set_flash_message :notice, :confirmed
+          sign_in_and_redirect(resource_name, resource)
+        else
+          render :action => "show"
+        end    
+
+      end
+
+
+    end
 ```
 
 ### 5. Tell Devise to use the new controller
