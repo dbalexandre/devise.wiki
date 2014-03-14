@@ -80,6 +80,7 @@ h4. Danish (devise.da.yml)
 
 "https://gist.github.com/638785":https://gist.github.com/638785 by "@jgrau":https://github.com/jgrau
 "https://gist.github.com/1710884":https://gist.github.com/1710884 by "@martinjlowm":https://github.com/martinjlowm (Devise 2.0.0)
+"https://gist.github.com/9546397":https://gist.github.com/9546397 by "@askehansen":https://github.com/askehansen (Devise 3.0.0)
 
 h4. Dutch (devise.nl.yml)
 
