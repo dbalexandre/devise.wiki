@@ -61,8 +61,8 @@ end
 # users/passwords_controller.rb
 class Users::PasswordsController < Devise::PasswordsController
   protected
-    def after_resetting_password_path_for(user)
-      signed_in_root_path(user)
+    def after_resetting_password_path_for(resource)
+      signed_in_root_path(resource)
     end
 end
 ```
