@@ -32,3 +32,37 @@ end
 ```
 
 If you don't put stored_location_for before request.referer you'll get some weird behaviour and sometimes, you won't get to the stored location.
+
+## Preventing redirect loops
+
+Because the code for ```after_sign_in_path_for``` above only checks if ```request.referer == sign_in_url```, these methods (which call ```after_sign_in_path_for```) will also have to be overridden (else you will encounter redirect loops):
+* ```Devise::PasswordsController#after_resetting_password_path_for```
+* ```Devise::RegistrationsController#after_sign_up_path_for```
+* ```Devise::RegistrationsController#after_update_path_for```
+
+This can be done like so:
+
+```
+# routes.rb
+devise_for :users, controllers: { registrations: 'users/registrations', passwords: 'users/passwords' }
+
+# users/registrations_controller.rb
+class Users::RegistrationsController < Devise::RegistrationsController
+  protected
+    def after_sign_up_path_for(resource)
+      signed_in_root_path(resource)
+    end
+
+    def after_update_path_for(resource)
+      signed_in_root_path(resource)
+    end
+end
+
+# users/passwords_controller.rb
+class Users::PasswordsController < Devise::PasswordsController
+  protected
+    def after_resetting_password_path_for(user)
+      signed_in_root_path(user)
+    end
+end
+```
