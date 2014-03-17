@@ -114,7 +114,7 @@ Calling `super` if the user is already confirmed makes the first step (above) op
       end
 
       def confirm
-        digested_token = Devise.token_generator.digest(self, :confirmation_token, params[resource_name][:confirmation_token])
+        # digested_token = Devise.token_generator.digest(self, :confirmation_token, params[resource_name][:confirmation_token]) # Digested token only needed in the first instance unless show.html.haml is altered
         self.resource = resource_class.find_by_confirmation_token(digested_token) if params[resource_name][:confirmation_token].present?
         if resource.update_attributes(params[resource_name].except(:confirmation_token).permit(:email, :password, :password_confirmation)) && resource.password_match?
           self.resource = resource_class.confirm_by_token(params[resource_name][:confirmation_token])
