@@ -211,7 +211,6 @@ h4. Romanian (devise.ro.yml)
 
 h4. Russian (devise.ru.yml)
 
-"https://gist.github.com/leemour/5652936":https://gist.github.com/leemour/5652936 - last active November 2013
 "https://gist.github.com/1242140":https://gist.github.com/1242140, by "@Antiarchitect":https://github.com/Antiarchitect - it has some problems
 [GEM] "https://rubygems.org/gems/devise-russian":https://rubygems.org/gems/devise-russian by "@korobkov":https://github.com/korobkov - has no github repo
 "https://gist.github.com/428668":https://gist.github.com/428668, by "@sergio-fry":https://github.com/sergio-fry Last active 2011 years ago
