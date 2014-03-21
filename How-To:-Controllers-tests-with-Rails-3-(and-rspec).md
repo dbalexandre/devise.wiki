@@ -15,8 +15,8 @@ class SomeControllerTest < ActionController::TestCase
 end
 ```
 
-Note: If you are using the confirmable module, you should set a @confirmed_at@ date inside the Factory or call
-@confirm!@ before @sign_in@
+Note: If you are using the confirmable module, you should set a `confirmed_at` date inside the Factory or call
+`confirm!` before `sign_in`.
 
 ## Controller specs
 
@@ -30,7 +30,7 @@ RSpec.configure do |config|
 end
 ```
 
-I also like to write controller_macros.rb inside spec/support file which contains the following:
+I also like to write *controller_macros.rb* inside *spec/support* file which contains the following:
 
 ```ruby
 module ControllerMacros
@@ -45,7 +45,7 @@ module ControllerMacros
     before(:each) do
       @request.env["devise.mapping"] = Devise.mappings[:user]
       user = FactoryGirl.create(:user)
-      user.confirm! # or set a confirmed_at inside the factory. Only necessary if you are using the confirmable module
+      user.confirm! # or set a confirmed_at inside the factory. Only necessary if you are using the "confirmable" module
       sign_in user
     end
   end
@@ -53,6 +53,7 @@ end
 ```
 
 Note: If your admin factory is nested on your user factory, you'll need to call `sign_in` like this:
+
 ```ruby
   def login_admin
     before(:each) do
