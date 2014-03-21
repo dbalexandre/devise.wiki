@@ -1,6 +1,6 @@
 # Welcome to the Devise Wiki!
 
-The Devise Wiki has lots of additional information about Devise including many "how-to" articles and answers to the most frequently asked questions.
+The Devise Wiki has lots of additional information about Devise including many ["how-to" articles](http://github.com/plataformatec/devise/wiki/How-Tos) and answers to the most frequently asked questions.
 
 ### Getting started...
 
@@ -10,7 +10,6 @@ Here is the basic information to get started: [Getting Started](https://github.c
 
 There are many ["how-to" articles](http://github.com/plataformatec/devise/wiki/How-Tos) that have been contributed by the community. Here are some common How-Tos:
 
-* [How To: Upgrade to Devise 2.2](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.2)
 * [How To: Add an Admin role](https://github.com/plataformatec/devise/wiki/How-To:-Add-an-Admin-role)
 * [How To: Add sign_in, sign_out, and sign_up links to your layout template](https://github.com/plataformatec/devise/wiki/How-To:-Add-sign_in,-sign_out,-and-sign_up-links-to-your-layout-template)
 * [How To: Change overwrite the redirect path after destroying a session (signing out)](https://github.com/plataformatec/devise/wiki/How-To:-Change-the-redirect-path-after-destroying-a-session-i.e.-signing-out)
