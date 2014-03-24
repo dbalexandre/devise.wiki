@@ -171,7 +171,7 @@ The code below also supports Mongoid but uses the where method and the OR operat
 
 Make sure you have the Devise views in your project so that you can customize them
 
-#### *Rails 3:*
+#### *Rails 3 & 4:*
 
 ```ruby
    rails g devise:views
