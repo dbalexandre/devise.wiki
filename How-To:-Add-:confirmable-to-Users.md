@@ -43,6 +43,12 @@ Next, add `:registerable` and `:confirmable` to the User model:
 devise :registerable, :confirmable
 ```
 
+You can also Generate view if haven't already
+
+```
+rails generate devise:views confirmable
+```
+
 If not using reconfirmable, update the configuration in `config/initializers/devise.rb`
 
 ```ruby
