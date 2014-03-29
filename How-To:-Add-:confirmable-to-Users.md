@@ -6,6 +6,14 @@ Here's how you can introduce confirmable to users while also marking existing us
 
 First, make sure that you've created a migration to add the proper columns:
 
+Command:
+
+```
+rails g migration add_confirmable_to_devise
+```
+
+Will generate ``db/migrate/YYYYMMDDxxx_add_confirmable_to_devise.rb``. Add the following to it in order to do the migration.
+
 ```ruby
 class AddConfirmableToUsers < ActiveRecord::Migration
   # Note: You can't use change, as User.update_all with fail in the down migration
