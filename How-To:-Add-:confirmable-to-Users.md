@@ -4,9 +4,13 @@ For example, assume that you have a system full of users and you need to impleme
 
 Here's how you can introduce confirmable to users while also marking existing users as confirmed.
 
-First, make sure that you've created a migration to add the proper columns:
+First, add ``devise :confirmable`` to your models/user.rb
 
-Command:
+```ruby
+devise :registerable, :confirmable
+```
+
+Then, do the migration as:
 
 ```
 rails g migration add_confirmable_to_devise
@@ -37,17 +41,14 @@ class AddConfirmableToUsers < ActiveRecord::Migration
 end
 ```
 
-Next, add `:registerable` and `:confirmable` to the User model:
-
-```ruby
-devise :registerable, :confirmable
-```
 
 You can also Generate view if haven't already
 
 ```
 rails generate devise:views confirmable
 ```
+
+All done! Do the migration ``rake db:migrate``
 
 If not using reconfirmable, update the configuration in `config/initializers/devise.rb`
 
