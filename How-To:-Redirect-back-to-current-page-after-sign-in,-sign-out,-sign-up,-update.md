@@ -61,3 +61,28 @@ There is a change at least in Devise 3.03 and Rails 4. If you user should confir
       session[:previous_url] = request.fullpath
      end
     end
+
+***
+### A Simpler Solution?
+Note that devise actually sets the last request for you when a user fails to authenticate. This occurs [here](https://github.com/plataformatec/devise/blob/master/lib/devise/failure_app.rb#L57) and [here](https://github.com/plataformatec/devise/blob/0514e60bc423c03eb457bf7dff31b5f576634c6e/lib/devise/controllers/store_location.rb#L34) in `store_location!` and `store_location_for` respectively as part of the failure scenario.
+
+This means that writing your own solution for storing the session is redundant and not necessary for every single request that hits your application. The below code examples should suffice:
+
+```
+# If your model is called User
+def after_sign_in_path_for(resource)
+  session["user_return_to"] || root_path
+end
+
+# Or if you need to blacklist for some reason
+def after_sign_in_path_for(resource)
+  blacklist = [new_user_session_path, new_user_registration_path] # etc...
+  last_url = session["user_return_to"]
+  if blacklist.include?(last_url)
+    root_path
+  else
+    last_url
+  end
+end
+```
+Note that blacklisting might not be necessary for your application since the `session["user_return_to"]` value is set only on an authentication failure.
