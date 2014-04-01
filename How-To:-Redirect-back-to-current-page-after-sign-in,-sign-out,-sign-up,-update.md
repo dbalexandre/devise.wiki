@@ -62,3 +62,38 @@ There is a change at least in Devise 3.03 and Rails 4. If you user should confir
      end
     end
 
+****
+###A Simpler Solution?
+Note that devise actually sets the last request for you when a user fails to authenticate. This occurs here and here in store_location! and store_location_for respectively as part of the failure scenario.
+
+This means that writing your own solution for storing the session is redundant and not necessary for every single request that hits your application. The below code examples should suffice:
+
+```
+class ApplicationController < ActionController::Base
+
+
+private
+
+# If your model is called User
+def after_sign_in_path_for(resource)
+  session["user_return_to"] || root_path
+end
+
+# Or if you need to blacklist for some reason
+def after_sign_in_path_for(resource)
+  blacklist = [new_user_session_path, new_user_registration_path] # etc...
+  last_url = session["user_return_to"]
+  if blacklist.include?(last_url)
+    root_path
+  else
+    last_url
+  end
+end
+
+end
+```
+Note that blacklisting might not be necessary for your application since the session["user_return_to"] value is set only on an authentication failure.
+
+In order for this to work, you must place make use of devise's `authenticate_user!` method. You can either place this in a before_filter on your application controller or in each individual controller. 
+
+If you have named your resource something else other than `User` then change the resource method names accordingly.
