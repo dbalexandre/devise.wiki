@@ -58,5 +58,10 @@ See answers here for details: http://stackoverflow.com/questions/6154687/rails-i
 
 See also: http://stackoverflow.com/a/12330557/3137294
 
+## Capybara and Poltergeist
+login_as may not work with Poltergeist when js is enabled on your test scenarios. To fix this, add [this file](https://github.com/railscasts/391-testing-javascript-with-phantomjs/blob/master/checkout-after/spec/support/share_db_connection.rb) to your app.
+
+See [this SO question](http://stackoverflow.com/questions/18623661/why-is-capybara-discarding-my-session-after-one-event) for more explanation
+
 Good luck and happy testing. 
 [Blog post with more details](http://schneems.com/post/15948562424/speed-up-capybara-tests-with-devise)
