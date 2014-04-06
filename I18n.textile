@@ -107,6 +107,7 @@ h4. Finnish (devise.fi.yml)
 
 h4. French (devise.fr.yml)
 
+"https://gist.github.com/10009321":https://gist.github.com/10009321 by "@GRoguelon":https://github.com/GRoguelon (Devise 3.2.4)
 "https://gist.github.com/2427349":https://gist.github.com/2427349 by "@simonc":https://github.com/simonc (Devise 2.0 and 3.0)
 "https://gist.github.com/1153706":https://gist.github.com/1153706 by "@bbenezech":https://github.com/bbenezech
 "https://gist.github.com/379988":https://gist.github.com/379988 by "@tadatoshi":https://github.com/tadatoshi
