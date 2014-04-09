@@ -23,10 +23,9 @@ rails g migration AddColumnsToUsers provider uid
 rake db:migrate
 ```
 
-Next, you need to declare the provider in your config/initializers/devise.rb and require it (if it wasn't required automatically by bundler yet):
+Next, you need to declare the provider in your config/initializers/devise.rb:
 
 ```ruby
-require "omniauth-facebook"
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
 ```
 
