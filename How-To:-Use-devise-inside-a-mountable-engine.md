@@ -59,6 +59,17 @@ Finally, you'll need to require Devise in your engine. Add the following line to
 ```ruby
 require 'devise'
 ```
+You can also set the layout for specific Devise controllers using a callback in `lib/my_engine.rb`:
+
+```ruby
+module MyEngine
+  class Engine < ::Rails::Engine
+    config.to_prepare do
+      Devise::SessionsController.layout "layout_for_sessions_controller"
+    end
+  end
+end
+```
 
 NOTE: If you need to override the standard devise views (i.e. app/views/devise/sessions/new) you will want to require 'devise' before you require your engine. This way the view order will get configured appropriately and you can manage the overrides within your engine rather than the main app.
 
