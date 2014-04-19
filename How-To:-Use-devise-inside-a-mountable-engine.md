@@ -79,3 +79,7 @@ http://github.com/BrucePerens/perens-instant-user/
 is an example Rails Engine that adds Devise to the application while keeping most of the complexity of using Devise in the engine rather than your application.
 
 It contains pre-defined mountable routes for Devise, and a pre-defined User model. Its installation steps are easier than those of stand-alone Devise. Unlike stand-alone Devise, you aren't advised to become a Ruby Wizard before installing it :-)
+
+## Omniauth ##
+
+There is an issue with using Devise's Omniauth integration in an embedded engine. See #2692 for workarounds.
