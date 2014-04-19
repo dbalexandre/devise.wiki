@@ -82,4 +82,4 @@ It contains pre-defined mountable routes for Devise, and a pre-defined User mode
 
 ## Omniauth ##
 
-There is an issue with using Devise's Omniauth integration in an embedded engine. See #2692 for workarounds.
+There is an issue with using Devise's Omniauth integration in an embedded engine. See [this issue](https://github.com/plataformatec/devise/issues/2692) for workarounds.
