@@ -73,6 +73,9 @@ end
 
 NOTE: If you need to override the standard devise views (i.e. app/views/devise/sessions/new) you will want to require 'devise' before you require your engine. This way the view order will get configured appropriately and you can manage the overrides within your engine rather than the main app.
 
+## Path helpers ##
+Any code that gets run from the context of a Devise controller (controllers, helpers, and views) may require using "fully-qualified" path helpers, e.g. `my_engine.root_path`. The path helpers defined by Devise don't need this. I'm not sure if this is a bug.
+
 ## Example ##
 
 http://github.com/BrucePerens/perens-instant-user/
