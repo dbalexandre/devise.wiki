@@ -190,3 +190,14 @@ end
 ```
 
 In the example above, the sessions controller doesn't need to do anything special. For example, showing a link to the provider authentication will suffice.
+
+Also, if you are not using `:database_authenticatable` you have to define the helper method `new_session_path(scope)` so it can correctly redirect in case of failure:
+
+```ruby
+class ApplicationController < ActionController::Base
+# ...
+  def new_session_path(scope)
+    new_user_session_path
+  end
+end
+```
