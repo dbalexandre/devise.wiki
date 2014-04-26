@@ -5,7 +5,7 @@ Usage
 Run this script on the ROOT of your Rails app.
 You will be prompted for modules you want and the scope
 
-    $ bash <(curl -s https://raw.github.com/foohey/cdc/master/cdc.sh)
+    $ bash <(curl -s https://raw.githubusercontent.com/foohey/cdc/master/cdc.sh)
 
 Output
 
@@ -49,4 +49,4 @@ RubyCode
 }
 ```
 
-https://raw.github.com/foohey/cdc
+https://github.com/foohey/cdc
