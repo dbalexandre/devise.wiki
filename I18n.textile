@@ -214,11 +214,12 @@ h4. Romanian (devise.ro.yml)
 
 h4. Russian (devise.ru.yml)
 
+"https://gist.github.com/sekrett/11380738":https://gist.github.com/sekrett/11380738 (for devise 3.2)
 "https://gist.github.com/1242140":https://gist.github.com/1242140, by "@Antiarchitect":https://github.com/Antiarchitect - it has some problems
 [GEM] "https://rubygems.org/gems/devise-russian":https://rubygems.org/gems/devise-russian by "@korobkov":https://github.com/korobkov - has no github repo
-"https://gist.github.com/428668":https://gist.github.com/428668, by "@sergio-fry":https://github.com/sergio-fry Last active 2011 years ago
-"https://github.com/kiote/devise-rus":https://github.com/kiote/devise-rus (devise 2.0.1 +) - last changes in 2012 years
-"https://gist.github.com/5168083":https://gist.github.com/5168083, by "EvilFaeton":https://github.com/EvilFaeton (devise >= 2.2) Last active 2013 years ago
+"https://gist.github.com/428668":https://gist.github.com/428668, by "@sergio-fry":https://github.com/sergio-fry Last active in 2011
+"https://github.com/kiote/devise-rus":https://github.com/kiote/devise-rus (devise 2.0.1 +) - last changes in 2012
+"https://gist.github.com/5168083":https://gist.github.com/5168083, by "EvilFaeton":https://github.com/EvilFaeton (devise >= 2.2) Last active 2013
 
 
 h4. Serbian (ћирилица) (devise.sr.yml)
