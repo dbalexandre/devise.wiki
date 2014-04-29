@@ -56,8 +56,9 @@ We use a gem called '[html2slim](https://github.com/slim-template/html2slim)' to
 gem install html2slim
 ```
 
-Now for each erb file, convert it to Slim and remove the erb if successful.
+This package include a tool called `erb2slim` which can convert erb file to slim recursively.
+Option `-d` for delete the erb file after the convert finished.
 
 ```sh
-for file in app/views/devise/**/*.erb; do erb2slim $file ${file%erb}slim && rm $file; done
+erb2slim -d DIR
 ```
