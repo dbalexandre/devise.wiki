@@ -19,7 +19,7 @@ rails g migration add_confirmable_to_devise
 Will generate ``db/migrate/YYYYMMDDxxx_add_confirmable_to_devise.rb``. Add the following to it in order to do the migration.
 
 ```ruby
-class AddConfirmableToUsers < ActiveRecord::Migration
+class AddConfirmableToDevise < ActiveRecord::Migration
   # Note: You can't use change, as User.update_all with fail in the down migration
   def self.up
     add_column :users, :confirmation_token, :string
