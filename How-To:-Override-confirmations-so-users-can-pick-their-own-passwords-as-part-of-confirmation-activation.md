@@ -303,7 +303,7 @@ class AddUserConfirmable < ActiveRecord::Migration
 end
 ```
 
-## For Rail 2.3 & Devise 1.0.9
+## For Rails 2.3 & Devise 1.0.9
 
 ### Override `ConfirmationsController`
 
