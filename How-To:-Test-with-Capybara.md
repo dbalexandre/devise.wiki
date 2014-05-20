@@ -16,6 +16,18 @@ Then you can make a call to the warden helper `login_as` with a user resource an
 user = FactoryGirl.create(:user)
 login_as(user, :scope => :user)
 ```
+You will then need to create a corresponding user factory in your factories file (e.g. `spec/factories.rb`, `test/factories.rb`). This will look something like this:
+
+```ruby
+FactoryGirl.define do
+  factory :user do
+    email 'test@example.com'
+    password 'f4k3p455w0rd'
+  end
+end
+```
+If you have added any fields to your User model, you will need to add these here. For more details see the [FactoryGirl docs](https://github.com/thoughtbot/factory_girl/wiki/Usage)
+
 If you are using devise's confirmable module, you will need to ensure that the newly created user also has the 'confirmed_at' field filled in: 
 
 ```ruby
