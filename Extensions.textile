@@ -44,6 +44,9 @@ h3. Miscellaneous
 *devise-basecamper* - Add basecamp-style subdomain scoped authentication
 "https://github.com/digitalopera/devise-basecamper":https://github.com/digitalopera/devise-basecamper
 
+*devise-two-factor* - Barebones two-factor authentication support
+"https://github.com/tinfoil/devise-two-factor":https://github.com/tinfoil/devise-two-factor
+
 *two_factor_authentication* - Add two factor authentication, like Gmail
 "https://github.com/Houdini/two_factor_authentication":https://github.com/Houdini/two_factor_authentication
 
