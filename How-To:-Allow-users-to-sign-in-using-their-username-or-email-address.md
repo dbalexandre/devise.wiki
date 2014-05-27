@@ -281,7 +281,9 @@ before_create :create_login
     end	       
   end
 
-  def self.find_for_database_authentication(conditions)
-    self.where(:login => conditions[:email]).first || self.where(:email => conditions[:email]).first
-  end
+  # You might want to use the self.find_first_by_auth_conditions(warden_conditions) above instead
+  # instead of using this find_for_database_authentication as this one causes problems.
+  # def self.find_for_database_authentication(conditions)
+  #   self.where(:login => conditions[:email]).first || self.where(:email => conditions[:email]).first
+  # end
 ```
