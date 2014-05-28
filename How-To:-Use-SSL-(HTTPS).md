@@ -46,3 +46,6 @@ And make sure to enable SSL on the server (Nginx, Apache, etc.). If the servers 
 
 For Nginx you need to add the following line to your nginx.conf:
 `proxy_set_header X_FORWARDED_PROTO $scheme;` This will forward the protocol to your app (https|http)
+
+For Apache you can set:
+RequestHeader set X_FORWARDED_PROTO 'https'
