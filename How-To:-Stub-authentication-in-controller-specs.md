@@ -7,7 +7,7 @@ To stub out your user for an action that expects an authenticated user, you'll w
 ```ruby
   user = double('user')
   request.env['warden'].stub :authenticate! => user
-  controller.stub :current_user => user
+  allow(controller).to receive(:current_user) { user }
 ```
 
 And for behaviours where the user is not signed in:
@@ -33,10 +33,10 @@ As a more fleshed out example, I have the following in a file I've added to my a
       if user.nil?
         request.env['warden'].stub(:authenticate!).
           and_throw(:warden, {:scope => :user})
-        controller.stub :current_user => nil
+        allow(controller).to receive(:current_user) { nil }
       else
         request.env['warden'].stub :authenticate! => user
-        controller.stub :current_user => user
+        allow(controller).to receive(:current_user) { user }
       end
     end
   end
