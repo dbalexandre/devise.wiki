@@ -66,6 +66,34 @@ Another option is to remove protect_from_forgery from application_controller.rb 
 ```ruby   
 protect_from_forgery :except => :receive_guest
 ```
+
 Last but not least, don't forget to add ```helper_method :current_or_guest_user``` to the controller to make the method accessible in views.
+
+### Authentication
+If you wish to continue using `before_filter :authenticate_user!` and have it apply to the guest user, you will need to add a new [Warden strategy](https://github.com/hassox/warden/wiki/Strategies).  For example:
+
+In initializers/some_initializer.rb
+```
+Warden::Strategies.add(:guest_user) do
+  def valid?
+    session[:guest_user_id].present?
+  end
+
+  def authenticate!
+    u = User.find(session[:guest_user_id])
+    success!(u) if u.present?
+  end
+end
+```
+And in initializers/devise.rb
+```
+Devise.setup do |config|
+  # ...
+  config.warden do |manager|
+    manager.default_strategies(scope: :user).unshift :guest_user
+  end
+end
+```
+
 
     
