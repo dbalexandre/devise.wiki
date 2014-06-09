@@ -45,7 +45,7 @@ gem install html2haml
 Now for each erb file, convert it to Haml and removing the erb if successful.
 
 ```sh
-for file in app/views/devise/**/*.erb; do html2haml -e $file ${file%erb}haml && rm $file; done
+find ./app/views/devise/** -name \*.erb -print | sed 'p;s/.erb$/.haml/' | xargs -n2 html2haml
 ```
 
 ### Create Slim views
