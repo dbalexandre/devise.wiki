@@ -42,10 +42,16 @@ Now we need a tool called '[html2haml](https://github.com/haml/html2haml)' which
 gem install html2haml
 ```
 
-Now for each erb file, convert it to Haml and removing the erb if successful.
+Now for each erb file, generate a HAML copy.
 
 ```sh
 find ./app/views/devise/** -name \*.erb -print | sed 'p;s/.erb$/.haml/' | xargs -n2 html2haml
+```
+
+After confirming that everything went as planned, delete the erb counterparts.
+
+```sh
+rm app/views/devise/**/*.erb
 ```
 
 ### Create Slim views
