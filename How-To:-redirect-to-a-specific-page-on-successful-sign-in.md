@@ -42,7 +42,7 @@ Because the code for ```after_sign_in_path_for``` above only checks if ```reques
 
 This can be done like so:
 
-```
+```ruby
 # routes.rb
 devise_for :users, controllers: { registrations: 'users/registrations', passwords: 'users/passwords' }
 
