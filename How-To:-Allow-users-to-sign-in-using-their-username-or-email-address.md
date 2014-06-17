@@ -2,7 +2,7 @@
 
 For this example, we will assume your model is called `User`
 
-### Create a username field and in the `users` table
+### Create a username field in the `users` table
 
 #### Create a migration:
 
@@ -18,7 +18,7 @@ For this example, we will assume your model is called `User`
 
 #### *Rails 3:*
 
-Modify the `User` model and add username, email, password, password confirmation and remember me to attr_accessible
+Modify the `User` model and add username, email, password, password confirmation and remember me to `attr_accessible`
 
 ```ruby
    attr_accessible :username, :email, :password, :password_confirmation, :remember_me
@@ -26,7 +26,7 @@ Modify the `User` model and add username, email, password, password confirmation
 
 #### *Rails 4:*
 
-Modify `application_controller.rb` and add username, email, password, password confirmation and remember me to configure_permitted_parameters
+Modify `application_controller.rb` and add username, email, password, password confirmation and remember me to `configure_permitted_parameters`
 
 ```ruby
 class ApplicationController < ActionController::Base
@@ -42,7 +42,7 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-**see also "strong parameters":https://github.com/plataformatec/devise#strong-parameters**
+> see also ["strong parameters"](https://github.com/plataformatec/devise#strong-parameters)
 
 ### Create a login virtual attribute in the `User` model
 
@@ -66,7 +66,7 @@ end
   attr_accessor :login
 ```
 
-or if you will use this variable some where else in the code:
+or if you will use this variable somwhere else in the code:
 
 ```ruby
   def login=(login)
@@ -94,16 +94,16 @@ If you are using multiple models with Devise, it is best to set the authenticati
          :validatable, :authentication_keys => [:login]
 ```
 
-### Overwrite Devise's find_for_database_authentication method in `User` model
+### Overwrite Devise's `find_for_database_authentication` method in `User` model
 
-Because we want to change the behavior of the login action, we have to overwrite the `find_for_database_authentication` method. The methods' stack works like this : `find_for_database_authentication` calls `find_for_authentication` which calls `find_first_by_auth_conditions`.  Overriding the `find_for_database_authentication` method allows you to edit database authentication ; overriding `find_for_authentication` allows you to redefine authentication at a specific point (such as token, LDAP or database). Finally, if you override the `find_first_by_auth_conditions` method, you can customize finder methods (such as authentication, account unlocking or password recovery).
+Because we want to change the behavior of the login action, we have to overwrite the `find_for_database_authentication` method. The method's stack works like this: `find_for_database_authentication` calls `find_for_authentication` which calls `find_first_by_auth_conditions`.  Overriding the `find_for_database_authentication` method allows you to edit database authentication; overriding `find_for_authentication` allows you to redefine authentication at a specific point (such as token, LDAP or database). Finally, if you override the `find_first_by_auth_conditions` method, you can customize finder methods (such as authentication, account unlocking or password recovery).
 
 #### For ActiveRecord:
 
 ```ruby
 # app/models/user.rb
 
-    def self.find_first_by_auth_conditions(warden_conditions)
+    def self.find_for_database_authentication(warden_conditions)
       conditions = warden_conditions.dup
       if login = conditions.delete(:login)
         where(conditions).where(["lower(username) = :value OR lower(email) = :value", { :value => login.downcase }]).first
@@ -111,10 +111,6 @@ Because we want to change the behavior of the login action, we have to overwrite
         where(conditions).first
       end
     end
-
-#### This is the correct method you override with the code above
-#### def self.find_for_database_authentication(warden_conditions)
-#### end
 ```
 
 Be sure to add case **insensitivity** to your validations on `:username`:
@@ -212,7 +208,7 @@ registrations/edit.html.erb
      <%= f.email_field :email %></p>
 ```
 
-### Manipulate the :login label that Rails will display
+### Manipulate the `:login` label that Rails will display
 
 #### *Rails 3 & 4* (config/locales/devise.en.yml)
 
