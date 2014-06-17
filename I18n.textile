@@ -148,6 +148,7 @@ See "devise-i18n":https://github.com/tigrish/devise-i18n
 h4. Indonesian (devise.id.yml)
 
 "https://gist.github.com/754652":https://gist.github.com/754652, by "@yulrizka":https://github.com/yulrizka
+"https://gist.github.com/ardianys/d4eea8cf005dc7c03fdd":https://gist.github.com/ardianys/d4eea8cf005dc7c03fdd, by "@ardianys":https://github.com/ardianys (Devise 3.2) forked from @yulrizka 
 
 h4. Italian (devise.it.yml)
 
