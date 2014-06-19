@@ -334,8 +334,8 @@ class ConfirmationsController < ApplicationController
   def update
     with_unconfirmed_confirmable do
       if @confirmable.has_no_password?
-        @confirmable.attempt_set_password(params[:user])
-        if @confirmable.valid?
+        @confirmable.attributes = params[:user].slice(:password, :password_confirmation)
+        if @confirmable.save
           do_confirm
         else
           do_show
@@ -417,14 +417,6 @@ map.update_user_confirmation '/user/confirmation', :controller => 'confirmations
 ### 4) Add some methods to your User/scope/whatever model
 
 ```ruby
-  # new function to set the password without knowing the current password used in our confirmation controller. 
-  def attempt_set_password(params)
-    p = {}
-    p[:password] = params[:password]
-    p[:password_confirmation] = params[:password_confirmation]
-    update_attributes(p)
-  end
-
   # new function to return whether a password has been set
   def has_no_password?
     self.encrypted_password.blank?
