@@ -109,7 +109,7 @@ The callback should be implemented as an action with the same name as the provid
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def facebook
     # You need to implement the method below in your model (e.g. app/models/user.rb)
-    @user = User.find_for_facebook_oauth(request.env["omniauth.auth"])
+    @user = User.from_omniauth(request.env["omniauth.auth"])
 
     if @user.persisted?
       sign_in_and_redirect @user, :event => :authentication #this will throw if @user is not activated
@@ -130,13 +130,11 @@ This action has a few aspects worth describing:
 
 3. In case the user is not persisted, we store the OmniAuth data in the session. Notice we store this data using "devise." as key namespace. This is useful because Devise removes all the data starting with "devise." from the session whenever a user signs in, so we get automatic session clean up. At the end, we redirect the user back to our registration form.
 
-After the controller is defined, we need to implement the `find_for_facebook_oauth` method in our model (e.g. app/models/user.rb):
+After the controller is defined, we need to implement the `from_omniauth` method in our model (e.g. app/models/user.rb):
 
 ```ruby
-def self.find_for_facebook_oauth(auth)
+def self.from_omniauth(auth)
   where(auth.slice(:provider, :uid)).first_or_create do |user|
-    user.provider = auth.provider
-    user.uid = auth.uid
     user.email = auth.info.email
     user.password = Devise.friendly_token[0,20]
     user.name = auth.info.name   # assuming the user model has a name
@@ -145,7 +143,8 @@ def self.find_for_facebook_oauth(auth)
 end
 ```
 
-The method above simply tries to find an existing user by `provider` and `uid` or create one with a random password otherwise.
+This method tries to find an existing user by the `provider` and `uid` fields. If no user is found, a new one is created a random password and some extra information.
+Note that the [`first_or_create` method](http://apidock.com/rails/v3.2.1/ActiveRecord/Relation/first_or_create) automatically sets the `provider` and `uid` fields when creating a new user.
  
 Notice that Devise's RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
 
