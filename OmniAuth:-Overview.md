@@ -75,9 +75,11 @@ After configuring your strategy, you need to make your model (e.g. app/models/us
 devise :omniauthable, :omniauth_providers => [:facebook]
 ```
 
-_Note: If you're running a rails server, you'll need to restart it to recognize the change in the Devise Initializer or adding :omniauthable to your User model will create an error._
+_Note: If you're running a rails server, you'll need to restart it to recognize the change in the Devise initializer or adding :omniauthable to your User model will create an error._
 
-Currently, Devise only allows you to make one model omniauthable. After making a model named `User` omniauthable and if `devise_for :users` was already added to your config/routes.rb, Devise will create the following url methods:
+Currently, Devise only allows one model to be omniauthable. If you want to use OmniAuth with multiple models, check out [OmniAuth with multiple models](https://github.com/plataformatec/devise/wiki/OmniAuth-with-multiple-models).
+
+After making a model named `User` omniauthable and if `devise_for :users` was already added to your config/routes.rb, Devise will create the following url methods:
 
 * user_omniauth_authorize_path(provider)
 * user_omniauth_callback_path(provider)
@@ -145,7 +147,7 @@ def self.from_omniauth(auth)
 end
 ```
 
-This method tries to find an existing user by the `provider` and `uid` fields. If no user is found, a new one is created a random password and some extra information.
+This method tries to find an existing user by the `provider` and `uid` fields. If no user is found, a new one is created with a random password and some extra information.
 Note that the [`first_or_create` method](http://apidock.com/rails/v3.2.1/ActiveRecord/Relation/first_or_create) automatically sets the `provider` and `uid` fields when creating a new user.
  
 Notice that Devise's RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
