@@ -48,8 +48,9 @@ So to allow OmniAuth authentication for multiple models:
 
   [Devise implements this second option][1], but the first option is simpler since OmniAuth is already being configured on the `omniauth.rb` file.
 
-5. Handle OmniAuth failures. Since errors in this library aren't properly standardized, the only way to handle them is with lots of conditionals, [like Devise is doing][2]. Simply copy the relevant code and you should be good to go.
+    With this set up, all authentication failures (such as a user cancelling logging in) will be redirected to the `failure` action in the `authentications_controller.rb`.
 
+5. Handle OmniAuth failures. Since errors in this library aren't properly standardized, the only way to handle them is with lots of conditionals, [like Devise is doing][2]. Simply copy the relevant code and you should be good to go.
 
 [The Railscast on Simple OmniAuth][3] should also help setting this up.
 
