@@ -29,45 +29,7 @@ Next, you need to declare the provider in your config/initializers/devise.rb:
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
 ```
 
-To alter the permissions requested, check that omniauth-* gem's README.
-
-If for some reason Devise cannot load your strategy class, you can set it explicitly with the `:strategy_class` option:
-
-```ruby
-config.omniauth :facebook, "APP_ID", "APP_SECRET", :strategy_class => OmniAuth::Strategies::Facebook
-```
-
-And if you run into an OpenSSL error like this: 
-
-```ruby
-OpenSSL::SSL::SSLError (SSL_connect returned=1 errno=0 state=SSLv3 read server certificate B: certificate verify failed):
-```
-
-Then you need to explicitly tell OmniAuth where to locate your ca_certificates file. Either use the [certified gem](https://github.com/stevegraham/certified) or this method: (depending on the OS you are running on):
-
-```ruby
-config.omniauth :facebook, "APP_ID", "APP_SECRET",
-      :client_options => {:ssl => {:ca_path => '/etc/ssl/certs'}}
-```
-
-If your app is running on Heroku (and you have been pulling your hair out for hours), the config section needs to look like this:
-
-```ruby
-config.omniauth :facebook, "APP_ID", "APP_SECRET",
-      {:scope => 'email, offline_access', :client_options => {:ssl => {:ca_file => '/usr/lib/ssl/certs/ca-certificates.crt'}}} 
-```
-
-On Engine Yard Cloud servers, the CA file is located at `/etc/ssl/certs/ca-certificates.crt`.
-
-On OS/X, for development only, it may be easiest just to disable certificate verification because the certificates are stored in the keychain, not the file system:
-
-```ruby
-require "omniauth-facebook"
-OpenSSL::SSL::VERIFY_PEER = OpenSSL::SSL::VERIFY_NONE if Rails.env.development? 
-config.omniauth :facebook, "APP_ID", "APP_SECRET"
-```
-
-A deeper discussion of this error can be found here: https://github.com/intridea/omniauth/issues/260
+To alter the permissions or scopes requested, check that omniauth-* gem's README.
 
 After configuring your strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
 
@@ -175,7 +137,7 @@ devise_scope :user do
 end
 ```
 
-And that is all you need! After you get your integration working, it's time to write some tests:
+And that is all you need! After you get your integration working, it's time to write some integration tests:
 
 [https://github.com/intridea/omniauth/wiki/Integration-Testing](https://github.com/intridea/omniauth/wiki/Integration-Testing)
 
@@ -203,4 +165,50 @@ class ApplicationController < ActionController::Base
     new_user_session_path
   end
 end
+```
+
+# Troubleshooting
+
+### OpenSSL
+
+If you run into an OpenSSL error like this: 
+
+```ruby
+OpenSSL::SSL::SSLError (SSL_connect returned=1 errno=0 state=SSLv3 read server certificate B: certificate verify failed):
+```
+
+Then you need to explicitly tell OmniAuth where to locate your CA certificate file. Either use the [certified gem](https://github.com/stevegraham/certified) or this method: (depending on the OS you are running on):
+
+```ruby
+config.omniauth :facebook, "APP_ID", "APP_SECRET",
+  :client_options => {:ssl => {:ca_path => '/etc/ssl/certs'}}
+```
+
+On Heroku, the CA file is located at `/usr/lib/ssl/certs/ca-certificates.crt`
+
+On Engine Yard Cloud servers, the CA file is located at `/etc/ssl/certs/ca-certificates.crt`.
+
+These certificates can be set using the `:ca_file` key:
+
+```ruby
+config.omniauth :facebook, "APP_ID", "APP_SECRET",
+  :client_options => {:ssl => {:ca_file => '/usr/lib/ssl/certs/ca-certificates.crt'}}
+```
+
+On OS/X, for development only, it may be easiest just to disable certificate verification because the certificates are stored in the keychain, not the file system:
+
+```ruby
+require "omniauth-facebook"
+OpenSSL::SSL::VERIFY_PEER = OpenSSL::SSL::VERIFY_NONE if Rails.env.development? 
+config.omniauth :facebook, "APP_ID", "APP_SECRET"
+```
+
+A deeper discussion of this error can be found here: https://github.com/intridea/omniauth/issues/260
+
+### Cannot load strategy class
+
+If for some reason Devise cannot load your strategy class, you can set it explicitly with the `:strategy_class` option:
+
+```ruby
+config.omniauth :facebook, "APP_ID", "APP_SECRET", :strategy_class => OmniAuth::Strategies::Facebook
 ```
