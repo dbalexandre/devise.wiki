@@ -6,6 +6,7 @@ after_filter :store_location
 
 def store_location
   # store last url - this is needed for post-login redirect to whatever the user last visited.
+  return unless request.get? 
   if (request.path != "/users/sign_in" &&
       request.path != "/users/sign_up" &&
       request.path != "/users/password/new" &&
