@@ -6,10 +6,10 @@ after_filter :store_location
 
 def store_location
   # store last url - this is needed for post-login redirect to whatever the user last visited.
-  if (request.fullpath != "/users/sign_in" &&
-      request.fullpath != "/users/sign_up" &&
-      request.fullpath != "/users/password" &&
-      request.fullpath != "/users/sign_out" &&
+  if (request.path != "/users/sign_in" &&
+      request.path != "/users/sign_up" &&
+      request.path != "/users/password/new" &&
+      request.path != "/users/sign_out" &&
       !request.xhr?) # don't store ajax calls
     session[:previous_url] = request.fullpath 
   end
