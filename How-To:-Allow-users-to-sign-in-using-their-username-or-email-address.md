@@ -234,12 +234,37 @@ This section assumes you have run through the steps in *Allow users to Sign In u
 
 #### Configure Devise to use login as reset password or confirmation keys:
 
-# Simply modify config/initializers/devise.rb to have:
+### Simply modify config/initializers/devise.rb to have:
 ```ruby
    config.reset_password_keys = [ :login ]
    config.confirmation_keys = [ :login ]
 ```
 
+### Use `find_first_by_auth_conditions` instead of `find_for_database_authentication`
+Replace (in your `Users.rb`):
+```ruby
+def self.find_for_database_authentication(warden_conditions)
+  conditions = warden_conditions.dup
+  if login = conditions.delete(:login)
+    where(conditions).where(["lower(username) = :value OR lower(email) = :value", { :value => login.downcase }]).first
+  else
+    where(conditions).first
+  end
+end
+```
+
+with:
+
+```ruby
+def self.find_first_by_auth_conditions(warden_conditions)
+  conditions = warden_conditions.dup
+  if login = conditions.delete(:login)
+    where(conditions).where(["lower(username) = :value OR lower(email) = :value", { :value => login.downcase }]).first
+  else
+    where(conditions).first
+  end
+end
+```
 ### Update your views
 
 passwords/new.html.erb:
