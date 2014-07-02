@@ -125,3 +125,48 @@ module RegistrationsHelper
   end
 end
 ```
+
+### Getting the reconifrmable option to work
+As described [here](http://stackoverflow.com/questions/24512881/devise-allow-users-to-edit-their-account-without-providing-a-password-but-also) the `update` action detailed above breaks the reconfirmable functionality if you want a user to reconfirm their new email when updating it. 
+
+To get this to work you need to import as much of the original controller update action as possible (this is taken from the most recent release - [3.2.4](https://github.com/plataformatec/devise/tree/755219ccfc1cdde0b77af1f8f837c234c7c93702))
+
+```ruby
+class RegistrationsController < Devise::RegistrationsController
+
+  def update
+    # required for settings form to submit when password is left blank
+    if account_update_params[:password].blank?
+      [:password,:password_confirmation,:current_password].collect{|p| account_update_params.delete(p) }
+    end
+    if account_update_params[:password].present? and account_update_params[:current_password].blank?
+      [:current_password].collect{|p| account_update_params.delete(p) }
+    end
+
+    self.resource = resource_class.to_adapter.get!(send(:"current_#{resource_name}").to_key)
+    prev_unconfirmed_email = resource.unconfirmed_email if resource.respond_to?(:unconfirmed_email)
+
+    if update_resource(resource, account_update_params)
+      yield resource if block_given?
+      if is_flashing_format?
+        flash_key = update_needs_confirmation?(resource, prev_unconfirmed_email) ?
+          :update_needs_confirmation : :updated
+        set_flash_message :notice, flash_key
+      end
+      sign_in resource_name, resource, bypass: true
+      respond_with resource, location: after_update_path_for(resource)
+    else
+      clean_up_passwords resource
+      respond_with resource
+    end
+  end
+
+  protected
+
+  def update_resource(resource, params)
+    resource.update_attributes(params)
+  end
+end
+```
+
+As you can see you also need to override the `update_resource(resource, params)` to update the record without requiring its password.
