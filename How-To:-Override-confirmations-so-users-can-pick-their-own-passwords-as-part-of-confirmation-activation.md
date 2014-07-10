@@ -14,7 +14,7 @@ If you do **not** want to allow for a "service preview", make sure that `confirm
 
 To use Rails 3/4 and Devise 2.0.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
 
-### 1) Override `ConfirmationsController`
+### 1) Change `render_with_scope` method to render on `ConfirmationsController`
 
 `Devise::Controllers::ScopedViews::render_with_scope` was removed in version 2.0.0. One solution is to call `render` inside your controller, passing the path of the view, as usual.
 
@@ -69,7 +69,7 @@ class ConfirmationsController < Devise::ConfirmationsController
     confirmation_token = Devise.token_generator.digest(User, :confirmation_token, original_token)
     @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, confirmation_token)
     if !@confirmable.new_record?
-      @confirmable.pending_any_confirmation {yield}
+      @confirmable.only_if_unconfirmed {yield}
     end
   end
 
@@ -88,7 +88,17 @@ class ConfirmationsController < Devise::ConfirmationsController
 end
 ```
 
-### 2) Lists the database fields explicitly for your migrations
+### 2) Change `only_if_unconfirmed` method on your model:
+
+`Devise::Models:unless_confirmed` method doesn't exist in Devise 2.0.0 anymore. Instead you should use `pending_any_confirmation`.
+
+```ruby
+def only_if_unconfirmed
+  pending_any_confirmation {yield}
+end
+```
+
+### 3) Lists the database fields explicitly for your migrations
 
 Since Devise 2.0 helper methods for your migrations are no longer included. Instead, it explicitly lists the database fields.
 
@@ -110,7 +120,7 @@ class AddUserConfirmable < ActiveRecord::Migration
 end
 ```
 
-### 3) Update `config/intializers/devise.rb`
+### 4) Update `config/intializers/devise.rb`
 If not using reconfirmable, update the configuration in `config/intializers/devise.rb`
 
     config.reconfirmable = false
