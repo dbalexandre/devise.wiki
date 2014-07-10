@@ -14,7 +14,7 @@ If you do **not** want to allow for a "service preview", make sure that `confirm
 
 To use Rails 3/4 and Devise 2.0.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
 
-### 1) Change `render_with_scope` method to `render` on `ConfirmationsController`
+### 1) Override `ConfirmationsController`
 
 `Devise::Controllers::ScopedViews::render_with_scope` was removed in version 2.0.0. One solution is to call `render` inside your controller, passing the path of the view, as usual.
 
