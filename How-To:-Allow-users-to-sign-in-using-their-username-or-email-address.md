@@ -100,6 +100,8 @@ Because we want to change the behavior of the login action, we have to overwrite
 
 #### For ActiveRecord:
 
+*MySQL users*: the use of the SQL `lower` function below is [most likely unnecessary](https://dev.mysql.com/doc/refman/5.7/en/case-sensitivity.html) and will cause any index have on the `email` column to be ignored. 
+
 ```ruby
 # app/models/user.rb
 
