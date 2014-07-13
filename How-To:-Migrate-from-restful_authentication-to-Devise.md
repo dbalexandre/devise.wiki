@@ -42,6 +42,15 @@ In other case if You did set the REST_AUTH_SITE_KEY , then configure as below
 
 ```
 
+If you're using `:validatable` you may have to adjust your minimum password length. Devise uses **8**, restful_authentication uses **6**. 
+
+In **config/initializers/devise.rb**
+
+```ruby
+config.password_length = 6..128
+```
+
+
 That is it for configuration. Now we have to change the table column names (without deleting them) to give devise what it wants. Here is the migration file I used. Change it according to your app's business logic.
 
 ```ruby
