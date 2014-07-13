@@ -27,10 +27,16 @@ shows the change to the Devise initializer for Cucumber.
 
 ***
 
-Or alternatively, you can simply do a DELETE request to sign out. Example snippet below, where logout url is '/logout'.
+Or alternatively, you can simply do a DELETE request to sign out. Example snippet below, where logout url is '/users/sign_out'.
 
 <pre><code>Given /^I am not signed in$/ do
-  page.driver.submit :delete, "/logout", {}
+  current_driver = Capybara.current_driver
+  begin
+    Capybara.current_driver = :rack_test
+    page.driver.submit :delete, "/users/sign_out", {}
+  ensure
+    Capybara.current_driver = current_driver
+  end
 end
 </code></pre>
 
