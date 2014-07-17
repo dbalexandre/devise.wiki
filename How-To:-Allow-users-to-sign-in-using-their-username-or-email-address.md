@@ -78,12 +78,12 @@ or if you will use this variable somwhere else in the code:
   end
 ```
 
-### Tell Devise to use :login in the authentication_keys
+### Tell Devise to use :username in the authentication_keys
 
 #### Modify config/initializers/devise.rb to have:
 
 ```ruby
-   config.authentication_keys = [ :login ]
+   config.authentication_keys = [ :username ]
 ```
 
 If you are using multiple models with Devise, it is best to set the authentication_keys on the model itself if the keys may differ:
@@ -91,7 +91,7 @@ If you are using multiple models with Devise, it is best to set the authenticati
 ```ruby
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, 
-         :validatable, :authentication_keys => [:login]
+         :validatable, :authentication_keys => [:username]
 ```
 
 ### Overwrite Devise's `find_for_database_authentication` method in `User` model
@@ -188,8 +188,8 @@ sessions/new.html.erb:
 ```diff
   -  <p><%= f.label :email %><br />
   -  <%= f.email_field :email %></p>
-  +  <p><%= f.label :login %><br />
-  +  <%= f.text_field :login %></p>
+  +  <p><%= f.label :username %><br />
+  +  <%= f.text_field :username %></p>
 ```
 
 registrations/new.html.erb:
@@ -238,8 +238,8 @@ This section assumes you have run through the steps in *Allow users to Sign In u
 
 ### Simply modify config/initializers/devise.rb to have:
 ```ruby
-   config.reset_password_keys = [ :login ]
-   config.confirmation_keys = [ :login ]
+   config.reset_password_keys = [ :username ]
+   config.confirmation_keys = [ :username ]
 ```
 
 ### Use `find_first_by_auth_conditions` instead of `find_for_database_authentication`
@@ -274,8 +274,8 @@ passwords/new.html.erb:
 ```diff
   -  <p><%= f.label :email %><br />
   -  <%= f.email_field :email %></p>
-  +  <p><%= f.label :login %><br />
-  +  <%= f.text_field :login %></p>
+  +  <p><%= f.label :username %><br />
+  +  <%= f.text_field :username %></p>
 ```
 
 confirmations/new.html.erb:
