@@ -45,7 +45,7 @@ config.to_prepare { Devise::PasswordsController.force_ssl }
 And make sure to enable SSL on the server (Nginx, Apache, etc.). If the servers are not configured properly, Rails will not recognize the request as SSL (even if it is), and cause an infinite redirect loop.
 
 For Nginx you need to add the following line to your nginx.conf:
-`proxy_set_header X_FORWARDED_PROTO $scheme;` This will forward the protocol to your app (https|http)
+`proxy_set_header X-FORWARDED-PROTO $scheme;` This will forward the protocol to your app (https|http)
 
 For Apache you can set:
-RequestHeader set X_FORWARDED_PROTO 'https'
+RequestHeader set X-FORWARDED-PROTO 'https'
