@@ -113,7 +113,7 @@ NoMethodError: undefined method 'authenticate?' for nil:NilClass
 The solution is to test authenticated routes in the *controller* tests. To do this, stub out your authentication methods for the controller test, as described here: 
 [How-To: Stub authentication in controller specs](https://github.com/plataformatec/devise/wiki/How-To:-Stub-authentication-in-controller-specs)
 
-## Rails 3 Rspec scaffolds
+## Rails 3 RSpec scaffolds
 
 If you're using the default Rspec scaffold generator, the generated controller specs pass along session parameters:
 
