@@ -126,7 +126,7 @@ module RegistrationsHelper
 end
 ```
 
-### Getting the reconifrmable option to work
+### Getting the reconfirmable option to work
 As described [here](http://stackoverflow.com/questions/24512881/devise-allow-users-to-edit-their-account-without-providing-a-password-but-also) the `update` action detailed above breaks the reconfirmable functionality if you want a user to reconfirm their new email when updating it. 
 
 To get this to work you need to import as much of the original controller update action as possible (this is taken from the most recent release - [3.2.4](https://github.com/plataformatec/devise/tree/755219ccfc1cdde0b77af1f8f837c234c7c93702))
