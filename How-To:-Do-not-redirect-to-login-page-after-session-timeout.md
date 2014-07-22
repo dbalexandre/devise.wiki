@@ -6,6 +6,8 @@ In `config/initializers/devise.rb`
 configure your custom failure app:
 
 ```ruby
+require "custom_failure_app"
+...
 config.warden do |manager|
   manager.failure_app = CustomFailureApp
 end
@@ -25,5 +27,3 @@ class CustomFailureApp < Devise::FailureApp
   end
 end
 ```
-
-If you're getting an uninitialized constant CustomFailureApp error, after you've put the CustomFailureApp class under your /lib directory, make sure to autoload your lib files.
