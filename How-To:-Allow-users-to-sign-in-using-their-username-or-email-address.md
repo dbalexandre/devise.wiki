@@ -83,7 +83,7 @@ or if you will use this variable somwhere else in the code:
 #### Modify config/initializers/devise.rb to have:
 
 ```ruby
-   config.authentication_keys = [ :username ]
+   config.authentication_keys = [ :login ]
 ```
 
 If you are using multiple models with Devise, it is best to set the authentication_keys on the model itself if the keys may differ:
@@ -188,8 +188,8 @@ sessions/new.html.erb:
 ```diff
   -  <p><%= f.label :email %><br />
   -  <%= f.email_field :email %></p>
-  +  <p><%= f.label :username %><br />
-  +  <%= f.text_field :username %></p>
+  +  <p><%= f.label :login %><br />
+  +  <%= f.text_field :login %></p>
 ```
 
 registrations/new.html.erb:
