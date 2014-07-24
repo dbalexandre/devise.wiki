@@ -1,5 +1,3 @@
-(I can't believe how frustratingly difficult it was to find this, so I'm recording the answer here for posterity.)
-
 From https://github.com/plataformatec/devise/issues/346, you can do the following:
 
     user = User.find_for_authentication(:username => 'druidia')
