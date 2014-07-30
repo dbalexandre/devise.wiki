@@ -27,6 +27,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Allow users to edit their password](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-edit-their-password)
 * [Require authentication for all pages and avoid "You need to sign in..." message when hitting the application root](https://github.com/plataformatec/devise/wiki/How-To:-Require-authentication-for-all-pages)
 * [Use a custom email validator with Devise](https://github.com/plataformatec/devise/wiki/How-to:-Use-a-custom-email-validator-with-Devise)
+* [Notify users via email when their passwords change](https://github.com/plataformatec/devise/wiki/Notify-users-via-email-when-their-passwords-change)
 
 ## View/Content Customization
 
