@@ -12,7 +12,7 @@ gem 'devise-encryptable'
 Implement your own encryptor.
 
 ```ruby
-# lib/devise/encryptors/md5.rb
+# config/initializers/md5.rb
 require 'digest/md5'
 
 module Devise
