@@ -28,7 +28,7 @@ before_filter :authenticate_user!, :except => [:show, :index]
 ```
 
 Testing route-aspected authentication can be a bit tricky. Another page on this wiki has a good solution:
-[How-To: Controllers tests with Rails 3 and rspec](https://github.com/plataformatec/devise/wiki/How-To:-Controllers-tests-with-Rails-3-%28and-rspec%29#wiki-authenticated-routes-in-rails-3)
+[How-To: Controllers tests with Rails 3 and rspec](https://github.com/plataformatec/devise/wiki/How-To:-Test-controllers-with-Rails-3-and-4-(and-RSpec))
 
 Relevant to the sort of thing that this wiki article is about:
 At the time of writing, [Devise (Un)Authenticated Routes Are Broken in Rails](https://github.com/plataformatec/devise/issues/2393) because
