@@ -1,3 +1,7 @@
+## Required Reading
+
+This wiki page is fairly out-of-date, just read the code: [`lib/devise/controllers/store_location.rb`][1]
+
 ## Code
 In ```ApplicationController``` write following:
 
@@ -100,3 +104,5 @@ Note that blacklisting might not be necessary for your application since the ses
 In order for this to work, you must place make use of devise's `authenticate_user!` method. You can either place this in a before_filter on your application controller or in each individual controller. 
 
 If you have named your resource something else other than `User` then change the resource method names accordingly.
+
+[1]: https://github.com/plataformatec/devise/blob/master/lib/devise/controllers/store_location.rb
