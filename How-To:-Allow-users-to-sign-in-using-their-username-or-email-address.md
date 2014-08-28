@@ -30,7 +30,7 @@ Modify `application_controller.rb` and add username, email, password, password c
 
 ```ruby
 class ApplicationController < ActionController::Base
-  before_filter :configure_permitted_parameters, if: :devise_controller?
+  before_action :configure_permitted_parameters, if: :devise_controller?
 
   protected
 
