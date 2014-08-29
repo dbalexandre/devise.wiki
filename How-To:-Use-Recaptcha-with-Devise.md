@@ -153,3 +153,15 @@ If the above method doesn't work then try
      #validate user or redirect with this method
   end
 ```
+
+## Recaptcha::RecaptchaError
+
+This error `getaddrinfo: nodename nor servname provided, or not known`, can be due to misconfigured
+initializer (recaptcha.rb) or rails not loading the `net/http` library.
+The [Alternate implementation](#alternate-implementation) worked for me after I added it as below.
+
+```ruby
+# config/application.rb
+
+require 'net/http'
+```
