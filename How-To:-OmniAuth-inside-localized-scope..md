@@ -1,4 +1,3 @@
-
 [gurix](https://github.com/gurix) provided the following solution in response to [issue #272](https://github.com/plataformatec/devise/issues/2813)
 
 First we need a controller inside the locale scope that sets us the current locale in the session.
