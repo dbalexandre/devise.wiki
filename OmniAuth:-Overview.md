@@ -29,7 +29,7 @@ Next, you need to declare the provider in your config/initializers/devise.rb:
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
 ```
 
-To alter the permissions or scopes requested, check that omniauth-* gem's README.
+To alter the permissions or scopes requested, check that [omniauth-facebook](https://github.com/mkdynamic/omniauth-facebook) gem's README.
 
 After configuring your strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
 
