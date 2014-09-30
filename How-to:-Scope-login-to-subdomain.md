@@ -46,6 +46,10 @@ If you have multiple Devise models and you would like all of them to have the sa
 config.request_keys = [:subdomain] # default value = []
 ```
 
+### Check that you do not have :validatable in the devise call on the Model
+
+If you do, :validatable will prevent more than one record having the same email, even in different subdomains.  If you want to keep some of the validations, you can copy the ones you want from https://github.com/plataformatec/devise/blob/master/lib/devise/models/validatable.rb
+
 ### Override Devise auth finder hook
 
 For Authenticatable, Devise uses the hook method `Model.find_for_authentication`. Override it to include your additional query parameters:
