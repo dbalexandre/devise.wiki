@@ -21,7 +21,7 @@ Will generate ``db/migrate/YYYYMMDDxxx_add_confirmable_to_devise.rb``. Add the f
 ```ruby
 class AddConfirmableToDevise < ActiveRecord::Migration
   # Note: You can't use change, as User.update_all with fail in the down migration
-  def self.up
+  def up
     add_column :users, :confirmation_token, :string
     add_column :users, :confirmed_at, :datetime
     add_column :users, :confirmation_sent_at, :datetime
@@ -34,7 +34,7 @@ class AddConfirmableToDevise < ActiveRecord::Migration
     # All existing user accounts should be able to log in after this.
   end
 
-  def self.down
+  def down
     remove_columns :users, :confirmation_token, :confirmed_at, :confirmation_sent_at
     # remove_columns :users, :unconfirmed_email # Only if using reconfirmable
   end
