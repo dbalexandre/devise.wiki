@@ -40,6 +40,22 @@ def layout_by_resource
 end
 ```
 
+Here is an example of a layout by action
+
+```ruby
+layout :layout_by_resource
+
+protected
+
+def layout_by_resource
+  if devise_controller? && resource_name == :user && action_name == "new"
+    "layout_name_for_devise"
+  else
+    "application"
+  end
+end
+```
+
 Note that if you have a `devise.html.erb` layout, it will take precedence over a layout specified in ApplicationController.
 
 ## Define in config
