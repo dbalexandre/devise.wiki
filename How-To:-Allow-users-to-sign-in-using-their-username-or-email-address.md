@@ -91,7 +91,7 @@ If you are using multiple models with Devise, it is best to set the authenticati
 ```ruby
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, 
-         :validatable, :authentication_keys => [:username]
+         :validatable, :authentication_keys => [:login]
 ```
 
 ### Overwrite Devise's `find_for_database_authentication` method in `User` model
