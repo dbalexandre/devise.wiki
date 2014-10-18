@@ -10,9 +10,9 @@ class ApplicationController < ActionController::Base
   # if user is logged in, return current_user, else return guest_user
   def current_or_guest_user
     if current_user
-      if session[:guest_user_id]
+      if session[:guest_user_id] && session[:guest_user_id] != current_user.id
         logging_in
-        guest_user.destroy
+        guest_user(with_retry = false).try(:destroy)
         session[:guest_user_id] = nil
       end
       current_user
@@ -23,13 +23,13 @@ class ApplicationController < ActionController::Base
 
   # find guest_user object associated with the current session,
   # creating one as needed
-  def guest_user
+  def guest_user(with_retry = true)
     # Cache the value the first time it's gotten.
     @cached_guest_user ||= User.find(session[:guest_user_id] ||= create_guest_user.id)
 
   rescue ActiveRecord::RecordNotFound # if session[:guest_user_id] invalid
      session[:guest_user_id] = nil
-     guest_user
+     guest_user if with_retry
   end
 
   private
