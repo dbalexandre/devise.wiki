@@ -16,7 +16,7 @@ gem 'omniauth-facebook'
 
 Here we'll use Facebook as an example, but you are free to use whatever and as many OmniAuth gems as you'd like. Generally, the gem name is "omniauth-provider" where provider can be "facebook" or "twitter", for example. For a full list of these providers, please check [OmniAuth's list of strategies](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
 
-Next up, you should add the columns "provider" and "uid" to your User model. 
+Next up, you should add the columns "provider" (string) and "uid" (string) to your User model. 
 
 ```rails
 rails g migration AddColumnsToUsers provider uid
