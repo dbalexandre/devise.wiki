@@ -32,7 +32,7 @@ RSpec.configure do |config|
 end
 ```
 
-I also like to write *controller_macros.rb* inside *spec/support* file which contains the following:
+I also like to write *controller_macros.rb* file inside *spec/support* which contains the following:
 
 ```ruby
 module ControllerMacros
