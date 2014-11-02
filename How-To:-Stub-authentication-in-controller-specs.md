@@ -6,7 +6,7 @@ To stub out your user for an action that expects an authenticated user, you'll w
 
 ```ruby
   user = double('user')
-  request.env['warden'].stub :authenticate! => user
+  alow(request.env['warden']).to receive(:authenticate!) { user }
   allow(controller).to receive(:current_user) { user }
 ```
 
