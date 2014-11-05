@@ -31,7 +31,7 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET"
 
 and replace `APP_ID` and `APP_SECRET` with your app id and secret.
 
-To alter the permissions or scopes requested, check that [omniauth-facebook](https://github.com/mkdynamic/omniauth-facebook) gem's README.
+To alter the permissions or scopes requested, check the [omniauth-facebook](https://github.com/mkdynamic/omniauth-facebook) gem's README.
 
 After configuring your strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
 
