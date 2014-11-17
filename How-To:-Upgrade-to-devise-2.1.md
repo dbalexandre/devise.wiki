@@ -15,3 +15,8 @@ If you're using encryptable on your models, you will now have to include `devise
 ### Sign out through JSON or XML format now returns a contentless header
 
 Now the `sign_out` through JSON or XML returns a contentless response instead of a response with an empty body.
+
+### devise/links partial changed.
+
+The `views/devise/_links.html.erb` has been moved back to `views/devise/shared/_links.html.erb` so if you
+updated customized views in 2.0 you will need to update the path.
