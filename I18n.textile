@@ -15,6 +15,10 @@ h3. Use a custom locale file
 Alternatively use one of the following locale files.
 Place them under config/locales.
 
+h4. Albanian (devise.sq.yml)
+
+"https://gist.github.com/5aa556456bee098029f7" by "@ttomor":https://github.com/ttomor
+
 h4. Arabic (devise.ar.yml)
 
 "https://gist.github.com/3968291":https://gist.github.com/TamerShlash/3968291 (for devise v2.2.4) by "@TamerShlash":https://github.com/TamerShlash
