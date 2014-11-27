@@ -45,7 +45,7 @@ end
 You can also Generate view if haven't already
 
 ```
-rails generate devise:views confirmable
+rails generate devise:views users
 ```
 
 All done! Do the migration ``rake db:migrate``
