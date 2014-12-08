@@ -19,7 +19,7 @@ Adjust the generated migration:
 Devise 2.2:
 ```ruby
 class DeviseCreateAdmins < ActiveRecord::Migration
- def self.up
+  def self.up
     create_table(:admins) do |t|
       t.string :email,              :null => false, :default => ""
       t.string :encrypted_password, :null => false, :default => ""
@@ -38,7 +38,6 @@ class DeviseCreateAdmins < ActiveRecord::Migration
   def self.down
     drop_table :admins
   end
-end
 end
 ```
 Earlier Devise Versions:
