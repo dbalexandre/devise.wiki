@@ -20,7 +20,7 @@ Will generate ``db/migrate/YYYYMMDDxxx_add_confirmable_to_devise.rb``. Add the f
 
 ```ruby
 class AddConfirmableToDevise < ActiveRecord::Migration
-  # Note: You can't use change, as User.update_all with fail in the down migration
+  # Note: You can't use change, as User.update_all will fail in the down migration
   def up
     add_column :users, :confirmation_token, :string
     add_column :users, :confirmed_at, :datetime
