@@ -174,6 +174,15 @@ Make sure you have the Devise views in your project so that you can customize th
 ```ruby
    rails g devise:views
 ```
+or
+```ruby
+   rails g devise:views Model
+```
+in case you have multiple models and you want customized views. 
+#### Simply modify config/initializers/devise.rb file to have
+```ruby
+   config.scoped_views = true
+```
 
 #### *Rails 2:*
 
