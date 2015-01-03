@@ -176,7 +176,7 @@ Make sure you have the Devise views in your project so that you can customize th
 ```
 or
 ```ruby
-   rails g devise:views Model
+   rails g devise:views users
 ```
 in case you have multiple models and you want customized views. 
 #### Simply modify config/initializers/devise.rb file to have
