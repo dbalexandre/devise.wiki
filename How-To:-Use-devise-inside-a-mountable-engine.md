@@ -2,6 +2,10 @@
 
 Installing Devise in a mountable engine is nearly identical to installing Devise in an application. However, there are a few additional configuration options that need to be adjusted.
 
+## Warning ##
+
+It's not possible to mount Devise multiple times ([related issue w/ a possible workaround](https://github.com/plataformatec/devise/issues/2827)). For instance, if you have a main Rails app called `A` which mounts an engine `B`, you can't have Devise mounted for both `A` and `B`. `A`'s `config/initializer/devise.rb` will be overwritten by `B`, which breaks options like `config.parent_controller` and `config.omniauth_path_prefix`.
+
 ## Installation ##
 Installing Devise in an engine follows the same steps as the [general installation instructions](https://github.com/plataformatec/devise#getting-started), but we'll be running the commands from our engine's directory and benefiting from the namespaced `rails` helper there.
 
