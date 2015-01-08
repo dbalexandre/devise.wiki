@@ -239,11 +239,11 @@ to
      not_found_in_database: "Invalid login or password."
 ```
 
-###  Allow users to recover their password or confirm their account using either username or email address
+###  Allow users to recover their password or confirm their account using either username
 
 This section assumes you have run through the steps in *Allow users to Sign In using their username or email*.
 
-#### Configure Devise to use login as reset password or confirmation keys:
+#### Configure Devise to use username as reset password or confirmation keys:
 
 ### Simply modify config/initializers/devise.rb to have:
 ```ruby
@@ -272,7 +272,11 @@ def self.find_first_by_auth_conditions(warden_conditions)
   if login = conditions.delete(:login)
     where(conditions).where(["lower(username) = :value OR lower(email) = :value", { :value => login.downcase }]).first
   else
-    where(conditions).first
+    if conditions[:username].nil?
+      where(conditions).first
+    else
+      where(username: conditions[:username]).first
+    end
   end
 end
 ```
