@@ -239,7 +239,7 @@ to
      not_found_in_database: "Invalid login or password."
 ```
 
-###  Allow users to recover their password or confirm their account using either username
+###  Allow users to recover their password or confirm their account using their username
 
 This section assumes you have run through the steps in *Allow users to Sign In using their username or email*.
 
