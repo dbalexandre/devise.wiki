@@ -142,7 +142,7 @@ Note: This code for Mongoid does some small things differently than the ActiveRe
   field :email
 
   def self.find_first_by_auth_conditions(warden_conditions)
-    conditions = warden_conditions.dup.permit!
+    conditions = warden_conditions.dup
     if login = conditions.delete(:login)
       self.any_of({ :username =>  /^#{Regexp.escape(login)}$/i }, { :email =>  /^#{Regexp.escape(login)}$/i }).first
     else
@@ -268,7 +268,7 @@ with:
 
 ```ruby
 def self.find_first_by_auth_conditions(warden_conditions)
-  conditions = warden_conditions.dup.permit!
+  conditions = warden_conditions.dup
   if login = conditions.delete(:login)
     where(conditions).where(["lower(username) = :value OR lower(email) = :value", { :value => login.downcase }]).first
   else
