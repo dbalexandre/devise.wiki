@@ -12,7 +12,7 @@ There exists a similar method for sign out; `after_sign_out_path_for` [[RDoc](ht
 
 ```ruby
 def after_sign_out_path_for(resource_or_scope)
-  URI.parse(request.referer).path if request.referer
+  URI.parse(request.referrer).path if request.referrer
 end
 ```
 
