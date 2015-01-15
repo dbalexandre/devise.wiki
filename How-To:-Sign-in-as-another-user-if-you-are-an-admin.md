@@ -4,7 +4,7 @@ The implementation is simple but it took me a while to find out how to do it, so
 
 ```ruby
 class AdminController < ApplicationController
-  before_filter authenticate_user!
+  before_filter :authenticate_user!
   
   def become
     return unless current_user.is_an_admin?
