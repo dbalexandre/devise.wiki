@@ -121,6 +121,7 @@ Be sure to add case **insensitivity** to your validations on `:username`:
 # app/models/user.rb
 
 validates :username,
+  :presence => true,
   :uniqueness => {
     :case_sensitive => false
   },
