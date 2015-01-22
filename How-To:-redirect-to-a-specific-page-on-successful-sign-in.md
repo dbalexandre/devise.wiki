@@ -4,7 +4,7 @@ See [[How to: redirect to a specific page on successful sign in and sign out]].
 
 ## redirect back to current page after oauth signin?
 
-This is pretty straight forward. for an oauth signin, `request.env['omniauth.origin']` is automatically set. you can also fail back to whatever you'd like:
+This is pretty straight forward, for an oauth sign in, `request.env['omniauth.origin']` is automatically set. You can also fall back to whatever you'd like:
 
 ```ruby
 class ApplicationController < ActionController::Base
