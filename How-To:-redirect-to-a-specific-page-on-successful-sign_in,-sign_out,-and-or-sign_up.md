@@ -25,7 +25,7 @@ def after_sign_up_path_for(resource)
 end
 ```
 
-In case **Confirmed** module is enabled the method `after_inactive_sign_up_path_for` should be redefined:
+If the **Confirmed** module is enabled, the method `after_inactive_sign_up_path_for` should be redefined:
 
 ```ruby
 def after_inactive_sign_up_path_for(resource)
