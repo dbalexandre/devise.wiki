@@ -4,3 +4,20 @@ Keep in mind though to be restrictive in the parameters you allow to be changed.
 
     params[:user].permit(:first_name, :last_name, :address)
 
+The other solution would be to simply override "update resource" method in your registrations controller like that
+
+```
+class RegistrationsController < Devise::RegistrationsController
+
+  protected
+
+  def update_resource(resource, params)
+    resource.update_without_password(params)
+  end
+end
+
+```
+
+And don't forget to tell devise use your controller in routes.rb: 
+
+    devise_for :users, controllers: {registrations: 'registrations'}
