@@ -48,7 +48,9 @@ You can also Generate view if haven't already
 rails generate devise:views users
 ```
 
-All done! Do the migration ``rake db:migrate``
+Do the migration ``rake db:migrate``
+
+Restart the server. All done! 
 
 If not using reconfirmable, update the configuration in `config/initializers/devise.rb`
 
