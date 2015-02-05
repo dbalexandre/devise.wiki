@@ -45,7 +45,6 @@ h4. Bulgarian (devise.bg.yml)
 h4. Catalan (devise.ca.yml)
 
 "https://gist.github.com/1427701":https://gist.github.com/1427701 by "@codegram":https://github.com/codegram and "@jrom":https://github.com/jrom
-
 "https://gist.github.com/bee12ca7cb6900c86ea1":https://gist.github.com/bee12ca7cb6900c86ea1 by "@jordigg":https://github.com/jordigg (for Devise 3.2.4)
 
 h4. Chinese Simplified 
