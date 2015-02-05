@@ -46,6 +46,8 @@ h4. Catalan (devise.ca.yml)
 
 "https://gist.github.com/1427701":https://gist.github.com/1427701 by "@codegram":https://github.com/codegram and "@jrom":https://github.com/jrom
 
+"https://gist.github.com/bee12ca7cb6900c86ea1":https://gist.github.com/bee12ca7cb6900c86ea1 by "@jordigg":https://github.com/jordigg (for Devise 3.2.4)
+
 h4. Chinese Simplified 
 
 devise.zh-CN.yml (for Devise v3.2.2)
@@ -267,6 +269,8 @@ h4. Spanish (devise.es.yml)
 "https://gist.github.com/6847936":https://gist.github.com/6847936  (Neutral Spanish [tú] for devise 3.1.1) by "@willywg":https://github.com/willywg, forked from "5864124":https://gist.github.com/5864124
 "https://gist.github.com/8278002":https://gist.github.com/8278002 (Neutral Spanish [tú] for devise 3.2.2) by "@Theby":https://github.com/Theby, forked from "6847936":https://gist.github.com/6847936
 "https://gist.github.com/8278358":https://gist.github.com/8278358 (Neutral Spanish [usted] for devise 3.2.2) by "@Theby":https://github.com/Theby
+"https://gist.github.com/f3d8c313e9e9361cac75":https://gist.github.com/f3d8c313e9e9361cac75 (Neutral Spanish [tú] for devise 3.2.4) by "@jordigg":https://github.com/jordigg, forked from "8278002":https://gist.github.com/8278002
+"https://gist.github.com/30fe17c6328d5deab9ec":https://gist.github.com/30fe17c6328d5deab9ec (Neutral Spanish [usted] for devise 3.2.4) by "@jordigg":https://github.com/jordigg, forked from "8278358":https://gist.github.com/8278358
 
 h4. Swedish (devise.sv.yml)
 
