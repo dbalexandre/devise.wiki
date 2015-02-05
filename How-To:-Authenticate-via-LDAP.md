@@ -15,7 +15,7 @@ module Devise
           ldap.auth email, password
         
           if ldap.bind
-            user = User.find_or_create_by(user_data)
+            user = User.find_or_create_by(email)
             success!(user)
           else
             fail(:invalid_login)
@@ -31,9 +31,6 @@ module Devise
         params[:user][:password]
       end
 
-      def user_data
-        {:email => email, :password => password, :password_confirmation => password}
-      end
     end
   end
 end
