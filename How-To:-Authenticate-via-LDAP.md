@@ -15,7 +15,7 @@ module Devise
           ldap.auth email, password
         
           if ldap.bind
-            user = User.find_or_create_by_email(user_data)
+            user = User.find_or_create_by(user_data)
             success!(user)
           else
             fail(:invalid_login)
