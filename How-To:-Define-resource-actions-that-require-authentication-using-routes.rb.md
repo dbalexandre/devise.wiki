@@ -14,7 +14,7 @@ It's also possible to alter the URL scheme for particular actions. Imagine you h
 
 ```ruby
 authenticate :user do
-  scope "/admin"
+  scope "/admin" do
     resources :fjords, only: [:new, :create, :edit, :update, :destroy]
   end
 end
