@@ -12,7 +12,7 @@ $ rake db:migrate
 
 Then in your Models
 
-```
+```ruby
 class User < ActiveRecord::Base
   belongs_to :role
 end
@@ -22,7 +22,7 @@ end
 ```
 ## Set up seeds.rb with your roles
 
-```
+```ruby
 ['registered', 'banned', 'moderator', 'admin'].each do |role|
   Role.find_or_create_by({name: role})
 end
@@ -36,7 +36,7 @@ $ rake db:seed
 
 ## Set up the default role as a model callback
 
-```
+```ruby
 class User < ActiveRecord::Base
   belongs_to :role
   before_create :set_default_role
