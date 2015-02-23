@@ -88,7 +88,7 @@ class AddAdminToUsers < ActiveRecord::Migration
 end
 ```
 
-Your migration will not look like this:
+Your migration will now look like this:
 
 ```ruby
 class AddAdminToUsers < ActiveRecord::Migration
