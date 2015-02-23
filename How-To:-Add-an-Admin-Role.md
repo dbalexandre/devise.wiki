@@ -90,7 +90,7 @@ end
 
 Your migration will not look like this:
 
-```
+```ruby
 class AddAdminToUsers < ActiveRecord::Migration
   def change
     add_column :users, :admin, :boolean
