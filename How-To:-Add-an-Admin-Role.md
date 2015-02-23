@@ -88,6 +88,26 @@ class AddAdminToUsers < ActiveRecord::Migration
 end
 ```
 
+Your migration will not look like this:
+
+```
+class AddAdminToUsers < ActiveRecord::Migration
+  def change
+    add_column :users, :admin, :boolean
+  end
+
+  class AddAdminToUsers < ActiveRecord::Migration
+	  def self.up
+	    add_column :users, :admin, :boolean, :default => false
+	  end
+
+	  def self.down
+	    remove_column :users, :admin
+	  end
+  end
+end
+```
+
 Next, execute the migration script:
 
 ```sh
