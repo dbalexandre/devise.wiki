@@ -94,7 +94,7 @@ Next, execute the migration script:
 $ rake db:migrate
 ```
 
-Now you're able to do identify administrators:
+Now you're able to identify administrators:
 
 ```ruby
 if current_user.admin?
