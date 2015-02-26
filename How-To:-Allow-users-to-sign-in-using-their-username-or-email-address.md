@@ -100,7 +100,7 @@ Because we want to change the behavior of the login action, we have to overwrite
 
 #### For ActiveRecord:
 
-**MySQL users**: the use of the SQL `lower` function below is [most likely unnecessary](https://dev.mysql.com/doc/refman/5.7/en/case-sensitivity.html) and will cause any index have on the `email` column to be ignored. 
+**MySQL users**: the use of the SQL `lower` function below is [most likely unnecessary](https://dev.mysql.com/doc/refman/5.7/en/case-sensitivity.html) and will cause any index on the `email` column to be ignored. 
 
 ```ruby
 # app/models/user.rb
@@ -124,8 +124,7 @@ validates :username,
   :presence => true,
   :uniqueness => {
     :case_sensitive => false
-  },
-  :format => { ... } # etc.
+  } # etc.
 ```
 
 Alternatively, change the find conditions like so:
@@ -210,6 +209,7 @@ registrations/new.html.erb:
      <p><%= f.label :email %><br />
      <%= f.email_field :email %></p>
 ```
+Newer versions have different html.
 
 registrations/edit.html.erb
 
@@ -219,6 +219,7 @@ registrations/edit.html.erb
      <p><%= f.label :email %><br />
      <%= f.email_field :email %></p>
 ```
+Newer versions have different html.
 
 ### Manipulate the `:login` label that Rails will display
 
@@ -239,6 +240,13 @@ to
      ...
      not_found_in_database: "Invalid login or password."
 ```
+If instead you see
+``` yaml
+    invalid: "Invalid %{authentication_keys} or password."
+    ...
+    not_found_in_database: "Invalid %{authentication_keys} or password."
+```
+you don't have to make any changes.
 
 ###  Allow users to recover their password or confirm their account using their username
 
