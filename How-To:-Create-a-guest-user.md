@@ -69,7 +69,7 @@ protect_from_forgery :except => :receive_guest
 
 Last but not least, don't forget to add ```helper_method :current_or_guest_user``` to the controller to make the method accessible in views.
 
-### Authentication
+### Authentication (DONT DO THIS because it is going to fuck with the current_user helper)
 If you wish to continue using `before_filter :authenticate_user!` and have it apply to the guest user, you will need to add a new [Warden strategy](https://github.com/hassox/warden/wiki/Strategies).  For example:
 
 In initializers/some_initializer.rb
