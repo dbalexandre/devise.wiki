@@ -78,5 +78,7 @@ login_as may not work with Poltergeist when js is enabled on your test scenarios
 
 See [this SO question](http://stackoverflow.com/questions/18623661/why-is-capybara-discarding-my-session-after-one-event) for more explanation
 
+Some more up to date shared DB connection details are [here](https://gist.github.com/josevalim/470808)
+----
 Good luck and happy testing. 
 [Blog post with more details](http://schneems.com/post/15948562424/speed-up-capybara-tests-with-devise)
