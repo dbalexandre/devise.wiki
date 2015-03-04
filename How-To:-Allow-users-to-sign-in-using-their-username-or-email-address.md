@@ -94,6 +94,14 @@ If you are using multiple models with Devise, it is best to set the authenticati
          :validatable, :authentication_keys => [:login]
 ```
 
+If you need permissions, you should implement that in a before filter. You can also supply a hash where the value is a boolean determining whether or not authentication should be aborted when the value is not present.
+
+```ruby
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :trackable, 
+         :validatable, :authentication_keys => {email: true, login: false}
+```
+
 ### Overwrite Devise's `find_for_database_authentication` method in `User` model
 
 Because we want to change the behavior of the login action, we have to overwrite the `find_for_database_authentication` method. The method's stack works like this: `find_for_database_authentication` calls `find_for_authentication` which calls `find_first_by_auth_conditions`.  Overriding the `find_for_database_authentication` method allows you to edit database authentication; overriding `find_for_authentication` allows you to redefine authentication at a specific point (such as token, LDAP or database). Finally, if you override the `find_first_by_auth_conditions` method, you can customize finder methods (such as authentication, account unlocking or password recovery).
