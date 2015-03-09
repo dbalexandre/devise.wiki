@@ -13,6 +13,7 @@ Besides, a few configuration options were renamed or removed:
 
 * `Devise.remember_across_browsers` is no longer effective. You can simply remove it;
 * `Devise.stateless_token` was removed. If you want to have stateless tokens, simply do `config.skip_session_storage << :token_auth` in your initializer;
+* `Devise.confirm_within` was renamed, use `Devise.allow_unconfirmed_access_for` instead;
 
 The locale information also changed, specifically:
 
