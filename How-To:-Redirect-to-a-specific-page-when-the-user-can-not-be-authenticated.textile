@@ -5,7 +5,7 @@ For this example we want to use the entire URL with a particular sub-domain. Dev
 h2. Rails 3 & Rails 4
 
 <pre><code>  class CustomFailure < Devise::FailureApp
-    def route(scope)
+    def redirect_url(scope)
       #return super unless [:worker, :employer, :user].include?(scope) #make it specific to a scope
        new_user_session_url(:subdomain => 'secure')
     end
@@ -29,7 +29,7 @@ And add the following in config/initializers/devise.rb:
 
 If you're getting an uninitialized constant CustomFailure error, and you've put the CustomFailure class under your /lib directory, make sure to autoload your lib files in your application.rb file, like below
 
-<pre><code>  config.autoload_paths += %W(#{config.root}/lib)
+<pre><code>  config.autoload_paths << Rails.root.join('lib')
 </code></pre>
 
 
