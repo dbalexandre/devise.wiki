@@ -3,7 +3,7 @@ entering valid credentials, or you can stub the logged in user.
 
 Signing in via Capybara is perhaps the most 'correct' way since we want our tests to be as close to real world conditions as possible, however if you have more than a few tests, these few extra actions for each logged in test can be quite time consuming. The alternative is to use warden's built in stubbing actions to make your application think that a user is signed in but without all of the overhead of actually signing them in.
 
-To do this, you'll need to include warden test helpers and turn on test mode
+To do this, you'll need to include **(Include where?)** warden test helpers and turn on test mode
 
 ```ruby
 include Warden::Test::Helpers
