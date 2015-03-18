@@ -27,7 +27,7 @@ class OmniauthController < ApplicationController
   end
 end
 ```
-Now we can force the locle inside the `omniauth_callbacks_controller.rb`:
+Now we can force the locale inside the `omniauth_callbacks_controller.rb`:
 ```RUBY
 class OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def twitter
