@@ -180,6 +180,8 @@ h4. Korean (devise.ko.yml)
 
 "https://gist.github.com/2375422":https://gist.github.com/2375422 by "@ruseel":https://github.com/ruseel
 
+"https://github.com/ryush00/devise-i18n/commit/73bb67c6abd8bcfb652b47ec29ab4db67d684b30":https://github.com/ryush00/devise-i18n/commit/73bb67c6abd8bcfb652b47ec29ab4db67d684b30 by "@ryush00":https://github.com/ryush00
+
 h4. Latvian (devise.lv.yml)
 
 "https://gist.github.com/1226317":https://gist.github.com/1226317 by "@mak-it":https://github.com/mak-it
