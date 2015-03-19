@@ -17,7 +17,9 @@ You can also write those lines as:
 ```ruby
 RSpec.configure do |config|
   config.include Warden::Test::Helpers
-  Warden.test_mode!
+  config.before :suite do
+    Warden.test_mode!
+  end
 end
 ```
 
@@ -54,6 +56,16 @@ To make sure this works correctly you will need to reset warden after each test.
 
 ```
 Warden.test_reset! 
+```
+
+To ensure the reset occurs, you can place the command inside an `after :example` hook, as follows:
+
+```ruby
+RSpec.configure do |config|
+  config.after :each do
+    Warden.test_reset!
+  end
+end
 ```
 
 If for some reason you need to log out a logged in test user, you can use Warden's `logout` helper.
