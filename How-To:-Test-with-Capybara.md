@@ -62,7 +62,10 @@ If for some reason you need to log out a logged in test user, you can use Warden
 logout(:user)
 ```
 
-Now you should be good to go. 
+According to [this StackOverflow answer](http://stackoverflow.com/a/17050993/608359)
+this will not work with controller tests, because rack middleware, including Warden,
+is not invoked when running controller tests.  It is good for your Capybara tests, which
+run through rack.  See also [the Warden wiki entry about testing](https://github.com/hassox/warden/wiki/Testing), although the examples are for miniTest.
 
 If you're wondering why we can't just use Devise's built in `sign_in` and `sign_out` methods, it's because these require direct access to the request object which is not available while using Capybara. To bundle the functionality of both methods together you can create a helper method. 
 
