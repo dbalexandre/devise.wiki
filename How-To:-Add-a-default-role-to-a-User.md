@@ -6,7 +6,7 @@ First create the Role model and link it to the User Model
 
 ```
 $ rails g model Role name:string
-$ rails g migration addRoleIdToUser role_id:integer
+$ rails g migration addRoleIdToUser role:references
 $ rake db:migrate
 ```
 
