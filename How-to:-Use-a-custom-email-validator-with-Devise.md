@@ -21,7 +21,9 @@ If your goal is to supplement, but not replace, the Devise email validation, the
 validates :email, :presence => true, :email => true
 ```
 
-2) Add to the app/validators directory, copied verbatim from http://my.rails-royce.org/2010/07/21/email-validation-in-ruby-on-rails-without-regexp/
+2) Add to the app/validators directory, copied verbatim from http://my.rails-royce.org/2010/07/21/email-validation-in-ruby-on-rails-without-regexp/ 
+
+(Update 2015-Mar-24: the :tree method used was private and is no longer available. A limited check/hack would be to ensure the domain contains at least one '.')
 
 ```ruby
 # app/validators/email_validator.rb
@@ -30,16 +32,20 @@ class EmailValidator < ActiveModel::EachValidator
   def validate_each(record,attribute,value)
     begin
       m = Mail::Address.new(value)
-      # We must check that value contains a domain and that value is an email address
-      r = m.domain && m.address == value
-      t = m.__send__(:tree)
+      # We must check that value contains a domain, the domain has at least
+      # one '.' and that value is an email address      
+      r = m.domain!=nil && m.domain.match('\.') && m.address == value
+
+      # Update 2015-Mar-24
+      # the :tree method was private and is no longer available.
+      # t = m.__send__(:tree)
       # We need to dig into treetop
       # A valid domain must have dot_atom_text elements size > 1
       # user@localhost is excluded
       # treetop must respond to domain
       # We exclude valid email values like <user@localhost.com>
       # Hence we use m.__send__(tree).domain
-      r &&= (t.domain.dot_atom_text.elements.size > 1)
+      # r &&= (t.domain.dot_atom_text.elements.size > 1)
     rescue Exception => e   
       r = false
     end
