@@ -123,7 +123,7 @@ Because we want to change the behavior of the login action, we have to overwrite
     end
 ```
 
-(conditions.to_h return empty hash. Still not figure out why...)
+(conditions.to_h returns empty hash. Still not figure out why...)
 
 Be sure to add case **insensitivity** to your validations on `:username`:
 
