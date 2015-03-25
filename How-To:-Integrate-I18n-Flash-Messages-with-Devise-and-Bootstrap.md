@@ -8,7 +8,7 @@ First we will make a rendered view to make the code concise. Within **"app/views
 
 My file looks like:
 
-```
+```erb
 <body>
   <%= render 'layouts/header' %>
   <div class="container">
