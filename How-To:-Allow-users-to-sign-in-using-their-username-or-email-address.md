@@ -122,7 +122,7 @@ Because we want to change the behavior of the login action, we have to overwrite
       end
     end
 ```
-If Rails4: conditions = warden_conditions.dup.permit(:email) or where(conditions.to_h).first will return empty hash; or you can define the permitted params for passwords_controller.rb in suitable place.
+If Rails4: conditions = warden_conditions.dup.permit(:email) or conditions.to_h in where(conditions.to_h).first will return empty hash; or you can define the permitted params for passwords_controller.rb in suitable place.
 
 Be sure to add case **insensitivity** to your validations on `:username`:
 
