@@ -124,6 +124,13 @@ Because we want to change the behavior of the login action, we have to overwrite
 ```
 If Rails4: use to_hash instead; or the to_h would be empty hash because by default no permited params are set in passwords_controller.rb.
 
+And if you wanna email to be case insensitive, you should add 
+
+```
+conditions[:email].downcase! if conditions[:email]
+where(conditions.to_h).first
+```
+
 Be sure to add case **insensitivity** to your validations on `:username`:
 
 ```ruby
