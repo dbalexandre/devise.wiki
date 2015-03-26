@@ -99,6 +99,12 @@ See answers here for details: http://stackoverflow.com/questions/6154687/rails-i
 
 See also: http://stackoverflow.com/a/12330557/3137294
 
+This can solve problems with transactions - in particular, if you're seeing this error: 
+
+`Mysql::Error: Lock wait timeout exceeded; try restarting transaction:`
+
+try turning off transactional fixtures and using DatabaseCleaner to prune your database.
+
 ## Capybara and Poltergeist
 login_as may not work with Poltergeist when js is enabled on your test scenarios. To fix this, add [this file](https://github.com/railscasts/391-testing-javascript-with-phantomjs/blob/master/checkout-after/spec/support/share_db_connection.rb) to your app.
 
