@@ -1,5 +1,5 @@
 For security purposes, sometimes you need to notify users when their passwords change.
-The following code has been tested with Rails 4.0.4 and Devise 3.2.4, assuming your Devise model is named User.
+The following code has been tested with Rails 4.1.5 and Devise 3.4.1, assuming your Devise model is named User.
 
 To do so, you need to generate a new mailer. Let's call it UserMailer:
 
@@ -14,7 +14,7 @@ Add some code:
 class UserMailer < ActionMailer::Base
   default from: "some-email@your-domain.ext"
 
-  def password_changed id
+  def password_changed(id)
     @user = User.find(id)
     mail to: @user.email, subject: "Your password has changed"
   end
@@ -35,12 +35,12 @@ Now configure your model:
 ```ruby
 # app/models/user.rb
 class User < ActiveRecord::Base
-  # Overridden to notify users with password changes
-  def update_with_password(params, *options)
-    if super
-      # TODO schedule this in the background
-      UserMailer.password_changed(self.id).deliver
-    end
+  after_update :send_password_change_email, if: :encrypted_password_changed?
+  
+  private
+   
+  def send_password_change_email
+    UserMailer.password_changed(id).deliver
   end
 end
 ```
