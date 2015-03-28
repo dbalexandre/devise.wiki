@@ -23,7 +23,7 @@ end
 
 Then add some content to the email template:
 ```ruby
-<% #app/views/user_mailer.html.erb %>
+# app/views/user_mailer/password_changed.html.erb
 <h2>Your password has changed</h2>
 <hr>
 <p>Hi <%= @user.email %>,</p>
