@@ -18,6 +18,17 @@ end
 Note: If you are using the confirmable module, you should set a `confirmed_at` date inside the Factory or call
 `confirm!` before `sign_in`.
 
+Here is the basics to prepare inside your Factory:
+```ruby
+FactoryGirl.define do
+  factory :account do
+    email { Faker::Internet.email }
+    password "password"
+    password_confirmation "password"
+    confirmed_at Date.today
+  end
+end
+```
 ## Controller specs
 
 Controller specs won't work out of the box if you're using any of devise's utility methods.
@@ -31,6 +42,8 @@ RSpec.configure do |config|
   config.include Devise::TestHelpers, :type => :controller
 end
 ```
+
+Note: If this include is done **before** your `require 'rspec/rails'`, then move this include to *spec/rails_helper.rb*
 
 I also like to write *controller_macros.rb* file inside *spec/support* which contains the following:
 
