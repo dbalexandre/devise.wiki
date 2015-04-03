@@ -28,7 +28,7 @@ def confirmation_instructions(record, token, opts={})
   super
 end
 ```
-In order to get preview:
+In order to get preview (if `User` is your devise model name):
 
 ```ruby
 # test/mailers/previews/my_mailer_preview.rb
