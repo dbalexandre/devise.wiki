@@ -29,7 +29,7 @@ The above code, will redirect the user back to the edit page, after the form sub
 
 ```ruby
 devise_for :users do
- get 'users', :to => 'users#show', :as => :user_root # Rails 3
+  get 'users', :to => 'users#show', :as => :user_root # Rails 3
 end
 ```
 
