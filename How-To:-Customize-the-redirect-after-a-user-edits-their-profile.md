@@ -28,8 +28,16 @@ The above code, will redirect the user back to the edit page, after the form sub
 **Alternatively**, you can define user_root in your config/routes.rb:-
 
 ```ruby
-devise_for :users do
+as :user do
   get 'users', :to => 'users#show', :as => :user_root # Rails 3
+end
+```
+
+The `as` method is an alias for `devise_scope` and tells Devise which resource is the route for. For example, you could use the following to redirect a user to the profile edit page after login and profile update:
+
+```ruby
+as :user do
+  get 'users/profile', :to => 'devise/registrations#edit', :as => :user_root
 end
 ```
 
