@@ -74,36 +74,14 @@ The easiest way of supporting an admin role is to simply add an attribute that c
 $ rails generate migration add_admin_to_users admin:boolean
 ```
 
-Add this to the migration:
-
-```ruby
-class AddAdminToUsers < ActiveRecord::Migration
-  def self.up
-    add_column :users, :admin, :boolean, :default => false
-  end
-
-  def self.down
-    remove_column :users, :admin
-  end
-end
-```
+Add `:default => false` to the line that adds the admin column to the table.
 
 Your migration will now look like this:
 
 ```ruby
 class AddAdminToUsers < ActiveRecord::Migration
   def change
-    add_column :users, :admin, :boolean
-  end
-
-  class AddAdminToUsers < ActiveRecord::Migration
-	  def self.up
-	    add_column :users, :admin, :boolean, :default => false
-	  end
-
-	  def self.down
-	    remove_column :users, :admin
-	  end
+    add_column :users, :admin, :boolean, :default => false
   end
 end
 ```
