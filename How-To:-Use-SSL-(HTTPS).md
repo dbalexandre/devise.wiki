@@ -42,6 +42,14 @@ config.to_prepare { Devise::PasswordsController.force_ssl }
 # or your customized controller, extending from Devise
 ```
 
+Also, if using `confirmable` and you want the confirmation links set to https in your sent mails, consider setting
+```ruby
+#config/environments/production.rb (rails 4.1)
+  #...
+  config.action_mailer.default_url_options = { protocol: 'https', :host => 'YOUR_HOST' }
+  #...
+```
+
 And make sure to enable SSL on the server (Nginx, Apache, etc.). If the servers are not configured properly, Rails will not recognize the request as SSL (even if it is), and cause an infinite redirect loop.
 
 For Nginx you need to add the following line to your nginx.conf:
