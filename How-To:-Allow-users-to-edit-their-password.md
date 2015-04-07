@@ -34,10 +34,10 @@ Lets suppose that you don't want to allow to sign up but you want to allow to ch
 
 ```ruby
 devise_for :users, :skip => [:registrations]                                          
-    as :user do
-      get 'users/edit' => 'devise/registrations#edit', :as => 'edit_user_registration'    
-      put 'users/:id' => 'devise/registrations#update', :as => 'user_registration'            
-    end
+as :user do
+  get 'users/edit' => 'devise/registrations#edit', :as => 'edit_user_registration'    
+  put 'users/:id' => 'devise/registrations#update', :as => 'user_registration'            
+end
 ```
 
 And then you can make such link in your view:
