@@ -1,4 +1,4 @@
-Tested the code with following environment:
+Tested the below shown code with following environment:
 
 ```
 Rails 4.2.0
