@@ -185,7 +185,7 @@ h4. Korean (devise.ko.yml)
 h4. Latvian (devise.lv.yml)
 
 "https://gist.github.com/1226317":https://gist.github.com/1226317 by "@mak-it":https://github.com/mak-it
-"https://gist.github.com/8222620":https://gist.github.com/8222620 by "@AMekss":https://github.com/AMekss
+"https://gist.github.com/8222620":https://gist.github.com/8222620 by "@AMekss":https://github.com/AMekss (Devise 3.2)
 
 h4. Lithuanian (devise.lt.yml)
 
