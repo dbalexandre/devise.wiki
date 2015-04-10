@@ -101,7 +101,7 @@ end
 ```
 Note that blacklisting might not be necessary for your application since the session["user_return_to"] value is set only on an authentication failure.
 
-In order for this to work, you must place make use of devise's `authenticate_user!` method. You can either place this in a before_filter on your application controller or in each individual controller. 
+In order for this to work, you must make use of devise's `authenticate_user!` method. You can either place this in a before_filter on your application controller or in each individual controller. 
 
 If you have named your resource something else other than `User` then change the resource method names accordingly.
 
