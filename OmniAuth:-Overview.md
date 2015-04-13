@@ -171,6 +171,19 @@ end
 
 # Troubleshooting
 
+### User didn't allow email permissions
+
+In the new Facebook login dialog the user can decline to provide email address. Devise usually requires email to register. a quick and dirty solution to this problem is to re-request the email if it wasn't found:
+```ruby
+class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+  def facebook
+    if request.env["omniauth.auth"].info.email.blank?
+      redirect_to "/users/auth/facebook?auth_type=rerequest&scope=email"
+    end
+  end
+end
+```
+
 ### OpenSSL
 
 If you run into an OpenSSL error like this: 
