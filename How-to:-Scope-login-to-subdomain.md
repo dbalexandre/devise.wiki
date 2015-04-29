@@ -46,9 +46,16 @@ If you have multiple Devise models and you would like all of them to have the sa
 config.request_keys = [:subdomain] # default value = []
 ```
 
+If additionally you want to still be able to log in using a URL without a subdomain, `:request_keys` can also take a hash with booleans indicating if the key is required or not.
+```ruby
+config.request_keys = { subdomain: false }
+```
+
+
 ### Check that you do not have :validatable in the devise call on the Model
 
 If you do, :validatable will prevent more than one record having the same email, even in different subdomains.  If you want to keep some of the validations, you can copy the ones you want from https://github.com/plataformatec/devise/blob/master/lib/devise/models/validatable.rb
+
 
 ### Override Devise auth finder hook
 
