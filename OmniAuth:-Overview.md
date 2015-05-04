@@ -156,7 +156,9 @@ devise_scope :user do
 end
 ```
 
-In the example above, the sessions controller doesn't need to do anything special. For example, showing a link to the provider authentication will suffice.
+In the example above, the sessions controller doesn't need to do anything special. For example, showing a link to the provider authentication will suffice. 
+
+_Note: If your Devise configuration specifies `sign_out_via = :delete`, you may need to adjust your sign_out route to match an incoming DELETE request instead._
 
 Also, if you are not using `:database_authenticatable` you have to define the helper method `new_session_path(scope)` so it can correctly redirect in case of failure:
 
