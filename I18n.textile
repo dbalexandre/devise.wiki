@@ -24,6 +24,11 @@ h4. Arabic (devise.ar.yml)
 "https://gist.github.com/3968291":https://gist.github.com/TamerShlash/3968291 (for devise v2.2.4) by "@TamerShlash":https://github.com/TamerShlash
 "https://gist.github.com/2686633":https://gist.github.com/2686633 by "@tactius":https://github.com/tactius
 
+h4. Bosnian (devise.ba.yml)
+
+"https://gist.github.com/l0oky/8e7501ef877cc55a0620":https://gist.github.com/l0oky/8e7501ef877cc55a0620 by "@l0oky":https://github.com/l0oky
+
+
 h4. Brazilian Portuguese (devise.pt-BR.yml)
 
 "https://gist.github.com/924555":https://gist.github.com/924555 by "@mateusg":https://github.com/mateusg
