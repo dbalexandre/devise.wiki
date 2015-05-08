@@ -24,7 +24,7 @@ resources :fjords, only: [:index, :show]
 The above are both route-aspected ways to restrict access to particular resources. Most commonly documented is using the controller to restrict access to its own actions, which is an alternate but not necessarily better way to design an application. To do this, put the following line near the top of the relevant controller, inside the class file but before the action definitions:  
 
 ```ruby
-before_filter :authenticate_user!, :except => [:show, :index]
+before_action :authenticate_user!, :except => [:show, :index]
 ```
 
 Testing route-aspected authentication can be a bit tricky. Another page on this wiki has a good solution:
