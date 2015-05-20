@@ -78,7 +78,7 @@ or if you will use this variable somwhere else in the code:
   end
 ```
 
-### Tell Devise to use :username in the authentication_keys
+### Tell Devise to use :login in the authentication_keys
 
 #### Modify config/initializers/devise.rb to have:
 
