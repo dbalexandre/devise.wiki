@@ -16,15 +16,7 @@ For this example, we will assume your model is called `User`
    rake db:migrate
 ```
 
-#### *Rails 3:*
-
-Modify the `User` model and add username, email, password, password confirmation and remember me to `attr_accessible`
-
-```ruby
-   attr_accessible :username, :email, :password, :password_confirmation, :remember_me
-```
-
-#### *Rails 4:*
+#### Strong Parameters
 
 Modify `application_controller.rb` and add username, email, password, password confirmation and remember me to `configure_permitted_parameters`
 
@@ -51,18 +43,6 @@ end
 ```ruby
   # Virtual attribute for authenticating by either username or email
   # This is in addition to a real persisted field like 'username'
-  attr_accessor :login
-```
-
-#### *Rails 3:* Also add login to attr_accessible
-
-```ruby
-  attr_accessible :login
-```
-
-#### *Rails 4:* same as the first one
-
-```ruby
   attr_accessor :login
 ```
 
@@ -185,8 +165,6 @@ The code below also supports Mongoid but uses the where method and the OR operat
 
 Make sure you have the Devise views in your project so that you can customize them
 
-#### *Rails 3 & 4:*
-
 ```ruby
    rails g devise:views
 ```
@@ -238,8 +216,6 @@ registrations/edit.html.erb
 Newer versions have different html.
 
 ### Manipulate the `:login` label that Rails will display
-
-#### *Rails 3 & 4* (config/locales/devise.en.yml)
 
 change
 
