@@ -217,7 +217,7 @@ Newer versions have different html.
 
 ### Manipulate the `:login` label that Rails will display
 
-change
+In your `config/locales/devise.en.yml`, change
 
 ```yaml
      invalid: "Invalid email or password."
