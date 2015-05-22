@@ -282,7 +282,6 @@ h4. Spanish (devise.es.yml)
 "https://gist.github.com/8278358":https://gist.github.com/8278358 (Neutral Spanish [usted] for devise 3.2.2) by "@Theby":https://github.com/Theby
 "https://gist.github.com/f3d8c313e9e9361cac75":https://gist.github.com/f3d8c313e9e9361cac75 (Neutral Spanish [tú] for devise 3.2.4) by "@jordigg":https://github.com/jordigg, forked from "8278002":https://gist.github.com/8278002
 "https://gist.github.com/30fe17c6328d5deab9ec":https://gist.github.com/30fe17c6328d5deab9ec (Neutral Spanish [usted] for devise 3.2.4) by "@jordigg":https://github.com/jordigg, forked from "8278358":https://gist.github.com/8278358
-"https://gist.github.com/tujamaica/ce7ce0e2d6d4b3a579b0":https://gist.github.com/tujamaica/ce7ce0e2d6d4b3a579b0 (Argentina [usted] for devise 3.4.1) by "@tujamaica":https://github.com/tujamaica, forked from "30fe17c6328d5deab9ec":https://gist.github.com/30fe17c6328d5deab9ec
 "https://gist.github.com/daao87/e9a0be2f302c971f9d92":https://gist.github.com/daao87/e9a0be2f302c971f9d92 (Argentina [tú] for devise 3.4.1) by "@daao87":https://github.com/daao87
 
 h4. Swedish (devise.sv.yml)
