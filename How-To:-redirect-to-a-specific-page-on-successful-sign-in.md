@@ -33,6 +33,12 @@ end
 
 If you don't put stored_location_for before request.referer you'll get some weird behaviour and sometimes, you won't get to the stored location.
 
+```ruby
+if params[:redirect_to].present?
+  store_location_for(:user, params[:redirect_to])	
+end
+```
+
 ## Preventing redirect loops
 
 Because the code for ```after_sign_in_path_for``` above only checks if ```request.referer == sign_in_url```, these methods (which call ```after_sign_in_path_for```) will also have to be overridden (else you will encounter redirect loops):
