@@ -45,7 +45,7 @@ end
 
 Note: If this include is done **before** your `require 'rspec/rails'`, then move this include to *spec/rails_helper.rb*
 
-I also like to write *controller_macros.rb* file inside *spec/support* which contains the following:
+You can also write to *controller_macros.rb* file inside *spec/support* which contains the following:
 
 ```ruby
 module ControllerMacros
@@ -95,7 +95,7 @@ describe MyController do
   login_admin
 
   it "should have a current_user" do
-    # note the fact that I removed the "validate_session" parameter if this was a scaffold-generated controller
+    # note the fact that you should remove the "validate_session" parameter if this was a scaffold-generated controller
     subject.current_user.should_not be_nil
   end
 
