@@ -88,7 +88,7 @@ RSpec.configure do |config|
 end
 ```
 
-So now in my controller specs I can now do:
+So now in your controller specs, you can now do:
 
 ```ruby
 describe MyController do
