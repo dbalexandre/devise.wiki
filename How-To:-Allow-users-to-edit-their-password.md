@@ -83,6 +83,12 @@ class UsersController < ApplicationController
 end
 ```
 
+If you are using several scopes, specify the one you are signing in:
+
+```ruby
+sign_in :user, @user, bypass: true
+```
+
 The route should be the following:
 
 ```ruby
