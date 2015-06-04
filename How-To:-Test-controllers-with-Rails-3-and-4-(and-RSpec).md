@@ -2,7 +2,7 @@ First, be sure to [speed up your tests](https://github.com/plataformatec/devise/
 
 ## Controller tests (Test::Unit)
 
-To sign up as admin for a given test case, just do:
+To sign in as admin for a given test case, just do:
 
 ```ruby
 class SomeControllerTest < ActionController::TestCase
