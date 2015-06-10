@@ -45,7 +45,7 @@ end
 
 Note: If this include is done **before** your `require 'rspec/rails'`, then move this include to *spec/rails_helper.rb*
 
-You can also write to *controller_macros.rb* file inside *spec/support* which contains the following:
+You can also write to *controller_macros_spec.rb* file inside *spec/support* which contains the following:
 
 ```ruby
 module ControllerMacros
