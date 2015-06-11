@@ -7,14 +7,17 @@ This is how you can soft delete a user:
 3.  Override `users/registrations#destroy` in the registrations controller  
 4.  Update user model with a soft_delete & check if user is active on authentication  
 5.  Add a custom delete message  
-  
+
+    
 #### 1.  Add `deleted_at` column to `Users`  
 * `rails g migration AddDeletedAtColumnToUsers deleted_at:datetime`  
 * `rake db:migrate`  
 
+  
 #### 2.  Override the delete route in `config/routes.rb`      
 `devise_for :users, :controllers => { :registrations => 'registrations' }`  
 
+  
 #### 3.  Override `users/registrations#destroy` in registrations controller  
 * Create `app/controllers/users/registrations_controller.rb` if it does not already exist  
      * Extend the Devise registrations controller  
@@ -32,6 +35,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
   end  
 end  
 ~~~~  
+  
+   
 #### 4.  Update the user model with soft_delete method & check is user is active when authenticating  
 ~~~~  
   # app/models/user.rb  
@@ -50,7 +55,9 @@ end
   def inactive_message   
   	!deleted_at ? super : :deleted_account  
   end  
-~~~~
+~~~~  
+  
+  
 #### 5.  Add custom error message when trying to login with a deleted account.  
 ~~~~  
 # config/locales/*your-filename-here*.yml
