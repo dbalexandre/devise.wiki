@@ -29,7 +29,7 @@ So to allow OmniAuth authentication for multiple models:
   Or if you want all OmniAuth authentications to be directed to the same `create` action, independently of the provider used:
 
   ```ruby
-  get "/auth/:provider/callback" => "autentications#create"
+  get "/auth/:provider/callback" => "autenthications#create"
   ```
 
 4. Setup OmniAuth's `on_failure` hook. You can do this inside OmniAuth's configuration block:
