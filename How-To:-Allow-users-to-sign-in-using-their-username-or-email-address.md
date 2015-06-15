@@ -46,7 +46,7 @@ end
   attr_accessor :login
 ```
 
-or if you will use this variable somwhere else in the code:
+or if you will use this variable somewhere else in the code:
 
 ```ruby
   def login=(login)
