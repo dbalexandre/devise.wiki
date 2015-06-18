@@ -310,7 +310,7 @@ before_create :create_login
 
   def create_login
     email = self.email.split(/@/)
-    login_taken = User.where( :login => email[0]).first
+    login_taken = User.where(:login => email[0]).first
     unless login_taken
       self.login = email[0]
     else	
