@@ -80,7 +80,7 @@ Note: If your admin factory is nested on your user factory, you'll need to call 
   end
 ```
 
-Then in `spec/spec_helper.rb` or `spec/support/devise.rb`:
+Then in `spec/rails_helper.rb` or `spec/support/devise.rb`:
 
 ```ruby
 RSpec.configure do |config|
