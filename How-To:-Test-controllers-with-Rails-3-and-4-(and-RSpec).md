@@ -36,6 +36,8 @@ Controller specs won't work out of the box if you're using any of devise's utili
 As of rspec-rails-2.0.0 and devise-1.1, the best way to put devise in your specs is simply to add the following into *spec/rails_helper.rb*:
 
 ```ruby
+require 'spec_helper'
+require 'rspec/rails'
 require 'devise'
 
 RSpec.configure do |config|
