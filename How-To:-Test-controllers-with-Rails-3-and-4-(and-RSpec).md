@@ -33,7 +33,7 @@ end
 
 Controller specs won't work out of the box if you're using any of devise's utility methods.
 
-As of rspec-rails-2.0.0 and devise-1.1, the best way to put devise in your specs is simply to add the following into spec_helper:
+As of rspec-rails-2.0.0 and devise-1.1, the best way to put devise in your specs is simply to add the following into *spec/rails_helper.rb*:
 
 ```ruby
 require 'devise'
@@ -43,7 +43,7 @@ RSpec.configure do |config|
 end
 ```
 
-Note: If this include is done **after** your `require 'rspec/rails'`, then move this include to *spec/rails_helper.rb*
+Note: If this include is done **before** your `require 'rspec/rails'`, then move this include to *spec/rails_helper.rb*
 
 You can also write to *controller_macros.rb* file inside *spec/support* which contains the following:
 
