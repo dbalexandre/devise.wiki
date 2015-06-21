@@ -38,6 +38,7 @@ As of rspec-rails-2.0.0 and devise-1.1, the best way to put devise in your specs
 ```ruby
 require 'spec_helper'
 require 'rspec/rails'
+# note: require 'devise' after require 'rspec/rails'
 require 'devise'
 
 RSpec.configure do |config|
