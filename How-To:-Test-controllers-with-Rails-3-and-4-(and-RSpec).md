@@ -43,7 +43,7 @@ RSpec.configure do |config|
 end
 ```
 
-Note: If this include is done **before** your `require 'rspec/rails'`, then move this include to *spec/rails_helper.rb*
+Note: If this include is done **after** your `require 'rspec/rails'`, then move this include to *spec/rails_helper.rb*
 
 You can also write to *controller_macros.rb* file inside *spec/support* which contains the following:
 
