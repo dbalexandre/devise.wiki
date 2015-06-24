@@ -18,3 +18,21 @@ class Api::ApiController < ApplicationController
 
 end
 ```
+
+## Testing
+
+If you're not using session store and you want to authenticate with HTTP Basic in your tests, try something like this:
+
+``` ruby
+def sign_in_basic(user)
+  request.env['HTTP_AUTHORIZATION'] = ActionController::HttpAuthentication::Basic.encode_credentials(user.password, "password")
+end
+```
+
+This assumes that the user's password has been set to `"password"`. If you're using fixtures, you can do this with
+
+``` yaml
+one:
+  email: 'some@user.com'
+  encrypted_password: <%= Devise.bcrypt(User, 'password') %>
+```
