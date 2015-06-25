@@ -18,6 +18,6 @@ end
 
 ```
 
-And don't forget to tell devise use your controller in routes.rb: 
+And don't forget to tell devise to use your controller in routes.rb: 
 
     devise_for :users, controllers: {registrations: 'registrations'}
