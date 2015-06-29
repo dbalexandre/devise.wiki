@@ -120,11 +120,11 @@ respond_with_navigational(resource) { render :new }
 
 If you want use captcha on your login page, you need to care about a security issue!
 
-By default, Devise has use [`require_no_authentication`](https://github.com/plataformatec/devise/blob/972ac3b5f0d9a0cbc8ff2cbdb0b52044acc5c284/app/controllers/devise_controller.rb#L116) method as before_filter for `Session#new` action.
+By default, Devise uses [`require_no_authentication`](https://github.com/plataformatec/devise/blob/972ac3b5f0d9a0cbc8ff2cbdb0b52044acc5c284/app/controllers/devise_controller.rb#L116) method as before_filter for `Session#new` action.
 
-**That means Devise will auto check login and do login event before you `Session#new` action, so you `verify_recaptcha` check will can't work.**
+**That means Devise will auto check login and do login event before your `Session#new` action, so your `verify_recaptcha` check won't work.**
 
-So you need skip that method like this:
+So you need to skip this method like this:
 
 ```ruby
 class SessionsController < Devise::SessionsController
