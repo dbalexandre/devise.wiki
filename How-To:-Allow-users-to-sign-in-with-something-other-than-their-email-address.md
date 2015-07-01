@@ -2,17 +2,11 @@ If you don’t want to use email as a default field for sign in, you can specify
 
     config.authentication_keys = [:<field>]
 
-When using the [strong parameters](http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters) feature in newer versions of Rails, you’ll need to permit reading of that parameter in the controller with `.permit(:<field>)`. Or, if you’re using an older version of Rails, make the field accessible in your model:
-
-    attr_accessible :<field>
-
 Another way is to change your model:
 
     devise :database_authenticatable, :authentication_keys => [:<field>]
 
-And then make the field accessible:
-
-    attr_accessible :<field>
+Next, make sure you can set that field when you create and edit users. When using the [strong parameters](http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters) feature in newer versions of Rails, permit reading of that parameter in the controller with `.permit(:<field>)`. Or if you’re using an older version of Rails, make the field accessible in your model with `attr_accessible :<field>` instead.
 
 After this you can generate Devise views using the following command:
 
@@ -26,8 +20,8 @@ And finally, you should change the error message that gets shown to the users if
 
 and change it to
 
-    invalid: 'Invalid  or password.'
+    invalid: 'Invalid <field> or password.'
 
-Note that if you aren’t using e-mail as your authentication key, then it may be the case that users can have multiple accounts with the same e-mail address. This will cause the “recoverable” module not to work well, as it will only include a link in the password reset e-mail to the first account for which it finds a matching e-mail. Here is a thread on the google group about how to implement adding all the accounts information into the password reset email: <https://groups.google.com/forum/?fromgroups\#!topic/plataformatec-devise/Fr2TgDQcYmA>
+Note that if you aren’t using e-mail as your authentication key, then it may be the case that users can have multiple accounts with the same e-mail address. This will cause the “recoverable” module not to work well, as it will only include a link in the password reset e-mail to the first account for which it finds a matching e-mail. Here is [a thread on the Google Group](https://groups.google.com/forum/?fromgroups\#!topic/plataformatec-devise/Fr2TgDQcYmA) about how to implement adding all the accounts information into the password reset email.
 
 **Important note**: remember that even if you don’t want to sign in using email, you **must** have email in your **sign up** form. See [this StackOverflow thread](http://stackoverflow.com/questions/5343108/using-user-name-for-login-in-devise) for more information. If you don’t want to require an email address, simply define an `email_required?` function in your model, and have it return `false`.
