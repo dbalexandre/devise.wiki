@@ -1,38 +1,26 @@
-If you don’t want to use email as a default field for sign in, you can
-specify another. To implement this you have to uncomment the following
-text in config/initializers/devise.rb file and specify the field you
-want to use during sign in:
+If you don’t want to use email as a default field for sign in, you can specify another. To implement this you have to uncomment the following text in `config/initializers/devise.rb` file and specify the field you want to use during sign in:
 
-    config.authentication_keys = [:]
+    config.authentication_keys = [:<field>]
 
-When using the [strong
-parameters](http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters)
-in newer versions of Rails, you’ll need to permit reading of that
-parameter in the controller with <code>.permit(:username)</code>. Or, if
-you’re using an older version of Rails, make the field accessible in
-your model:
+When using the [strong parameters](http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters) feature in newer versions of Rails, you’ll need to permit reading of that parameter in the controller with `.permit(:username)`. Or, if you’re using an older version of Rails, make the field accessible in your model:
 
-    attr_accessible :
+    attr_accessible :<field>
 
 Another way is to change your model:
 
-    devise :database_authenticatable, :authentication_keys => [:] 
+    devise :database_authenticatable, :authentication_keys => [:<field>]
 
 And then make the field accessible:
 
-    attr_accessible :
+    attr_accessible :<field>
 
 After this you can generate Devise views using the following command:
 
     rails generate devise:views
 
-After this you’ll need to modify the views in
-app/views/devise/sessions/new.html.erb and
-app/views/devise/registrations/new.html.erb to use the new form field.
+After this you’ll need to modify the views in `app/views/devise/sessions/new.html.erb` and `app/views/devise/registrations/new.html.erb` to use the new form field.
 
-And finally, you should change the error message that gets shown to the
-users if they provide incorrect credentials. You do this in
-config/locales/devise.en.yml. Look for the following:
+And finally, you should change the error message that gets shown to the users if they provide incorrect credentials. You do this in `config/locales/devise.en.yml`. Look for the following:
 
     invalid: 'Invalid email or password.'
 
@@ -40,19 +28,6 @@ and change it to
 
     invalid: 'Invalid  or password.'
 
-Note that if you aren’t using e-mail as your authentication key, then it
-may be the case that users can have multiple accounts with the same
-e-mail address. This will cause the “recoverable” module not to work
-well, as it will only include a link in the password reset e-mail to the
-first account for which it finds a matching e-mail. Here is a thread on
-the google group about how to implement adding all the accounts
-information into the password reset email:
-<https://groups.google.com/forum/?fromgroups\#!topic/plataformatec-devise/Fr2TgDQcYmA>
+Note that if you aren’t using e-mail as your authentication key, then it may be the case that users can have multiple accounts with the same e-mail address. This will cause the “recoverable” module not to work well, as it will only include a link in the password reset e-mail to the first account for which it finds a matching e-mail. Here is a thread on the google group about how to implement adding all the accounts information into the password reset email: <https://groups.google.com/forum/?fromgroups\#!topic/plataformatec-devise/Fr2TgDQcYmA>
 
-**Important note**: remember that even if you don’t want to sign in
-using email, you **must** have email in your **sign up** form. See
-[StackOverflow
-thread](http://stackoverflow.com/questions/5343108/using-user-name-for-login-in-devise)
-for more information. If you don’t want to require an email address,
-simply define an email\_required? function in your model, and have it
-return false.
+**Important note**: remember that even if you don’t want to sign in using email, you **must** have email in your **sign up** form. See [this StackOverflow thread](http://stackoverflow.com/questions/5343108/using-user-name-for-login-in-devise) for more information. If you don’t want to require an email address, simply define an `email_required?` function in your model, and have it return `false`.
