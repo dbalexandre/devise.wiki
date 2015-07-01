@@ -1,8 +1,8 @@
-If you don’t want to use email as a default field for sign in, you can specify another. To implement this you have to uncomment the following text in `config/initializers/devise.rb` file and specify the field you want to use during sign in:
+If you don’t want to use email as a default field for sign in, you can specify another. To implement this you have to uncomment the following text in `config/initializers/devise.rb` file and specify the field you want to use during sign in, such as `:username`:
 
     config.authentication_keys = [:<field>]
 
-When using the [strong parameters](http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters) feature in newer versions of Rails, you’ll need to permit reading of that parameter in the controller with `.permit(:username)`. Or, if you’re using an older version of Rails, make the field accessible in your model:
+When using the [strong parameters](http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters) feature in newer versions of Rails, you’ll need to permit reading of that parameter in the controller with `.permit(:<field>)`. Or, if you’re using an older version of Rails, make the field accessible in your model:
 
     attr_accessible :<field>
 
