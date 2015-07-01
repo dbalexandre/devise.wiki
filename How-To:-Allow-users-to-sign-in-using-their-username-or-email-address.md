@@ -1,4 +1,4 @@
-### Allow users to Sign In using their username or email address
+## Allow users to Sign In using their username or email address
 
 For this example, we will assume your model is called `User`
 
@@ -6,14 +6,14 @@ For this example, we will assume your model is called `User`
 
 #### Create a migration:
 
-```ruby
-   rails generate migration add_username_to_users username:string:uniq
+```sh
+rails generate migration add_username_to_users username:string:uniq
 ```
 
 #### Run the migration:
 
-```ruby
-   rake db:migrate
+```sh
+rake db:migrate
 ```
 
 #### Strong Parameters
@@ -63,7 +63,7 @@ or if you will use this variable somewhere else in the code:
 #### Modify config/initializers/devise.rb to have:
 
 ```ruby
-   config.authentication_keys = [ :login ]
+config.authentication_keys = [ :login ]
 ```
 
 If you are using multiple models with Devise, it is best to set the authentication_keys on the model itself if the keys may differ:
@@ -106,7 +106,7 @@ If Rails4: use to_hash instead; or the to_h would be empty hash because by defau
 
 And if you wanna email to be case insensitive, you should add 
 
-```
+```ruby
 conditions[:email].downcase! if conditions[:email]
 where(conditions.to_h).first
 ```
@@ -126,8 +126,8 @@ validates :username,
 Alternatively, change the find conditions like so:
 
 ```ruby
-  # when allowing distinct User records with, e.g., "username" and "UserName"...
-  where(conditions).where(["username = :value OR lower(email) = lower(:value)", { :value => login }]).first
+# when allowing distinct User records with, e.g., "username" and "UserName"...
+where(conditions).where(["username = :value OR lower(email) = lower(:value)", { :value => login }]).first
 ```
 
 #### For Mongoid:
@@ -165,28 +165,28 @@ The code below also supports Mongoid but uses the where method and the OR operat
 
 Make sure you have the Devise views in your project so that you can customize them
 
-```ruby
-   rails g devise:views
+```sh
+rails g devise:views
 ```
 or
-```ruby
-   rails g devise:views users
+```sh
+rails g devise:views users
 ```
 in case you have multiple models and you want customized views. 
 #### Simply modify config/initializers/devise.rb file to have
 ```ruby
-   config.scoped_views = true
+config.scoped_views = true
 ```
 
 #### *Rails 2:*
 
-```ruby
-   script/generate devise_views
+```sh
+script/generate devise_views
 ```
 
 ### Modify the views
 
-sessions/new.html.erb:
+`sessions/new.html.erb`:
 
 ```diff
   -  <p><%= f.label :email %><br />
@@ -195,7 +195,7 @@ sessions/new.html.erb:
   +  <%= f.text_field :login %></p>
 ```
 
-registrations/new.html.erb:
+`registrations/new.html.erb`:
 
 ```diff
   +  <p><%= f.label :username %><br />
@@ -203,9 +203,8 @@ registrations/new.html.erb:
      <p><%= f.label :email %><br />
      <%= f.email_field :email %></p>
 ```
-Newer versions have different html.
 
-registrations/edit.html.erb
+`registrations/edit.html.erb`:
 
 ```diff
   +  <p><%= f.label :username %><br />
@@ -213,7 +212,7 @@ registrations/edit.html.erb
      <p><%= f.label :email %><br />
      <%= f.email_field :email %></p>
 ```
-Newer versions have different html.
+Newer versions have different HTML.
 
 ### Manipulate the `:login` label that Rails will display
 
@@ -248,8 +247,8 @@ This section assumes you have run through the steps in *Allow users to Sign In u
 
 ### Simply modify config/initializers/devise.rb to have:
 ```ruby
-   config.reset_password_keys = [ :username ]
-   config.confirmation_keys = [ :username ]
+config.reset_password_keys = [ :username ]
+config.confirmation_keys = [ :username ]
 ```
 
 ### Use `find_first_by_auth_conditions` instead of `find_for_database_authentication`
@@ -283,7 +282,7 @@ end
 ```
 ### Update your views
 
-passwords/new.html.erb:
+`passwords/new.html.erb`:
 
 ```diff
   -  <p><%= f.label :email %><br />
@@ -292,7 +291,7 @@ passwords/new.html.erb:
   +  <%= f.text_field :username %></p>
 ```
 
-confirmations/new.html.erb:
+`confirmations/new.html.erb`:
 
 ```diff
   -  <p><%= f.label :email %><br />
@@ -301,7 +300,7 @@ confirmations/new.html.erb:
   +  <%= f.text_field :username %></p>
 ```
 
-#### Gmail or me.com Style
+### Gmail or me.com Style
 
 Another way to do this is me.com and gmail style. You allow an email or the username of the email. For public facing accounts, this has more security. Rather than allow some hacker to enter a username and then just guess the password, they would have no clue what the user's email is. Just to make it easier on the user for logging in, allow a short form of their email to be used e.g "someone@domain.com" or just "someone" for short.
 
