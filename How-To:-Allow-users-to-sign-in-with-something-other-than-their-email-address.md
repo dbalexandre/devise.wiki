@@ -12,15 +12,21 @@ After this you can generate Devise views using the following command:
 
     rails generate devise:views
 
-After this you’ll need to modify the views in `app/views/devise/sessions/new.html.erb` and `app/views/devise/registrations/new.html.erb` to use the new form field.
+And then you’ll need to modify the views in `app/views/devise/sessions/new.html.erb` and `app/views/devise/registrations/new.html.erb` to use the new form field.
 
-And finally, you should change the error message that gets shown to the users if they provide incorrect credentials. You do this in `config/locales/devise.en.yml`. Look for the following:
+Finally, you might need to change the error message that gets shown to the users if they provide incorrect credentials. You do this in `config/locales/devise.en.yml`. Look for the following:
 
     invalid: 'Invalid email or password.'
 
-and change it to
+and change it to this:
 
     invalid: 'Invalid <field> or password.'
+
+If you see
+
+    invalid: "Invalid %{authentication_keys} or password."
+
+instead, you don’t need to change anything.
 
 Note that if you aren’t using e-mail as your authentication key, then it may be the case that users can have multiple accounts with the same e-mail address. This will cause the “recoverable” module not to work well, as it will only include a link in the password reset e-mail to the first account for which it finds a matching e-mail. Here is [a thread on the Google Group](https://groups.google.com/forum/?fromgroups\#!topic/plataformatec-devise/Fr2TgDQcYmA) about how to implement adding all the accounts information into the password reset email.
 
