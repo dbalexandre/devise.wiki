@@ -2,7 +2,7 @@ If you don't want to use email as a default field for sign in, you can specify a
 
 <pre><code>config.authentication_keys = [:<field>]</code></pre>
 
-You'll also need to make the field accessible in your model:
+When using the "strong parameters":http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters in newer versions of Rails, you’ll need to permit reading of that parameter in the controller with <code>.permit(:username)</code>. Or, if you’re using an older version of Rails, make the field accessible in your model:
 
 <pre><code>attr_accessible :<field></code></pre>
 
