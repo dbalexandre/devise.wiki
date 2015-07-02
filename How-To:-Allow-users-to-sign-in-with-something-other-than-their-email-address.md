@@ -1,12 +1,14 @@
-If you don’t want to use email as a default field for sign in, you can specify another. To implement this you have to uncomment the following text in `config/initializers/devise.rb` file and specify the field you want to use during sign in, such as `:username`:
+If you don’t want to use email as a default field for sign in, you can specify another. We will use `:username` as the field name in these examples, but you can use any field.
 
-    config.authentication_keys = [:<field>]
+To implement this, uncomment the following text in `config/initializers/devise.rb` file and specify the field you want to use during sign in, such as `:username`:
+
+    config.authentication_keys = [:username]
 
 Another way is to change your model:
 
-    devise :database_authenticatable, :authentication_keys => [:<field>]
+    devise :database_authenticatable, :authentication_keys => [:username]
 
-Next, make sure you can set that field when you create and edit users. When using the [strong parameters](http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters) feature in newer versions of Rails, permit reading of that parameter in the controller with `.permit(:<field>)`. Or if you’re using an older version of Rails, make the field accessible in your model with `attr_accessible :<field>` instead.
+Next, make sure you can set that field when you create and edit users. When using the [strong parameters](http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters) feature in newer versions of Rails, permit reading of that parameter in the controller with `.permit(:username)`. Or if you’re using an older version of Rails, make the field accessible in your model with `attr_accessible :username` instead.
 
 After this you can generate Devise views using the following command:
 
@@ -20,7 +22,7 @@ Finally, you might need to change the error message that gets shown to the users
 
 and change it to this:
 
-    invalid: 'Invalid <field> or password.'
+    invalid: 'Invalid username or password.'
 
 If you see
 
