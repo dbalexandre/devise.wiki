@@ -1,6 +1,6 @@
 ## Allow users to Sign In using their username or email address
 
-For this example, we will assume your model is called `User`
+For this example, we will assume your model is called `User`.
 
 ### Create a username field in the `users` table
 
@@ -16,7 +16,7 @@ rails generate migration add_username_to_users username:string:uniq
 rake db:migrate
 ```
 
-#### Strong Parameters
+#### Strong parameters
 
 Modify `application_controller.rb` and add username, email, password, password confirmation and remember me to `configure_permitted_parameters`
 
