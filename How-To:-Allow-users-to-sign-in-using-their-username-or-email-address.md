@@ -84,7 +84,11 @@ If you need permissions, you should implement that in a before filter. You can a
 
 ### Overwrite Devise's `find_for_database_authentication` method in `User` model
 
-Because we want to change the behavior of the login action, we have to overwrite the `find_for_database_authentication` method. The method's stack works like this: `find_for_database_authentication` calls `find_for_authentication` which calls `find_first_by_auth_conditions`.  Overriding the `find_for_database_authentication` method allows you to edit database authentication; overriding `find_for_authentication` allows you to redefine authentication at a specific point (such as token, LDAP or database). Finally, if you override the `find_first_by_auth_conditions` method, you can customize finder methods (such as authentication, account unlocking or password recovery).
+Because we want to change the behavior of the login action, we have to overwrite the `find_for_database_authentication` method. The method's stack works like this: [`find_for_database_authentication`][find_for_database_authentication] calls [`find_for_authentication`][find_for_authentication] which calls [`find_first_by_auth_conditions`][find_first_by_auth_conditions].  Overriding the `find_for_database_authentication` method allows you to edit database authentication; overriding `find_for_authentication` allows you to redefine authentication at a specific point (such as token, LDAP or database). Finally, if you override the `find_first_by_auth_conditions` method, you can customize finder methods (such as authentication, account unlocking or password recovery).
+
+[find_for_database_authentication]: http://www.rubydoc.info/github/plataformatec/devise/Devise/Models/DatabaseAuthenticatable/ClassMethods#find_for_database_authentication-instance_method
+[find_for_authentication]: http://www.rubydoc.info/github/plataformatec/devise/Devise/Models/Authenticatable/ClassMethods#find_for_authentication-instance_method
+[find_first_by_auth_conditions]: http://www.rubydoc.info/github/plataformatec/devise/Devise/Models/Authenticatable/ClassMethods#find_first_by_auth_conditions-instance_method
 
 #### For ActiveRecord:
 
@@ -102,16 +106,16 @@ Because we want to change the behavior of the login action, we have to overwrite
       end
     end
 ```
-If Rails4: use to_hash instead; or the to_h would be empty hash because by default no permited params are set in passwords_controller.rb.
+If Rails4: use `to_hash` instead; or the `to_h` would be empty hash because by default no permitted params are set in `passwords_controller.rb`.
 
-And if you wanna email to be case insensitive, you should add 
+And if you want email to be case insensitive, you should add 
 
 ```ruby
 conditions[:email].downcase! if conditions[:email]
 where(conditions.to_h).first
 ```
 
-Be sure to add case **insensitivity** to your validations on `:username`:
+Be sure to add case *insensitivity* to your validations on `:username`:
 
 ```ruby
 # app/models/user.rb
