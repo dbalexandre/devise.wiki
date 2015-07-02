@@ -38,7 +38,7 @@ end
 
 ### Create a login virtual attribute in the `User` model
 
-#### Add login as an attr_accessor
+Add `login` as an `attr_accessor`:
 
 ```ruby
   # Virtual attribute for authenticating by either username or email
@@ -46,7 +46,7 @@ end
   attr_accessor :login
 ```
 
-or if you will use this variable somewhere else in the code:
+or, if you will use this variable somewhere else in the code:
 
 ```ruby
   def login=(login)
@@ -58,9 +58,9 @@ or if you will use this variable somewhere else in the code:
   end
 ```
 
-### Tell Devise to use :login in the authentication_keys
+### Tell Devise to use `:login` in the `authentication_keys`
 
-#### Modify config/initializers/devise.rb to have:
+Modify `config/initializers/devise.rb` to have:
 
 ```ruby
 config.authentication_keys = [ :login ]
@@ -173,12 +173,14 @@ or
 rails g devise:views users
 ```
 in case you have multiple models and you want customized views. 
-#### Simply modify config/initializers/devise.rb file to have
+
+Simply modify `config/initializers/devise.rb` file to have
+
 ```ruby
 config.scoped_views = true
 ```
 
-#### *Rails 2:*
+*Rails 2:*
 
 ```sh
 script/generate devise_views
@@ -243,15 +245,16 @@ you don't have to make any changes.
 
 This section assumes you have run through the steps in *Allow users to Sign In using their username or email*.
 
-#### Configure Devise to use username as reset password or confirmation keys:
+#### Configure Devise to use username as reset password or confirmation keys
 
-### Simply modify config/initializers/devise.rb to have:
+Simply modify `config/initializers/devise.rb` to have:
+
 ```ruby
 config.reset_password_keys = [ :username ]
 config.confirmation_keys = [ :username ]
 ```
 
-### Use `find_first_by_auth_conditions` instead of `find_for_database_authentication`
+#### Use `find_first_by_auth_conditions` instead of `find_for_database_authentication`
 Replace (in your `Users.rb`):
 ```ruby
 def self.find_for_database_authentication(warden_conditions)
@@ -280,7 +283,7 @@ def self.find_first_by_auth_conditions(warden_conditions)
   end
 end
 ```
-### Update your views
+#### Update your views
 
 `passwords/new.html.erb`:
 
