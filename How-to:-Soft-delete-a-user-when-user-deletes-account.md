@@ -22,7 +22,7 @@ This is how you can soft delete a user:
 * Create `app/controllers/users/registrations_controller.rb` if it does not already exist  
      * Extend the Devise registrations controller  
      * Override the destroy method  
-~~~~
+~~~~ruby
 # app/controllers/users/registrations_controller.rb
 class Users::RegistrationsController < Devise::RegistrationsController
   # DELETE /resource  
@@ -38,7 +38,7 @@ end
   
    
 #### 4.  Update the user model with soft_delete method & check is user is active when authenticating  
-~~~~  
+~~~~ruby  
   # app/models/user.rb  
   
   # instead of deleting, indicate the user requested a delete & timestamp it  
@@ -59,7 +59,7 @@ end
   
   
 #### 5.  Add custom error message when trying to login with a deleted account.  
-~~~~  
+~~~~ruby  
 # config/locales/*your-filename-here*.yml
 en:  
   devise:  
