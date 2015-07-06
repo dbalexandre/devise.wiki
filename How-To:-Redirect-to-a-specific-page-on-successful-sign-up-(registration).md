@@ -7,7 +7,7 @@ class RegistrationsController < Devise::RegistrationsController
   protected
 
   def after_sign_up_path_for(resource)
-    '/an/example/path'
+    '/an/example/path' # Or :prefix_to_your_route
   end
 end
 ```
@@ -19,7 +19,7 @@ class RegistrationsController < Devise::RegistrationsController
   protected
 
   def after_inactive_sign_up_path_for(resource)
-    '/an/example/path'
+    '/an/example/path' # Or :prefix_to_your_route
   end
 end
 ```
@@ -32,7 +32,7 @@ https://github.com/plataformatec/devise/blob/master/app/controllers/devise/regis
 
 Modify your devise_for line in routes.rb to look like this.
 ```ruby
-devise_for :users, :controllers => { :registrations => "registrations" }
+devise_for :users, controllers: { registrations: "registrations" }
 ```
 
 ### Optionally Copy Views
