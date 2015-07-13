@@ -77,7 +77,7 @@ Try adding :encryptable to your devise statement as well. `devise :encryptable, 
 # does not do anything. Maybe because we don't use a salt. So this works for now.
 def valid_password?(password)
   return false if encrypted_password.blank?
-  Devise.secure_compare(Devise::Encryptors::Md5.digest(password, nil, nil, nil), self.encrypted_password)
+  Devise.secure_compare(Devise::Encryptable::Encryptors::Md5.digest(password, nil, nil, nil), self.encrypted_password)
 end
 ```
 
