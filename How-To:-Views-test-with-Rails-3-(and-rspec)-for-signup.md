@@ -2,7 +2,7 @@
 require 'spec_helper'
 
 describe "Spec for Sign Up" do     
-     scenario "User creates new account" do     
+     it "User creates new account" do     
 	visit new_user_registration_path    
 	email = "abcd@example.com"    
 	fill_in 'user_email', :with => email    
