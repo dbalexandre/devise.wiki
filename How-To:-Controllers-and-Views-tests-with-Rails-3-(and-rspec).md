@@ -1,17 +1,14 @@
-From [GitHub](https://github.com/)
-## Login page
-#### To create a login page we require
->
-1. [[a user id|User enters id]]
-2. a password
-3. a log in button    
+### Test for creating an account
+require 'spec_helper'
 
-
-----
-     '"hello"'
-***
-User enters id - abcd     
-*Data*      **Data**      _Data_     __Data__
-
-![My Unicorn](https://github.com/unicorn.png)
-<https://github.com/unicorn.png>
+describe "Spec for Sign Up" do     
+     scenario "User creates new account" do     
+	visit new_user_registration_path    
+	email = "abcd@example.com"    
+	fill_in 'user_email', :with => email    
+	fill_in 'user_password', :with => "password"    
+	fill_in 'user_password_confirmation', :with => "password"    
+	click_button 'Sign up'    
+	expect(page).to have_content "Welcome! You have signed up successfully."    
+    end    
+end
