@@ -8,7 +8,7 @@ From [GitHub](https://github.com/)
 
 
 ----
-     '<% puts "hello" %>'
+     '"hello"'
 ***
 uid enter user id      
 *Data*      **Data**      _Data_     __Data__
