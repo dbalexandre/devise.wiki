@@ -312,21 +312,23 @@ end
 Another way to do this is me.com and gmail style. You allow an email or the username of the email. For public facing accounts, this has more security. Rather than allow some hacker to enter a username and then just guess the password, they would have no clue what the user's email is. Just to make it easier on the user for logging in, allow a short form of their email to be used e.g "someone@domain.com" or just "someone" for short.
 
 ```ruby
-before_create :create_login
+  after_initialize :create_login, :if => :new_record?
 
   def create_login
-    email = self.email.split(/@/)
-    login_taken = User.where(:login => email[0]).first
-    unless login_taken
-      self.login = email[0]
-    else	
-      self.login = self.email
-    end	       
+    if self.username.blank?
+      email = self.email.split(/@/)
+      login_taken = Pro.where(:username => email[0]).first
+      unless login_taken
+        self.username = email[0]
+      else    
+        self.username = self.email
+      end   
+    end     
   end
 
   # You might want to use the self.find_first_by_auth_conditions(warden_conditions) above instead
   # instead of using this find_for_database_authentication as this one causes problems.
   # def self.find_for_database_authentication(conditions)
-  #   self.where(:login => conditions[:email]).first || self.where(:email => conditions[:email]).first
+  #   self.where(:yusername => conditions[:email]).first || self.where(:email => conditions[:email]).first
   # end
 ```
