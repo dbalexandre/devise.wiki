@@ -135,7 +135,7 @@ Finally, if you want to allow your users to cancel sign up with Facebook, you ca
 config/routes.rb
 ```ruby
 devise_scope :user do
-  get 'sign_out', :to => 'devise/sessions#destroy', :as => :destroy_user_session
+  delete 'sign_out', :to => 'devise/sessions#destroy', :as => :destroy_user_session
 end
 ```
 
