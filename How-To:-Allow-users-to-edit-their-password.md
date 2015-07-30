@@ -52,7 +52,7 @@ _Notice: If you are using rails 4.0+ you should be using patch instead of put fo
 
 **Solution 3.**
 
-But sometimes, developers want to provide their custom actions that change the password. In such cases, the best option is for you to create manually a controller:
+But sometimes, developers want to provide their custom actions that change the password. In such cases, the best option is for you to manually create a controller:
 
 ```ruby
 class UsersController < ApplicationController
