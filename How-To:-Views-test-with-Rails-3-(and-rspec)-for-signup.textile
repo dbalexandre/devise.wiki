@@ -1,6 +1,6 @@
-### Test for creating an account
+<pre><code>### Test for creating an account
 
-<pre><code>require 'spec_helper'
+require 'spec_helper'
 
 describe "Spec for Sign Up" do     
      it "should create new user account" do     
