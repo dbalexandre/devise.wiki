@@ -16,3 +16,5 @@ In this case it checks the boolean value to account_active and it return it's va
 The original `active_for_authentication?` method can be found in `devise/lib/devise/models/authenticatable.rb`.
 
 Note: `active_for_authentication?` is called by Devise after authenticating user **and in each request that follows**. This means whatever code you add to the override of `active_for_authentication?` will be run for every request during the user's session.
+
+Note: `active_for_authentication?` is not being called for each request when using `database_authenticatiable`. It only gets called on login. Not sure if this is intended behavior.
