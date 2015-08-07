@@ -27,7 +27,7 @@ h4. Arabic (devise.ar.yml)
 
 h4. Bangla (devise.bn.yml)
 
-"https://gist.github.com/maruf-freelancer/8683b3d5c7a5b7ff092c":https://gist.github.com/5aa556456bee098029f7 by "@maruf-freelancer":https://github.com/maruf-freelancer
+"https://gist.github.com/maruf-freelancer/8683b3d5c7a5b7ff092c":https://gist.github.com/maruf-freelancer/8683b3d5c7a5b7ff092c by "@maruf-freelancer":https://github.com/maruf-freelancer
 
 h4. Bosnian (devise.ba.yml)
 
