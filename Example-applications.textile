@@ -5,6 +5,7 @@ h2. Rails 4.2 Examples
 |_. Author |_. Project |_. Comments |
 | RailsApps | "Devise and Rails":https://github.com/RailsApps/rails-devise | Rails 4.2, Devise 3.2, plus Bootstrap or Foundation |
 | RailsApps | "Devise and Pundit and Rails":https://github.com/RailsApps/rails-devise-pundit | Rails 4.2, Devise 3.2, showing how to use Pundit for authorization |
+| Mohit Jain | "Devise, Facebook, Twitter, Google, Github, Linkedin":https://github.com/mohitjain/social-login-in-rails | Rails 4.2.3, Devise 3.2, Bootstrap, TurboLinks, carrierwave, MySql, Active Record. with "Demo":http://social-login-in-rails.herokuapp.com/ |
 
 h2. Rails 4.0 Examples
 
@@ -14,7 +15,7 @@ h2. Rails 4.0 Examples
 | Abhilash M A | "Token based authentication for API":https://github.com/abhidsm/devise-token-api | Rails 4, Ruby 2, Devise 3.0 |
 | Ritesh Kumar | "Devise, Mongoid, MySQL":https://github.com/Ritesh-Kumar/rails4_mysql_mongo | Base Application of Rails 4.0 using both MySQL and Mongo, Devise 3, CanCan, OmniAuth and Twitter Bootstrap |
 | Rendered Text | "BaseApp":https://github.com/renderedtext/base-app | Rails 4, PostgreSQL, jQuery, RSpec, Cucumber, Devise 3.2, FB login (OmniAuth), admin system |
-| Mohit Jain | "Devise, Facebook, Twitter, Google, Github, Linkedin":https://github.com/mohitjain/social-login-in-rails | Rails 4, Devise 3.2, Bootstrap, TurboLinks, carrierwave, MySql, Active Record. with "Demo":http://social-login-in-rails.herokuapp.com/ |
+
 
 h2. Older Examples
 
