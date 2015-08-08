@@ -64,5 +64,5 @@ end
 en:  
   devise:  
     failure:  
-      deleted_account: "Your account was deleted.  Thank you."  
+      deleted_account: "You've deleted your account. Thanks!"  
 ~~~~
