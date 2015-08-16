@@ -24,7 +24,7 @@ end
 
 ~~Note: You may want to add approved to your 'attr_accessible' in your user model so that you can do bulk assignment when creating new users.~~ This is deprecated, and incorrect for Rails 4. Use [Strong Parameters](http://edgeapi.rubyonrails.org/classes/ActionController/StrongParameters.html) instead.
 
-WARNING: Adding 'approved' as white listed parameter in strong params could allow any user to approve itself by adding an input tag in the registrations form. Take actions to manage.
+WARNING: Adding 'approved' as whitelisted parameter in strong params could allow any user to approve itself by adding an input tag in the registrations form. Take actions to manage.
 
 Then, override the following methods in your model (User.rb):
 
