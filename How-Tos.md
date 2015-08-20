@@ -141,4 +141,3 @@ Feel free to add your own how-to and categorize it in this list.
 ## Migrating from other authentication plugins 
 * [Migrate from restful_authentication to Devise](https://github.com/plataformatec/devise/wiki/How-To:-Migrate-from-restful_authentication-to-Devise)
 * [Add devise required columns to an existing users table](https://github.com/plataformatec/devise/wiki/How-To:-change-an-already-existing-table-to-add-devise-required-columns)
-* [Change an already existing table to add devise required columns](https://github.com/plataformatec/devise/wiki/How-To:-Change-an-already-existing-table-to-add-devise-required-columns)
