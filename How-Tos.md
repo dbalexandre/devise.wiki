@@ -1,5 +1,15 @@
 Feel free to add your own how-to and categorize it in this list.
 
+## Upgrading
+
+* [Upgrade: General Instructions](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade:-General-Instructions)
+* [Upgrade to Devise 3.1](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-3.1)
+* [Upgrade to Devise 2.2](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.2)
+* [Upgrade to Devise 2.1](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.1)
+* [Upgrade to Devise 2.0](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0)
+* [Upgrade to Devise 2.0 migration schema style](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0-migration-schema-style)
+* [Migration legacy database](https://github.com/plataformatec/devise/wiki/How-To:-Migration-legacy-database)
+
 ## Workflow Customization
 
 * [Automatically generate password for users (simpler registration)](https://github.com/plataformatec/devise/wiki/How-To:-Automatically-generate-password-for-users-%28simpler-registration%29)
@@ -125,18 +135,6 @@ Feel free to add your own how-to and categorize it in this list.
 ## Devise Internals
 
 * [List of Devise Controllers](https://github.com/plataformatec/devise/wiki/List-of-Devise-Controllers)
-
-
-## Upgrading
-
-* [Upgrade: General Instructions](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade:-General-Instructions)
-* [Upgrade to Devise 3.1](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-3.1)
-* [Upgrade to Devise 2.2](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.2)
-* [Upgrade to Devise 2.1](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.1)
-* [Upgrade to Devise 2.0](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0)
-* [Upgrade to Devise 2.0 migration schema style](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0-migration-schema-style)
-* [Migration legacy database](https://github.com/plataformatec/devise/wiki/How-To:-Migration-legacy-database)
-
 
 ## Migrating from other authentication plugins 
 * [Migrate from restful_authentication to Devise](https://github.com/plataformatec/devise/wiki/How-To:-Migrate-from-restful_authentication-to-Devise)
