@@ -220,31 +220,6 @@ script/generate devise_views
 ```
 Newer versions have different HTML.
 
-### Manipulate the `:login` label that Rails will display
-
-In your `config/locales/devise.en.yml`, change
-
-```yaml
-     invalid: "Invalid email or password."
-     ...
-     not_found_in_database: "Invalid email or password."
-```
-
-to
-
-```yaml
-     invalid: "Invalid login or password."
-     ...
-     not_found_in_database: "Invalid login or password."
-```
-If instead you see
-``` yaml
-    invalid: "Invalid %{authentication_keys} or password."
-    ...
-    not_found_in_database: "Invalid %{authentication_keys} or password."
-```
-you don't have to make any changes.
-
 ###  Allow users to recover their password or confirm their account using their username
 
 This section assumes you have run through the steps in *Allow users to Sign In using their username or email*.
