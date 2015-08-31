@@ -1,3 +1,7 @@
+This page pre-dates ActiveJob.  If you are using Rails >= 4.2 with ActiveJob, there's a [README Section](https://github.com/plataformatec/devise#activejob-integration) that explains what to do.
+
+------------------
+
 Since sending email synchronously is not a good idea, you'll probably want to have Devise enqueuing it's notification emails for background processing.
 
 Although Devise doesn't support this out of the box you can achieve it easily by using the [devise-async](https://github.com/mhfs/devise-async) gem.
