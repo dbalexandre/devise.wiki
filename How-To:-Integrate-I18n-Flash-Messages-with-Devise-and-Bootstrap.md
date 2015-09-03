@@ -25,11 +25,11 @@ Next we have to make the messages file. Make a new file in **"app/views/layouts/
 <% flash.each do |key, value| %>
   <div class="alert alert-<%= key %>">
     <a href="#" data-dismiss="alert" class="close">×</a>
-      <ul>
-        <li>
-          <%= value %>
-        </li>
-      </ul>
+    <ul>
+      <li>
+        <%= value %>
+      </li>
+    </ul>
   </div>
 <% end %>
 ```
