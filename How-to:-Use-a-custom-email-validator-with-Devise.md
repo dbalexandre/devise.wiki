@@ -21,7 +21,7 @@ If your goal is to supplement, but not replace, the Devise email validation, the
 validates :email, :presence => true, :email => true
 ```
 
-a
+2) Add to the app/validators directory, copied verbatim from http://my.rails-royce.org/2010/07/21/email-validation-in-ruby-on-rails-without-regexp/ 
 
 (Update 2015-Mar-24: the :tree method used was private and is no longer available. A limited check/hack would be to ensure the domain contains at least one '.')
 
