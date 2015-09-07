@@ -60,7 +60,7 @@ module DeviseHelper
 end
 ```
 
-Next in your devise views you will have to define where you want the error messages to appear. You will need to enter `<%= devise_error_messages! %>` within the devise pages. An example is entering this within **"app/views/devise/registrations/.new.html.erb"** (The sign up page)
+Next in your devise views you will have to define where you want the error messages to appear. You will need to enter `<%= devise_error_messages! %>` within the devise pages. An example is entering this within **"app/views/devise/registrations/new.html.erb"** (The sign up page)
 
 It should already be within the file, but you can move the code around to customize where it is shown. 
 
