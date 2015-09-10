@@ -66,6 +66,9 @@ h3. Miscellaneous
 *devise_zxcvbn* - Reject weak passwords using zxcvbn.
 "https://github.com/bitzesty/devise_zxcvbn":https://github.com/bitzesty/devise_zxcvbn
 
+*devise_invalidatable* - Invalidate sessions from the server-side.
+"https://github.com/madkins/devise_invalidatable":https://github.com/madkins/devise_invalidatable
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
