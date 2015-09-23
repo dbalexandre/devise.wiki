@@ -131,11 +131,6 @@ Feel free to add your own how-to and categorize it in this list.
 
 * [Use with BackboneJS models](https://github.com/plataformatec/devise/wiki/How-To:-Use-with-BackboneJS-models)
 
-
-## Devise Internals
-
-* [List of Devise Controllers](https://github.com/plataformatec/devise/wiki/List-of-Devise-Controllers)
-
 ## Migrating from other authentication plugins 
 * [Migrate from restful_authentication to Devise](https://github.com/plataformatec/devise/wiki/How-To:-Migrate-from-restful_authentication-to-Devise)
 * [Add devise required columns to an existing users table](https://github.com/plataformatec/devise/wiki/How-To:-change-an-already-existing-table-to-add-devise-required-columns)
