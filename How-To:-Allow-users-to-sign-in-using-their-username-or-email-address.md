@@ -134,6 +134,40 @@ Alternatively, change the find conditions like so:
 where(conditions).where(["username = :value OR lower(email) = lower(:value)", { :value => login }]).first
 ```
 
+However, we need to be very careful with username validation, because there might be conflict between `username` and `email`. For example, given these users:
+
+id     | username                   | email
+------ | -------------------------- | -------------------------
+1      | harrypotter                | harry_potter@gmail.com
+**2**  | **harry_potter@gmail.com** | **real_email@gmail.com**
+
+The problem is at user #2, he is using #1's email as his username. What would happen if #1 try to log in by his email `harry_potter@gmail.com`? With the above query:
+```ruby
+where(conditions).where(["username = :value OR lower(email) = lower(:value)", { :value => login }]).first
+```
+
+User #1 (harrypotter) will never be able to log in to the system, because that query always return #2.
+
+To fix it, we can add one more validation to check format of username to not allow `@` character:
+```ruby
+# app/models/user.rb
+
+# Only allow letter, number, underscore and punctuation.
+validates_format_of :username, with: /^[a-zA-Z0-9_\.]*$/
+```
+
+Or, even more secure with this validation:
+```ruby
+# app/models/user.rb
+
+validate :validate_username
+
+def validate_username
+  if User.where(email: username).exists?
+    errors.add(:username, :invalid)
+  end
+end
+```
 #### For Mongoid:
 
 Note: This code for Mongoid does some small things differently than the ActiveRecord code above.  Would be great if someone could port the complete functionality of the ActiveRecord code over to Mongoid [basically you need to port the 'where(conditions)'].  It is not required but will allow greater flexibility.
