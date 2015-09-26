@@ -11,6 +11,11 @@ You need to configure `config/initializers/session_store.rb` to share across sub
 ```ruby
 MyApp::Application.config.session_store :cookie_store, key: '_my_app_session', domain: '.example.com'
 ```
+or if you want it works with any domain: 
+
+```ruby
+MyApp::Application.config.session_store :cookie_store, key: '_my_app_session', domain: :all, tld_length: 2
+```
 
 To configure per environment you could use the following:
 
