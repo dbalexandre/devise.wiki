@@ -69,6 +69,9 @@ h3. Miscellaneous
 *devise_invalidatable* - Invalidate sessions from the server-side.
 "https://github.com/madkins/devise_invalidatable":https://github.com/madkins/devise_invalidatable
 
+*any_login* - easy login with any user to make your development life easier.
+"https://github.com/igorkasyanchuk/any_login":https://github.com/igorkasyanchuk/any_login
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
