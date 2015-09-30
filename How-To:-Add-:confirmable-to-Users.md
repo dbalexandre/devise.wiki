@@ -62,6 +62,18 @@ If not using reconfirmable, update the configuration in `config/initializers/dev
 config.reconfirmable = false
 ```
 
+### Redirecting user
+If you want to redirect the user to a specific url after they clicked the link in the confirmation email, override the after_inactive_sign_up_path in your registrations_controller:
+
+```ruby
+class Users::RegistrationsController < Devise::RegistrationsController
+  def after_inactive_sign_up_path_for(resource_or_scope)
+    session["user_return_to"] || root_path
+  end
+end
+```
+
+
 ### Allowing Unconfirmed Access
 If you want to add a "grace period" where unconfirmed users may still login, use the `allow_unconfirmed_access_for` config option (which defaults to 0):  
 
