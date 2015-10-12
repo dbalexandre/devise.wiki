@@ -14,6 +14,12 @@ class ApplicationController < ActionController::Base
 end
 ```
 
+Note this will only work if you are using devise to redirect a user after sign in. For example if you are using the `sign_in_and_redirect` helper:
+
+```ruby
+sign_in_and_redirect @user
+```
+
 ## redirect back to current page **without** oauth signin?
 
 ```ruby
