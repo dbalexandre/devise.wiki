@@ -56,7 +56,7 @@ class ConfirmationsController < Devise::ConfirmationsController
         do_confirm
       end
     end
-    if !@confirmable.errors.empty?
+    unless @confirmable.errors.empty?
       self.resource = @confirmable
       render 'devise/confirmations/new' #Change this if you don't have the views on default path 
     end
