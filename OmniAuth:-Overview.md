@@ -31,7 +31,8 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET"
 
 Note: v2.0.1 has an issue with callback url error. You need to add a callback url on config.
 ```ruby
-config.omniauth :facebook, "APP_ID, "APP_SECRET", callback_url: "CALLBACK_URL"
+config.omniauth :facebook, "APP_ID, "APP_SECRET",
+                callback_url: "CALLBACK_URL"
 ```
 
 and replace `APP_ID` and `APP_SECRET` with your app id and secret.
