@@ -229,8 +229,7 @@ On OS/X, for development only, it may be easiest just to disable certificate ver
 
 ```ruby
 require "omniauth-facebook"
-OpenSSL::SSL::VERIFY_PEER = OpenSSL::SSL::VERIFY_NONE if Rails.env.development? 
-config.omniauth :facebook, "APP_ID", "APP_SECRET"
+config.omniauth :facebook, "APP_ID", "APP_SECRET", :client_options => { :ssl => { :verify => !Rails.env.development? } }
 ```
 
 A deeper discussion of this error can be found here: https://github.com/intridea/omniauth/issues/260
