@@ -38,10 +38,18 @@ As a more fleshed out example, I have the following in a file I've added to my a
       end
     end
   end
-  
+```
+
+Require the helper in `spec_helper.rb`:
+
+```ruby
+  require 'support/controller_helpers'
+  ...
   RSpec.configure do |config|
+    ...
     config.include Devise::TestHelpers, :type => :controller
     config.include ControllerHelpers, :type => :controller
+    ...
   end
 ```
 
