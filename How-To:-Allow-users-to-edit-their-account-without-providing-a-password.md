@@ -4,7 +4,7 @@ Keep in mind though to be restrictive in the parameters you allow to be changed.
 
     params[:user].permit(:first_name, :last_name, :address)
 
-The other solution would be to simply override "update resource" method in your registrations controller like that
+An alternative solution would be to simply override "update resource" method in your registrations controller as follows:
 
 ```
 class RegistrationsController < Devise::RegistrationsController
@@ -18,6 +18,8 @@ end
 
 ```
 
-And don't forget to tell devise to use your controller in `routes.rb:` 
+When using this solution you will need to tell devise to use your controller in `routes.rb:` 
 
     devise_for :users, controllers: {registrations: 'registrations'}
+
+Finally, remove the corresponding form input for 'current_password' in `app/views/devise/registrations/edit.html.erb`.
