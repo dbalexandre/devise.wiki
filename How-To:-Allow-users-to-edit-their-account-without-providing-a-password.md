@@ -22,4 +22,4 @@ When using this solution you will need to tell devise to use your controller in 
 
     devise_for :users, controllers: {registrations: 'registrations'}
 
-Finally, remove the corresponding form input for 'current_password' in `app/views/devise/registrations/edit.html.erb`.
+Finally, if you have generated views using devise, remove the corresponding form input for 'current_password' in `app/views/devise/registrations/edit.html.erb`.
