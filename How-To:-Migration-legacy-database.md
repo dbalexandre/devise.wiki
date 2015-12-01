@@ -62,6 +62,8 @@ Josevalim suggested a much better solution in ([issue #1858](https://github.com/
     end
 ```
 
+[From version 3.5.1](https://github.com/plataformatec/devise/blob/7df57d5081f9884849ca15e4fde179ef164a575f/CHANGELOG.md#L45), `reset_password!` has been deprecated in favor of `reset_password`, so be aware of removing the ending **!** from the last method.
+
 ## Migrating away from plain text passwords
 
 If you are migrating from a system containing unencrypted plain text passwords, it is straight forward to update all of the records without waiting for some users to log in. I did this in the rails console:
