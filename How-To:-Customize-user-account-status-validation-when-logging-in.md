@@ -17,4 +17,4 @@ The original `active_for_authentication?` method can be found in `devise/lib/dev
 
 Note: `active_for_authentication?` is called by Devise after authenticating user **and in each request that follows**. This means whatever code you add to the override of `active_for_authentication?` will be run for every request during the user's session.
 
-Note: `active_for_authentication?` is not being called for each request when using `database_authenticatiable`. It only gets called on login. Not sure if this is intended behavior.
+Note: `active_for_authentication?` is not being called for each request when using `database_authenticatable`. It only gets called on login. Not sure if this is intended behavior.
