@@ -107,6 +107,7 @@ h4. Dutch (devise.nl.yml)
 
 "https://gist.github.com/JanDintel/5424640":https://gist.github.com/JanDintel/5424640 by "@JanDintel":https://gist.github.com/JanDintel
 "https://gist.github.com/448125":https://gist.github.com/448125 by "@wilco":https://github.com/wilco
+"https://gist.github.com/jwkloos/f3136056b96241f1d46f" (polite) by "@jwkloos":https://github.com/jwkloos
 
 h4. English (default)
 
