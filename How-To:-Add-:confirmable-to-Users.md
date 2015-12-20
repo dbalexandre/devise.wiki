@@ -65,6 +65,7 @@ config.reconfirmable = false
 ### Redirecting user
 If you want to redirect the user to a specific url after they clicked the link in the confirmation email, override the after_inactive_sign_up_path in your registrations_controller:
 
+(*** I think this part is wrong? The overwritten method should be after_confirmation_path_for in Devise::ConfirmationsController. The authors please confirm. ***)
 ```ruby
 class Users::RegistrationsController < Devise::RegistrationsController
   def after_inactive_sign_up_path_for(resource_or_scope)
