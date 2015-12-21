@@ -2,35 +2,39 @@ Rationale: Some projects might come across the need for an authentication soluti
 
 The example of a private weblog comes to mind, so we will use it as an example. This, along with [[How to: add an admin role]] (Especially using Option 2 of just using an `:admin` attribute), and lastly **How To: Restrict access to specific actions** gives a pretty robust authentication and authorization abilities to your app/website in mere minutes.
 
-In general, you want the drop-in functionality Devise give us, sans "allowing the general public to register". You could **Require admin to activate account before sign in**, but that's only dealing with the issue after they have registered. Same issue comes with just hiding the links to the pages you are trying to block.
+In order to implement our single user registration system, we are going to:
+* Override the registration controller of Devise (Step 1) 
+* Add a method before the registration page is rendered (Step 2). This method will check if one user is already registered. The user will be redirected to the home page or sign in page if the application has one user. 
+If the application has no user, the registration page will be rendered.
 
-Depending on how you deploy out your application, you may wish to create the sole user before you make the needed changes. I'll leave that to the reader how they want to do it, but most likely it will be via `rails console` or via a migration file, if not done in development before you remove the functionality.
+## Step 1:  
 
-## Step 1
-
-Alter the `devise_for` line in config/routes.rb to skip the registration controller:
+Alter the `devise_for` line in config/routes.rb to override the registration controller:
 
 ```ruby
-devise_for :users, :skip => :registrations
+devise_for :users, controllers: { registrations: "registrations"}
 ```
 
 ## Step 2
 
-Since the base Devise controllers (and views) assume you have registrations enabled, you'll have to override the default views to not show links to the `:sign_up` route (in particular). Otherwise, the log in page will throw errors about the routes we skipped in step 1 not existing.
+_app/controllers/registrations_controller.rb:_
 
-In a terminal:
+``` ruby 
+class RegistrationsController < Devise::RegistrationsController
 
-```
-mkdir -p app/views/devise/shared
-touch app/views/devise/shared/_links.html.erb
-```
+  before_action :one_user_registered?
+  
+  protected
 
-You may wish to keep the link to the forgot_password functionality (in case you do forget your password), in which case just add the following to app/views/devise/shared/_links.html.erb:
+  def one_user_registered?
+    if ((User.count == 1) & (user_signed_in?))
+      redirect_to root_path
+    elsif User.count == 1
+      redirect_to new_user_session_path
+    end  
+  end
 
-```erb
-<%- if devise_mapping.recoverable? && controller_name != 'passwords' %>
-  <%= link_to "Forgot your password?", new_password_path(resource_name) %>
-<% end -%>
+end
 ```
 
 ## That's it
