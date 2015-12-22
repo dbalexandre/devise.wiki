@@ -56,6 +56,17 @@ class ApplicationController < ActionController::Base
 end
 ```
 
+If you use this `logging_in` function and write the code it needs. You must customize the `create` action in both the sessions controller and the registrations controller by calling `current_or_guest_user` after `super`.
+
+```ruby
+def create
+  super
+  current_or_guest_user
+end
+```
+
+In this way, the handoff code you write in your `logging_in` function will be called to transfer guest generated content to the new or returning user.
+
 Finally in order to fix the problem with ajax requests you have to turn off protect_from_forgery for the controller action with the ajax request:
 
 ```ruby
