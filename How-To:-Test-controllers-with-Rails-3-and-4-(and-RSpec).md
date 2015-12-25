@@ -97,7 +97,7 @@ describe MyController do
 
   it "should have a current_user" do
     # note the fact that you should remove the "validate_session" parameter if this was a scaffold-generated controller
-    subject.current_user.should_not be_nil
+    expect(subject.current_user).to_not eq(nil)
   end
 
   it "should get index" do
