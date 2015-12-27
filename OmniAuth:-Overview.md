@@ -199,7 +199,7 @@ end
 
 Since July 8th 2015 Facebook changed to api v2.4, you need to add extra `info_fields` to get email field.
 ```ruby
-config.omniauth :facebook, "APP_ID", "APP_SECRET", scope: 'email', info_fields: 'email, name'
+config.omniauth :facebook, "APP_ID", "APP_SECRET", scope: 'email', info_fields: 'email,name'
 ```
 [found solution from here by @techmonster](https://www.digitalocean.com/community/tutorials/how-to-configure-devise-and-omniauth-for-your-rails-application)
 
