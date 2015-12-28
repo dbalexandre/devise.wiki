@@ -63,8 +63,9 @@ RSpec.describe "Api Logout", :type => :request do
     it "responds with 204 and signs out the signed-in user" do
       sign_in(user)
 
-      # Till not figured out how to assert Warden has successfully logged in the user like we can do in a Devise controller spec by asserting subject.current_user. If anybody knows a way to do it please share.
-      # expect(subject.current_user).to_not be_nil 
+      # This asserts if the user is correctly logged in, and it's the same as `expect(subject.current_user).to_not be_nil` in Devise controller specs.
+      get root_path # Replace this path with any custom path you like. This is used only to populate the `request` variable.
+      expect(request.env['action_controller.instance'].current_user).to_not be_nil
 
       delete "/logout"
 
@@ -75,9 +76,6 @@ end
 ```
 
 **Note**: 
-
-* I have still not figured out how to assert Warden has successfully logged in the user like we can do in a Devise controller spec by asserting `expect(subject.current_user).to_not be_nil`. If anybody knows a way to do it please share.
-
 * The code above was implemented while working on a solution for the issue encountered and posted at http://stackoverflow.com/questions/29509584/devise-and-rspec-rails-how-to-sign-in-user-in-request-type-specs-specs-tagged/29510570#29510570
 
 Thanks.
