@@ -86,15 +86,19 @@ class ConfirmationsController < Devise::ConfirmationsController
   end
 end
 ```
-
-### 2) Change `only_if_unconfirmed` method on your model:
-
-`Devise::Models:unless_confirmed` method doesn't exist in Devise 2.0.0 anymore. Instead you should use `pending_any_confirmation`.
+### 2) Add these methods to your user model:
 
 ```ruby
-def only_if_unconfirmed
-  pending_any_confirmation {yield}
-end
+  # new function to return whether a password has been set
+  def has_no_password?
+    self.encrypted_password.blank?
+  end
+
+  # Devise::Models:unless_confirmed` method doesn't exist in Devise 2.0.0 anymore. 
+  # Instead you should use `pending_any_confirmation`.  
+  def only_if_unconfirmed
+    pending_any_confirmation {yield}
+  end
 ```
 
 ### 3) Lists the database fields explicitly for your migrations
