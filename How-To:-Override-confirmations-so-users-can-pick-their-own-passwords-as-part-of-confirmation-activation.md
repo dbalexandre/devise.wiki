@@ -89,7 +89,9 @@ end
 ### 2) Add these methods to your user model:
 
 ```ruby
-  # new function to set the password without knowing the current password used in our confirmation controller. 
+
+  # new function to set the password without knowing the current 
+  # password used in our confirmation controller. 
   def attempt_set_password(params)
     p = {}
     p[:password] = params[:password]
