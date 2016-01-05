@@ -56,7 +56,7 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-If you use this `logging_in` function and write the code it needs. You must customize the `create` action in both the sessions controller and the registrations controller by calling `current_or_guest_user` after `super`.
+If you use this `logging_in` function and write the code it needs, you must customize the `create` action in both the sessions controller and the registrations controller by calling `current_or_guest_user` after `super`.
 
 ```ruby
 def create
